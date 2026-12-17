@@ -1,0 +1,25 @@
+{
+  "name": "放山豬入山放養計畫｜2026→2027 跨年營會手冊",
+  "short_name": "放山豬指南",
+  "description": "房多多 FUNDODO 2026→2027 放山豬跨年露營祭（牛鬥一角宜蘭露營區）離線營會手冊",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF1DB",
+  "theme_color": "#214223",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
