@@ -218,6 +218,10 @@
     .bg-gradient-to-t.from-\[\#FAF1DB\].to-transparent { background-image: linear-gradient(to top, #FAF1DB, transparent); }
     .bg-gradient-to-r.from-\[\#D96B1B\].to-\[\#214223\] { background-image: linear-gradient(to right, #D96B1B, #214223); }
 
+    .bg-\[\#162015\] { background-color: #162015; }
+    .text-\[\#FAF1DB\] { color: #FAF1DB; }
+    .bg-gradient-to-t.from-\[\#162015\].via-\[\#162015\]\/90.to-transparent { background-image: linear-gradient(to top, #162015 0%, rgba(22,32,21,0.92) 65%, transparent 100%); }
+
     /* Borders & Radius */
     .border { border-width: 1px; }
     .border-2 { border-width: 2px; }
@@ -611,7 +615,8 @@
         { time: "12:00", title: "小隊長安全回報（第 1 次）", desc: "各小隊長清點人數並回報安全狀態；午餐與自由紮營時段。", tag: "安全回報", confirmed: true },
         { time: "15:00", title: "小隊長安全回報（第 2 次）＋ 下午野放活動", desc: "各小隊長安全回報。詳細分組遊戲內容待規格書定案後補齊。", tag: "待補細項", confirmed: false },
         { time: "18:00", title: "小隊長安全回報（第 3 次）＋ 晚餐時光", desc: "晚餐與營區交流時段，請記得自備環保餐具與水壺。", tag: "待補細項", confirmed: false },
-        { time: "21:00", title: "小隊長安全回報（第 4 次）＋ LED 模擬營火晚會", desc: "營區禁止明火與煙火，改由 LED 模擬營火與音效陪伴跨年倒數！", tag: "已定案", confirmed: true }
+        { time: "21:00", title: "小隊長安全回報（第 4 次）", desc: "各小隊長清點人數並回報安全狀態，準備迎接跨年重頭戲。", tag: "安全回報", confirmed: true },
+        { time: "23:00", title: "跨年營火晚會・營火舞・跨年倒數", desc: "23:00 營火區集合教學營火舞 → 店長火把點燃中央營火 → 圍舞同歡 → 跨年前發放仙女棒與煙火音樂倒數 → 手機靜心寫感恩與新希望、琦琦老師與茉莉老師分享。", tag: "已定案", confirmed: true }
       ],
       day2: [
         { time: "上午", title: "2027 新年晨間喚醒與早餐", desc: "詳細早餐供應時間與晨間活動待 12/22 場勘與規格書定案後補齊。", tag: "12/22 後補齊", confirmed: false },
@@ -623,7 +628,7 @@
 
     const state = {
       user: { name: "", team: "", checkedIn: false },
-      view: "checkin",
+      view: "cover",
       gearTab: 0,
       gearMode: "interactive", // "interactive" | "poster"
       scheduleDay: "day1",
@@ -637,7 +642,6 @@
         const parsed = JSON.parse(raw);
         if (parsed.user && parsed.user.checkedIn && parsed.user.name) {
           state.user = parsed.user;
-          state.view = "home";
         }
         if (parsed.checkedGear && typeof parsed.checkedGear === "object") {
           state.checkedGear = parsed.checkedGear;
@@ -736,6 +740,23 @@
             <p class="text-xs text-[#6C5846] truncate">${subtitle}</p>
           </div>
         </header>
+      `;
+    }
+
+    function renderCoverView() {
+      return `
+        <div class="flex-1 flex flex-col fade-in bg-[#162015] relative" style="min-height: 100dvh; max-height: 100dvh; overflow: hidden;">
+          <img src="${ASSETS.posterCover}" alt="放山豬入山放養計畫 2026→2027 活動封面海報" class="w-full h-full block" style="object-fit: cover; object-position: center top;" />
+          <div class="absolute bottom-0 inset-x-0 z-20 px-5 pt-10 pb-5 bg-gradient-to-t from-[#162015] via-[#162015]/90 to-transparent">
+            <button type="button" data-action="start-camp" class="btn-forest w-full py-3.5 rounded-xl font-black text-base tracking-wider flex items-center justify-center gap-2 border border-[#E6D5B3]/40">
+              <span>⛺</span>
+              <span>${state.user.checkedIn ? "進入放養生活指南" : "開始放養"}</span>
+            </button>
+            <p class="text-center text-[11px] font-bold text-[#FAF1DB] mt-2">
+              2026/12/31 – 2027/1/1｜牛鬥一角宜蘭露營區（場地禁菸禁酒）
+            </p>
+          </div>
+        </div>
       `;
     }
 
@@ -884,7 +905,7 @@
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div>
                   <div class="text-xs font-bold text-[#6C5846]">總整備進度</div>
-                  <div class="text-base font-black text-[#214223]">${totalProg.done} / ${totalProg.total} 項（${totalProg.pct}%）</div>
+                  <div id="gear-total-text" class="text-base font-black text-[#214223]">${totalProg.done} / ${totalProg.total} 項（${totalProg.pct}%）</div>
                 </div>
                 <div class="flex items-center gap-1.5">
                   <button type="button" data-action="toggle-gear-mode"
@@ -898,7 +919,7 @@
                 </div>
               </div>
               <div class="w-full h-2.5 bg-[#ECE0C4] rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-[#D96B1B] to-[#214223] rounded-full transition-all duration-300" style="width: ${totalProg.pct}%"></div>
+                <div id="gear-total-bar" class="h-full bg-gradient-to-r from-[#D96B1B] to-[#214223] rounded-full transition-all duration-300" style="width: ${totalProg.pct}%"></div>
               </div>
             </div>
 
@@ -913,7 +934,7 @@
                       ? "bg-[#D96B1B] text-[#FFFBF0] border-[#B8540F] shadow-sm"
                       : "bg-[#FFFBF0] text-[#5B4736] border-[#E3D1AD]"}">
                     <div class="text-[11px] font-black leading-tight">${p.shortLabel}</div>
-                    <div class="text-[10px] mt-0.5 ${active ? "text-[#FFEBD6]" : "text-[#8C7560]"} font-bold">${pp.done}/${pp.total}</div>
+                    <div id="gear-tab-count-${idx}" class="text-[10px] mt-0.5 ${active ? "text-[#FFEBD6]" : "text-[#8C7560]"} font-bold">${pp.done}/${pp.total}</div>
                   </button>
                 `;
               }).join("")}
@@ -927,7 +948,7 @@
             ` : `
               <div class="paper-card p-4">
                 <div class="wood-ribbon inline-block px-3.5 py-1 text-xs font-extrabold mb-1.5">${page.title}</div>
-                <p class="text-xs font-bold text-[#9C5425] mb-3">${page.subtitle}（本頁 ${pageProg.done}/${pageProg.total}）</p>
+                <p class="text-xs font-bold text-[#9C5425] mb-3">${page.subtitle}（本頁 <span id="gear-page-count">${pageProg.done}/${pageProg.total}</span>）</p>
 
                 <div class="space-y-4">
                   ${page.groups.map(g => `
@@ -984,7 +1005,7 @@
               <ul class="text-sm text-[#2C1E14] space-y-1.5 pl-4 list-disc font-medium">
                 <li>必備：環保碗、筷子、湯匙、個人水壺／保溫瓶、環保杯。</li>
                 <li>宵夜與嘴饞救星：歡迎自備個人零食、個人泡麵與野餐墊。</li>
-                <li><strong class="text-[#B9381F]">安全守則：全營區禁止私自生明火</strong>，熱水與供餐動線將由主辦統一指引。</li>
+                <li><strong class="text-[#B9381F]">場地規範：全營區全面禁菸、禁酒</strong>，並禁止私自生明火；熱水與供餐動線由主辦統一指引。</li>
               </ul>
               <button type="button" data-action="go-gear-p1" class="mt-3 w-full py-2.5 rounded-xl bg-[#EFE3C8] text-[#6E3D1C] text-xs font-extrabold active:scale-95">
                 前往勾選「01 覓食與野餐裝備」→
@@ -1219,8 +1240,12 @@
           <div class="px-4 pt-4 space-y-3">
             <div class="paper-card p-4 space-y-3">
               <div class="p-3 rounded-xl bg-[#FDECE8] border border-[#F2B8AA]">
-                <div class="text-sm font-black text-[#A62E19]">🔥 嚴禁明火與煙火</div>
-                <p class="text-xs text-[#5E2A20] mt-1 leading-relaxed">為了全體夥伴與山林安全，營區全程禁止私自生火、點營火或施放煙火。跨年夜將由主辦提供 <strong>LED 模擬營火＋音效</strong>同歡！</p>
+                <div class="text-sm font-black text-[#A62E19]">🚭 場地全面禁菸、禁酒</div>
+                <p class="text-xs text-[#5E2A20] mt-1 leading-relaxed">本營區全程<strong>禁止吸菸（含電子煙）與飲酒</strong>，請所有放山豬共同維護清新安全的深山環境。</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#FDECE8] border border-[#F2B8AA]">
+                <div class="text-sm font-black text-[#A62E19]">🔥 用火安全規範</div>
+                <p class="text-xs text-[#5E2A20] mt-1 leading-relaxed">營區禁止私自生明火或施放高空煙火；23:00 跨年營火晚會之火把與仙女棒將由主辦統一發放與安全控管。</p>
               </div>
               <div class="p-3 rounded-xl bg-[#FFF6E5] border border-[#E8C58E]">
                 <div class="text-sm font-black text-[#8C4514]">📵 營會期間不交換私人聯絡方式</div>
@@ -1251,7 +1276,7 @@
 
     function updateNavState() {
       const nav = document.getElementById("bottom-nav");
-      if (state.view === "checkin") {
+      if (state.view === "cover" || state.view === "checkin") {
         nav.classList.add("hidden");
         return;
       }
@@ -1269,6 +1294,7 @@
       const container = document.getElementById("app-view");
       let html = "";
       switch (state.view) {
+        case "cover": html = renderCoverView(); break;
         case "checkin": html = renderCheckinView(); break;
         case "home": html = renderHomeView(); break;
         case "gear": html = renderGearView(); break;
@@ -1283,12 +1309,12 @@
       container.innerHTML = html;
       updateNavState();
       bindEvents();
-      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function navigate(viewName) {
       state.view = viewName;
       render();
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function bindEvents() {
@@ -1324,7 +1350,8 @@
       document.querySelectorAll("[data-action]").forEach(btn => {
         btn.addEventListener("click", () => {
           const act = btn.getAttribute("data-action");
-          if (act === "go-home") navigate("home");
+          if (act === "start-camp") navigate(state.user.checkedIn ? "home" : "checkin");
+          else if (act === "go-home") navigate("home");
           else if (act === "edit-checkin") navigate("checkin");
           else if (act === "go-gear-p1") { state.gearTab = 0; state.gearMode = "interactive"; navigate("gear"); }
           else if (act === "go-gear-p2") { state.gearTab = 1; state.gearMode = "interactive"; navigate("gear"); }
@@ -1363,6 +1390,7 @@
         btn.addEventListener("click", () => {
           state.gearTab = Number(btn.getAttribute("data-gear-tab"));
           render();
+          window.scrollTo({ top: 0, behavior: "instant" });
         });
       });
 
@@ -1373,6 +1401,7 @@
           if (next >= 0 && next < GEAR_PAGES.length) {
             state.gearTab = next;
             render();
+            window.scrollTo({ top: 0, behavior: "instant" });
           }
         });
       });
@@ -1381,13 +1410,32 @@
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-gear-id");
           const prevDone = getGearProgress().done;
-          state.checkedGear[id] = !state.checkedGear[id];
+          const nextChecked = !state.checkedGear[id];
+          state.checkedGear[id] = nextChecked;
           saveState();
+
+          btn.classList.toggle("checked", nextChecked);
+          const box = btn.querySelector(".checkbox-box");
+          if (box) {
+            box.innerHTML = nextChecked
+              ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+              : "";
+          }
+
           const nowProg = getGearProgress();
+          const pageProg = getPageProgress(state.gearTab);
+          const totalTextEl = document.getElementById("gear-total-text");
+          if (totalTextEl) totalTextEl.textContent = `${nowProg.done} / ${nowProg.total} 項（${nowProg.pct}%）`;
+          const totalBarEl = document.getElementById("gear-total-bar");
+          if (totalBarEl) totalBarEl.style.width = `${nowProg.pct}%`;
+          const tabCountEl = document.getElementById(`gear-tab-count-${state.gearTab}`);
+          if (tabCountEl) tabCountEl.textContent = `${pageProg.done}/${pageProg.total}`;
+          const pageCountEl = document.getElementById("gear-page-count");
+          if (pageCountEl) pageCountEl.textContent = `${pageProg.done}/${pageProg.total}`;
+
           if (nowProg.done === nowProg.total && prevDone < nowProg.total) {
             showToast("🎉 35 項裝備全數備齊！準備上山放養！");
           }
-          render();
         });
       });
 
