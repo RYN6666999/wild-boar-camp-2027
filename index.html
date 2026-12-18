@@ -181,6 +181,7 @@
     .text-\[\#2E4D30\] { color: #2E4D30; }
     .text-\[\#5B4736\] { color: #5B4736; }
     .text-\[\#5E2A20\] { color: #5E2A20; }
+    .text-\[\#6B3B10\] { color: #6B3B10; }
     .text-\[\#6B4A2B\] { color: #6B4A2B; }
     .text-\[\#6C5846\] { color: #6C5846; }
     .text-\[\#6E3D1C\] { color: #6E3D1C; }
@@ -452,6 +453,15 @@
 </head>
 <body>
   <div class="app-shell" id="app-shell">
+    <!-- LINE In-App Browser Warning Banner -->
+    <div id="line-banner" class="hidden sticky top-0 z-50 bg-[#FFF6E5] border-b border-[#E8C58E] px-3.5 py-2.5 text-xs text-[#6B3B10] flex items-start gap-2 shadow-sm">
+      <span class="shrink-0">⚠️</span>
+      <div class="flex-1 leading-snug">
+        <strong>偵測到你在 LINE 裡開啟</strong>：為確保上山沒訊號也能看，請點選單改用 <strong>Safari／Chrome 開啟</strong>，並「加入主畫面」！
+      </div>
+      <button type="button" id="line-banner-close" aria-label="關閉提醒" class="shrink-0 px-1.5 py-0.5 rounded bg-[#EFE3C8] text-[#6B3B10] font-bold">✕</button>
+    </div>
+
     <!-- Dynamic View Container -->
     <main id="app-view" class="flex-1 flex flex-col"></main>
 
@@ -755,6 +765,11 @@
             <p class="text-center text-[11px] font-bold text-[#FAF1DB] mt-2">
               2026/12/31 – 2027/1/1｜牛鬥一角宜蘭露營區（場地禁菸禁酒）
             </p>
+            <div class="mt-2 flex justify-center">
+              <span data-offline-badge class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#FFFBF0]/90 text-[#214223] border border-[#E6D5B3]">
+                ${getOfflineBadgeText()}
+              </span>
+            </div>
           </div>
         </div>
       `;
@@ -873,8 +888,15 @@
               `).join("")}
             </div>
 
+            <!-- Offline Status Strip -->
+            <div class="mt-3 flex justify-center">
+              <span data-offline-badge class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#E8F3E9] text-[#214223] border border-[#B9D8BC]">
+                ${getOfflineBadgeText()}
+              </span>
+            </div>
+
             <!-- Quick Event Info Strip -->
-            <div class="mt-4 paper-card p-3.5 flex items-center justify-between gap-2">
+            <div class="mt-3 paper-card p-3.5 flex items-center justify-between gap-2">
               <div class="text-xs leading-relaxed">
                 <div class="font-extrabold text-[#214223]">2026/12/31（四）– 2027/1/1（五）</div>
                 <div class="text-[#6C5846]">上山為豬，下山為人。禁止內耗，允許亂叫。</div>
@@ -1452,9 +1474,51 @@
       if (e.target.id === "modal-overlay") closeModal();
     });
 
-    if ("serviceWorker" in navigator) {
+    const isLineInApp = /Line\//i.test(navigator.userAgent || "");
+    let offlineStatus = isLineInApp ? "line" : ("serviceWorker" in navigator ? "loading" : "unsupported");
+
+    function getOfflineBadgeText() {
+      if (!navigator.onLine) return "📴 目前為離線模式（已讀取本機手冊）";
+      if (offlineStatus === "ready") return "✅ 離線資料包已下載，沒訊號也能看";
+      if (offlineStatus === "line") return "⚠️ LINE 內建視窗：請改用 Safari／Chrome 啟用離線";
+      if (offlineStatus === "unsupported") return "ℹ️ 請用 Safari／Chrome 開啟以啟用離線快取";
+      return "⏳ 正在背景下載離線資料包...";
+    }
+
+    function refreshOfflineBadges() {
+      const text = getOfflineBadgeText();
+      document.querySelectorAll("[data-offline-badge]").forEach(el => {
+        el.textContent = text;
+      });
+    }
+
+    if (isLineInApp) {
+      const lb = document.getElementById("line-banner");
+      if (lb) lb.classList.remove("hidden");
+    }
+    const lbClose = document.getElementById("line-banner-close");
+    if (lbClose) {
+      lbClose.addEventListener("click", () => {
+        const lb = document.getElementById("line-banner");
+        if (lb) lb.classList.add("hidden");
+      });
+    }
+
+    window.addEventListener("online", refreshOfflineBadges);
+    window.addEventListener("offline", refreshOfflineBadges);
+
+    if ("serviceWorker" in navigator && !isLineInApp) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js")
+          .then(() => navigator.serviceWorker.ready)
+          .then(() => {
+            offlineStatus = "ready";
+            refreshOfflineBadges();
+          })
+          .catch(() => {
+            offlineStatus = "unsupported";
+            refreshOfflineBadges();
+          });
       });
     }
 
