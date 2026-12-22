@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>放山豬跨年祭｜第一階段晚會互動企劃台</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #14110f;
+      --bg-surface: #1e1815;
+      --bg-surface-2: #27201c;
+      --bg-elevated: #302722;
+      --text-primary: #f6efe6;
+      --text-secondary: #c4b5a5;
+      --text-muted: #938476;
+      --accent-ember: #e86f34;
+      --accent-ember-soft: rgba(232, 111, 52, 0.16);
+      --accent-amber: #f2b35d;
+      --accent-amber-soft: rgba(242, 179, 93, 0.15);
+      --accent-pine: #4f9a6e;
+      --accent-pine-soft: rgba(79, 154, 110, 0.16);
+      --border-subtle: rgba(246, 239, 230, 0.11);
+      --border-strong: rgba(246, 239, 230, 0.22);
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .surface-sub {
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .ember-btn {
+      background-color: var(--accent-ember);
+      color: #14110f;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      transition: transform 140ms var(--ease-out-expo), opacity 140ms var(--ease-out-expo);
+    }
+
+    .ghost-btn {
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      transition: transform 140ms var(--ease-out-expo), border-color 140ms var(--ease-out-expo), background-color 140ms var(--ease-out-expo);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ember-btn:hover { opacity: 0.92; }
+      .ghost-btn:hover { border-color: var(--border-strong); background-color: var(--bg-elevated); }
+      .row-hover:hover { background-color: var(--bg-surface-2); }
+      .seg-pill:hover { border-color: var(--border-strong); }
+    }
+
+    .ember-btn:active, .ghost-btn:active, .seg-pill:active {
+      transform: scale(0.97);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    .tab-btn {
+      color: var(--text-secondary);
+      border-radius: 10px;
+      transition: background-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo);
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-ember-soft);
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--accent-amber);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 200ms var(--ease-out-expo), opacity 200ms var(--ease-out-expo);
+      z-index: 60;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .mode-opt {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color 160ms var(--ease-out-expo), color 160ms var(--ease-out-expo);
+      white-space: nowrap;
+    }
+
+    .mode-opt.active {
+      background-color: var(--accent-ember);
+      color: #14110f;
+      font-weight: 600;
+    }
+
+    .energy-bar-bg {
+      background-color: rgba(246, 239, 230, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      height: 6px;
+    }
+
+    .energy-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 240ms var(--ease-out-expo);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .hero-glow {
+      background-image: radial-gradient(620px 240px at 88% -20%, rgba(232, 111, 52, 0.16), transparent 70%),
+                        radial-gradient(460px 200px at 8% 0%, rgba(242, 179, 93, 0.07), transparent 72%);
+    }
+
+    .chip-active {
+      background-color: var(--accent-ember-soft);
+      border-color: var(--accent-ember) !important;
+      color: var(--accent-amber);
+    }
+
+    input[type="checkbox"].ember-check {
+      accent-color: var(--accent-ember);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    textarea, input[type="text"], select {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+    }
+
+    textarea:focus, input[type="text"]:focus, select:focus {
+      border-color: var(--accent-amber);
+      outline: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen hero-glow">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <!-- Header -->
+    <header class="pt-6 pb-5 border-b border-[var(--border-subtle)]">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)] mb-2">
+            <span class="px-2.5 py-1 rounded-full bg-[var(--accent-ember-soft)] text-[var(--accent-amber)] font-medium">2026.12.31 跨年祭</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--border-subtle)] tabular">21:30–23:00</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--border-subtle)]">牛鬥一角・部落運動會舞台區</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[var(--accent-pine)]">無菸無酒・真營火銜接</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] break-words">
+            放山豬跨年祭｜第一階段晚會執行台
+          </h1>
+          <p class="mt-1.5 text-sm text-[var(--text-secondary)] max-w-2xl">
+            房多多五大團隊（台北・宜蘭・新竹・台中・不分區）90 分鐘完整流程、控場工具與夥伴會議拍板清單。
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div class="mode-switch" role="group" aria-label="場地氣候模式">
+            <button type="button" id="mode-standard" class="mode-opt active">標準模式</button>
+            <button type="button" id="mode-cold" class="mode-opt">低溫／雨備</button>
+          </div>
+          <button type="button" id="btn-export" class="ghost-btn px-3.5 py-2 text-xs font-medium inline-flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            匯出拍板摘要
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+        <div class="surface-sub px-3.5 py-2.5">
+          <div class="text-xs text-[var(--text-muted)]">總時長規劃</div>
+          <div id="kpi-duration" class="text-lg font-bold tabular text-[var(--text-primary)] mt-0.5">90 分鐘</div>
+        </div>
+        <div class="surface-sub px-3.5 py-2.5">
+          <div class="text-xs text-[var(--text-muted)]">活動環節數</div>
+          <div class="text-lg font-bold tabular text-[var(--text-primary)] mt-0.5">9 段</div>
+        </div>
+        <div class="surface-sub px-3.5 py-2.5">
+          <div class="text-xs text-[var(--text-muted)]">會議待拍板進度</div>
+          <div id="kpi-decisions" class="text-lg font-bold tabular text-[var(--accent-amber)] mt-0.5">0 / 8</div>
+        </div>
+        <div class="surface-sub px-3.5 py-2.5">
+          <div class="text-xs text-[var(--text-muted)]">目前互動備案</div>
+          <div id="kpi-game" class="text-sm font-semibold text-[var(--text-primary)] mt-1 truncate">山豬抱團（進階版）</div>
+        </div>
+      </div>
+
+      <!-- Nav tabs -->
+      <nav class="mt-5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="主導覽">
+        <button type="button" class="tab-btn active px-3.5 py-2 text-sm inline-flex items-center gap-1.5" data-tab="overview">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          總覽時間軸
+        </button>
+        <button type="button" class="tab-btn px-3.5 py-2 text-sm inline-flex items-center gap-1.5" data-tab="segments">
+          <i data-lucide="list-checks" class="w-4 h-4"></i>
+          逐環節細案
+        </button>
+        <button type="button" class="tab-btn px-3.5 py-2 text-sm inline-flex items-center gap-1.5" data-tab="live">
+          <i data-lucide="radio" class="w-4 h-4"></i>
+          現場控場工具
+        </button>
+        <button type="button" class="tab-btn px-3.5 py-2 text-sm inline-flex items-center gap-1.5" data-tab="decisions">
+          <i data-lucide="check-square" class="w-4 h-4"></i>
+          會議拍板清單
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Views -->
+    <main class="mt-6">
+      <!-- TAB 1: Overview -->
+      <section id="view-overview" class="space-y-6">
+        <div id="cold-banner" class="hidden surface-sub px-4 py-3 border-l-4 border-[var(--accent-amber)] flex items-start gap-3">
+          <i data-lucide="cloud-rain" class="w-4 h-4 text-[var(--accent-amber)] mt-0.5 shrink-0"></i>
+          <div class="text-xs sm:text-sm text-[var(--text-secondary)]">
+            <strong class="text-[var(--accent-amber)]">已切換為低溫／雨備精簡模式：</strong>
+            「山豬抱團」改為原地「部落傳聲筒」，靜態聽講段各壓縮 3 分鐘，提早進入營火舞讓全場動起來，總時長調整為 <span id="cold-total-min" class="tabular font-semibold text-[var(--text-primary)]">81</span> 分鐘。
+          </div>
+        </div>
+
+        <!-- Emotion curve chart -->
+        <div class="surface-card p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--text-primary)]">晚會情緒與體溫曲線</h2>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">比較「原版企劃」中段 40 分鐘靜態區 vs「優化後」加入互動與真人點名的節奏拉升。點擊時間軸可檢視細案。</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-[var(--text-secondary)] shrink-0">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#e86f34]"></span>優化後熱度</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7a6d61]"></span>原企劃初稿</span>
+            </div>
+          </div>
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="emotionChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Timeline Table -->
+        <div class="surface-card overflow-hidden">
+          <div class="px-4 sm:px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
+            <h2 class="text-base font-semibold text-[var(--text-primary)]">90 分鐘總覽 Cue 表</h2>
+            <span class="text-xs text-[var(--text-muted)]">點任一列直接開啟細案</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="text-xs text-[var(--text-muted)] border-b border-[var(--border-subtle)]">
+                  <th class="px-4 py-3 font-medium whitespace-nowrap">時間</th>
+                  <th class="px-3 py-3 font-medium whitespace-nowrap">時長</th>
+                  <th class="px-3 py-3 font-medium whitespace-nowrap">環節</th>
+                  <th class="px-3 py-3 font-medium hidden md:table-cell">核心目標與情緒</th>
+                  <th class="px-3 py-3 font-medium hidden lg:table-cell">關鍵道具／音控提示</th>
+                  <th class="px-4 py-3 font-medium text-right whitespace-nowrap">熱度</th>
+                </tr>
+              </thead>
+              <tbody id="overview-tbody" class="divide-y divide-[var(--border-subtle)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Segment Details -->
+      <section id="view-segments" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center gap-2" id="segment-selector"></div>
+        <div id="segment-detail-card" class="surface-card p-5 sm:p-6"></div>
+      </section>
+
+      <!-- TAB 3: Live Show Control -->
+      <section id="view-live" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Timer -->
+          <div class="surface-card p-5 lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-semibold text-[var(--text-primary)] inline-flex items-center gap-2">
+                  <i data-lucide="timer" class="w-4 h-4 text-[var(--accent-amber)]"></i>
+                  現場環節倒數計時
+                </h2>
+                <button type="button" id="btn-sound-toggle" class="ghost-btn px-2.5 py-1 text-xs inline-flex items-center gap-1" title="切換提示音效">
+                  <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                  <span id="sound-label">音效開</span>
+                </button>
+              </div>
+              <label for="timer-segment-select" class="block text-xs text-[var(--text-muted)] mt-3 mb-1.5">選擇要計時的環節</label>
+              <select id="timer-segment-select" class="w-full px-3 py-2 text-sm"></select>
+
+              <div class="mt-5 text-center py-5 surface-sub">
+                <div id="timer-phase-label" class="text-xs text-[var(--accent-amber)] font-medium mb-1">待命中</div>
+                <div id="timer-display" class="text-5xl sm:text-6xl font-bold tabular tracking-tight text-[var(--text-primary)]">10:00</div>
+                <div class="mt-4 px-5">
+                  <div class="energy-bar-bg">
+                    <div id="timer-progress" class="energy-bar-fill bg-[var(--accent-ember)]" style="width: 100%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-2.5">
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" id="btn-timer-start" class="ember-btn py-2.5 text-sm inline-flex items-center justify-center gap-1.5">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  開始
+                </button>
+                <button type="button" id="btn-timer-pause" class="ghost-btn py-2.5 text-sm inline-flex items-center justify-center gap-1.5">
+                  <i data-lucide="pause" class="w-4 h-4"></i>
+                  暫停
+                </button>
+                <button type="button" id="btn-timer-reset" class="ghost-btn py-2.5 text-sm inline-flex items-center justify-center gap-1.5">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  重設
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="btn-timer-minus" class="ghost-btn py-1.5 text-xs tabular">- 1 分鐘</button>
+                <button type="button" id="btn-timer-plus" class="ghost-btn py-1.5 text-xs tabular">+ 1 分鐘</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game Randomizers -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Boar Group Huddle -->
+            <div class="surface-card p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold text-[var(--text-primary)]">山豬抱團隨機抽指令</h2>
+                  <p class="text-xs text-[var(--text-muted)] mt-0.5">音樂停下來按一鍵，直接唸出人數與條件。</p>
+                </div>
+                <button type="button" id="btn-draw-huddle" class="ember-btn px-4 py-2 text-xs inline-flex items-center gap-1.5">
+                  <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                  抽出下一回合
+                </button>
+              </div>
+              <div class="mt-4 surface-sub p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="flex items-center gap-3 shrink-0">
+                  <div id="huddle-num" class="w-16 h-16 rounded-xl bg-[var(--accent-ember-soft)] border border-[var(--accent-ember)] flex items-center justify-center text-3xl font-bold tabular text-[var(--accent-amber)]">4</div>
+                  <div class="text-xs text-[var(--text-muted)]">隻放山豬<br/>湊成一隊</div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs text-[var(--accent-amber)] font-medium" id="huddle-tag">跨區破冰回合</div>
+                  <div id="huddle-cond" class="text-base font-semibold text-[var(--text-primary)] mt-1">必須有至少 2 個不同團隊</div>
+                  <div id="huddle-tip" class="text-xs text-[var(--text-secondary)] mt-1">蹲下並舉高發光手環喊「放山豬耶！」才算完成。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Charades Deck -->
+            <div class="surface-card p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold text-[var(--text-primary)]">部落傳聲筒（動作接力）題庫卡</h2>
+                  <p class="text-xs text-[var(--text-muted)] mt-0.5">剩餘 <span id="charade-remaining" class="tabular font-semibold text-[var(--accent-amber)]">6</span> / 6 題（雨備或室內首選）</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btn-next-charade" class="ember-btn px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    翻下一題
+                  </button>
+                  <button type="button" id="btn-reset-charade" class="ghost-btn px-3 py-2 text-xs">洗牌重來</button>
+                </div>
+              </div>
+              <div class="mt-4 surface-sub p-5 text-center">
+                <div class="text-xs text-[var(--text-muted)] mb-1.5">只比肢體・全程禁語・10 秒傳遞</div>
+                <div id="charade-text" class="text-xl font-bold text-[var(--text-primary)] min-h-[2rem]">點「翻下一題」抽題</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anti-cold Safety Net -->
+        <div class="surface-card p-5">
+          <h2 class="text-base font-semibold text-[var(--text-primary)] mb-3.5">現場控場防冷場保險卡</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="surface-sub p-3.5">
+              <div class="text-xs font-semibold text-[var(--accent-amber)]">音控 3 秒鐵律</div>
+              <p class="text-xs text-[var(--text-secondary)] mt-1.5 leading-relaxed">任何換檔、主持人換氣或找隊伍空窗，墊樂絕不能安靜超過 3 秒，否則冷空氣會瞬間讓人退縮。</p>
+            </div>
+            <div class="surface-sub p-3.5">
+              <div class="text-xs font-semibold text-[var(--accent-amber)]">5 位氣氛火種站位</div>
+              <p class="text-xs text-[var(--text-secondary)] mt-1.5 leading-relaxed">事前安排 5 位各區代表分散站在「前左・前右・中・後左・後右」，帶動跳與戰吼時第一個舉手喊。</p>
+            </div>
+            <div class="surface-sub p-3.5">
+              <div class="text-xs font-semibold text-[var(--accent-amber)]">防冷 10 秒微暖身</div>
+              <p class="text-xs text-[var(--text-secondary)] mt-1.5 leading-relaxed">看到台下縮脖子插口袋立刻喊：「雙手抽出來搓熱 5 秒，舉高發光手環甩 3 下！」隨時把體溫拉回。</p>
+            </div>
+            <div class="surface-sub p-3.5">
+              <div class="text-xs font-semibold text-[var(--accent-amber)]">無菸無酒・不加 LINE</div>
+              <p class="text-xs text-[var(--text-secondary)] mt-1.5 leading-relaxed">所有破冰皆採團隊協作與現場擊掌，不設計飲酒炒氣氛或私下交換聯絡方式，統一回官方群組交流。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Decisions Checklist -->
+      <section id="view-decisions" class="hidden space-y-5">
+        <div class="surface-card p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--text-primary)]">夥伴會議拍板清單（對應原企劃第 03 節）</h2>
+              <p class="text-xs text-[var(--text-muted)] mt-0.5">勾選已確認項目、點選方案與填寫負責人，所有變更自動保存在此瀏覽器。</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="btn-copy-summary" class="ember-btn px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                複製會議摘要
+              </button>
+              <button type="button" id="btn-reset-decisions" class="ghost-btn px-3 py-2 text-xs">全部重設</button>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-center justify-between text-xs text-[var(--text-secondary)] mb-1.5">
+              <span>拍板完成度</span>
+              <span id="decision-pct" class="tabular font-semibold text-[var(--accent-amber)]">0%</span>
+            </div>
+            <div class="energy-bar-bg">
+              <div id="decision-progress-bar" class="energy-bar-fill bg-[var(--accent-pine)]" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="decisions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="export-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="surface-card w-full max-w-xl p-5 sm:p-6 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
+        <h3 class="text-base font-semibold text-[var(--text-primary)]">匯出會議拍板與流程摘要</h3>
+        <button type="button" id="btn-close-modal" class="ghost-btn p-1.5" aria-label="關閉視窗">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <textarea id="export-preview" class="w-full flex-1 min-h-[260px] mt-4 p-3 text-xs leading-relaxed font-mono" readonly></textarea>
+      <div class="mt-4 flex flex-wrap justify-end gap-2">
+        <button type="button" id="btn-download-txt" class="ghost-btn px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          下載 .txt
+        </button>
+        <button type="button" id="btn-modal-copy" class="ember-btn px-4 py-2 text-xs inline-flex items-center gap-1.5">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          複製全部文字
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SEGMENTS = [
+      {
+        id: 'opening',
+        time: '21:30–21:40',
+        stdMin: 10,
+        coldMin: 8,
+        title: '音樂開場',
+        shortTitle: '音樂開場',
+        goal: '光影儀式感、秒入祭典',
+        audio: '創辦人歌曲、場燈暗→亮、LED 手環',
+        baseEnergy: 62,
+        optEnergy: 75,
+        steps: [
+          { t: '21:30–21:32', name: '暗燈集結', desc: '音控壓暗主燈（保留安全動線地燈），先放 30 秒低沉鼓點或自然環境音，引導人群靠攏舞台區。' },
+          { t: '21:32–21:36', name: '創辦人創作歌曲＋點燈儀式', desc: '前奏結束進主歌前，主持人喊：「3、2、1 — 放山豬，把你們的光打開！」全場同步開啟並揮舞 LED 發光手環。' },
+          { t: '21:36–21:40', name: '主持人開場定調', desc: '交代三大守則（安全回報、無菸無酒純粹同樂、不私加 LINE 專心交朋友），接著拋出：「冷就對了，接下來 90 分鐘我們會讓你們熱到想脫外套！」' }
+        ],
+        tip: '歌曲播畢不要出現空白，直接無縫切換低音量快節奏墊樂（約 115–120 BPM）。',
+        script: '「各位放山豬，把你們的光打開！今晚沒有酒、沒有菸，只有最好的夥伴跟最燙的營火！」',
+        optionsLabel: null,
+        options: []
+      },
+      {
+        id: 'warmup',
+        time: '21:40–21:50',
+        stdMin: 10,
+        coldMin: 10,
+        title: '全場暖身',
+        shortTitle: '全場暖身',
+        goal: '驅寒、喚醒團隊榮譽',
+        audio: '五大團隊戰吼 PK、快節奏帶動歌',
+        baseEnergy: 78,
+        optEnergy: 88,
+        steps: [
+          { t: '21:40–21:44', name: '五大團隊「戰吼點名 PK」', desc: '依序點名台北、宜蘭、新竹、台中、不分區。各區舉旗手高舉團隊布條／戰旗，全隊齊揮手環喊口號，主持人用兩輪分貝 PK 拉高能量。' },
+          { t: '21:44–21:50', name: '6 分鐘驅寒帶動跳', desc: '只教 4 個零門檻動作循環：雙手搓熱 → 舉高左右擺 → 原地小碎步＋拍手 → 轉身對身邊人揮手擊掌。建議 2 首快歌組曲（含 1 首原民風節奏歌）。' }
+        ],
+        tip: '台前 1 位主領跳＋台下 4 角落站「氣氛火種」同步跳，讓害羞的人有視覺參照。',
+        script: '「台北的聲音在哪裡？宜蘭主場不能輸！聽起來像剛睡醒，再給我大聲一倍！」',
+        optionsLabel: null,
+        options: []
+      },
+      {
+        id: 'game',
+        time: '21:50–22:05',
+        stdMin: 15,
+        coldMin: 15,
+        title: '趣味互動遊戲',
+        shortTitle: '互動遊戲',
+        goal: '跨區破冰、爆笑拉高能量',
+        audio: '輕快循環樂、哨子、榮譽徽章',
+        baseEnergy: 84,
+        optEnergy: 95,
+        steps: [
+          { t: '21:50–21:52', name: '規則示範（30 秒講完）', desc: '音樂響起全場繞圈小跳；音樂一停、主持人喊「數字＋條件」，湊成一組並蹲下舉手環才算完成。' },
+          { t: '21:52–22:03', name: '四回合難度遞增', desc: 'R1：3 隻（暖身）／R2：4 隻＋至少 2 個不同團隊／R3：5 隻＋3 種衣服顏色／R4：6 隻＋1 位今天剛認識的人擊掌喊「放山豬耶！」。' },
+          { t: '22:03–22:05', name: '不尷尬落單處理與彩蛋', desc: '落單者不罰才藝，全場幫數 5 下原地開合跳暖身。獲勝組獲得「第二階段店長真營火點火見證前排席」。' }
+        ],
+        tip: '場地泥濘或低溫雨備時，直接切換為「部落傳聲筒（動作接力）」，可使用上方現場控場工具抽題。',
+        script: '「音樂停下來之前不准偷抱！落單沒關係，大家一起數 5 下開合跳暖起來！」',
+        optionsLabel: '選擇主推玩法',
+        options: [
+          { id: 'huddle', label: 'A. 山豬抱團（進階條件版）' },
+          { id: 'charade', label: 'B. 部落傳聲筒（動作接力）' }
+        ]
+      },
+      {
+        id: 'story',
+        time: '22:05–22:20',
+        stdMin: 15,
+        coldMin: 12,
+        title: '房多多的故事',
+        shortTitle: '品牌故事',
+        goal: '品牌認同（談話穿插肢體）',
+        audio: '雙麥克風、輕暖墊樂、站隊互動',
+        baseEnergy: 45,
+        optEnergy: 72,
+        steps: [
+          { t: '22:05–22:09', name: '訪談 Q1 起源＋肢體二選一', desc: '問創辦人當初念頭與現在最大的不同。接 Q1 互動：「房多多像軍師（左）還是先衝的放山豬（右）？」' },
+          { t: '22:09–22:13', name: '訪談 Q2 低谷與堅持＋肢體二選一', desc: '聊聊最想放棄但撐住的時刻。接 Q2 互動：「今晚最期待認識不同區夥伴（揮手）還是徹底放空（轉圈）？」' },
+          { t: '22:13–22:17', name: '訪談 Q3 為什麼是今晚', desc: '為什麼跨年夜堅持把大家拉進宜蘭山裡一起過，而不是各自分散看煙火。' },
+          { t: '22:17–22:20', name: '訪談 Q4 送給夥伴的一句話', desc: '接 Q3 互動：「2027 你目前狀態是滿格開衝（跳 2 下）還是充電蓄勢（手環放胸口）？」' }
+        ],
+        tip: '每講 3 分鐘就一定要拋出一次舉手環／左右擺動題，徹底打破戶外連聽 15 分鐘的冷感。',
+        script: '「故事不是一個人寫的，是因為今晚站在這裡的你們，所以接下來屬於大家的 2026！」',
+        optionsLabel: '呈現形式',
+        options: [
+          { id: 'interview', label: '主持人訪談＋3 題二選一' },
+          { id: 'solo', label: '創辦人短講版' }
+        ]
+      },
+      {
+        id: 'recap',
+        time: '22:20–22:30',
+        stdMin: 10,
+        coldMin: 7,
+        title: '2026 年度回顧',
+        shortTitle: '2026 回顧',
+        goal: '共同記憶、點名歸屬感',
+        audio: '回顧影片／高光卡、歡呼音效',
+        baseEnergy: 48,
+        optEnergy: 80,
+        steps: [
+          { t: '22:20–22:24', name: '影片播放或快節奏串講', desc: '方案 A：播 3.5–4 分鐘精華影片；方案 B（無大螢幕）：各區隊長輪流用 30 秒講「3 關鍵數字＋3 難忘事件」。' },
+          { t: '22:24–22:30', name: '真人高光點名歡呼', desc: '挑 4–5 個年度代表時刻（最熱血突破、最強神隊友、最瘋狂幕後、跨區最佳搭檔），直接喊名字請當事人舉手環轉一圈，全場幫喊：「謝謝你，2026 有你真好！」' }
+        ],
+        tip: '不要只播影片不互動！播完馬上接「真人點名歡呼」才能讓情緒衝回來。',
+        script: '「今年曾經幫過別區夥伴的舉手！現在給自己身邊的人一個擊掌！」',
+        optionsLabel: '硬體方案',
+        options: [
+          { id: 'video', label: 'A. 大螢幕影片＋真人點名' },
+          { id: 'live', label: 'B. 無螢幕串講＋真人點名' }
+        ]
+      },
+      {
+        id: 'vision',
+        time: '22:30–22:40',
+        stdMin: 10,
+        coldMin: 7,
+        title: '2027 未來展望',
+        shortTitle: '2027 展望',
+        goal: '方向共識、燃起期待',
+        audio: '展望簡報／口號牌、漸強勵志配樂',
+        baseEnergy: 50,
+        optEnergy: 83,
+        steps: [
+          { t: '22:30–22:37', name: '聚焦三個核心方向', desc: '少唸硬 KPI、多講畫面感：1. 一個共同目標門檻、2. 一個明年最有感的升級、3. 一個大家一起守住的默契。' },
+          { t: '22:37–22:40', name: '全場「齊聲立誓」微儀式', desc: '請所有人舉起戴手環的右手，喊兩次且音量遞增：「2027，房多多 — 一起放山豬，越衝越自由！」' }
+        ],
+        tip: '把每一個方向壓縮在 2 分鐘內，用大字手板或口號卡協助後排夥伴閱讀。',
+        script: '「2027，房多多 —（全場）一起放山豬，越衝越自由！」',
+        optionsLabel: null,
+        options: []
+      },
+      {
+        id: 'gratitude',
+        time: '22:40–22:45',
+        stdMin: 5,
+        coldMin: 5,
+        title: '感謝與期許',
+        shortTitle: '感謝期許',
+        goal: '沉澱感謝＋轉身真人連結',
+        audio: '溫柔鋼琴墊樂、手機／離線手冊',
+        baseEnergy: 38,
+        optEnergy: 68,
+        steps: [
+          { t: '22:40–22:42', name: '靜心紀錄 2 分鐘', desc: '配溫柔鋼琴樂，打開手機備忘錄或活動離線手冊寫下：1 句 2026 最感謝的人事物＋1 個 2027 最想完成的願望。' },
+          { t: '22:42–22:45', name: '轉身雙人溫度連結', desc: '手機收口袋，轉頭看左右兩位夥伴，擊掌或拍拍肩膀說：「今年辛苦了，明年繼續加油！」留 60–90 秒完整互動。' }
+        ],
+        tip: '千萬別讓人安靜低頭滑手機滿 5 分鐘，後 3 分鐘拉回「看著眼睛說話」才是全晚最暖的記憶點。',
+        script: '「寫好了嗎？手機先收進口袋，轉身對左右兩個人說一句：今年辛苦了，明年繼續加油！」',
+        optionsLabel: null,
+        options: []
+      },
+      {
+        id: 'dance',
+        time: '22:45–22:55',
+        stdMin: 10,
+        coldMin: 12,
+        title: '部落營火舞',
+        shortTitle: '部落營火舞',
+        goal: '全場體溫拉到最高點',
+        audio: '營主教學麥、慢→中→快三段鼓點',
+        baseEnergy: 88,
+        optEnergy: 98,
+        steps: [
+          { t: '22:45–22:46', name: '營主登場造勢', desc: '主持人高聲介紹營主出場，全場用掌聲與尖叫迎接。' },
+          { t: '22:46–22:48', name: '慢速拆解（4 個 8 拍）', desc: '拍腿踏步(1–4) → 舉手左右擺(5–8) → 雙手推拉像推火 → 原地轉圈＋舉手環大喊「嘿！」。' },
+          { t: '22:48–22:55', name: '三段式音樂加速', desc: '第 1 遍慢速(90 BPM) 記熟 → 第 2 遍中速(110 BPM) 繞圈（可搭肩或自由揮手環） → 第 3 遍全速(125+ BPM) 往圓心衝喊「嘿！」定格大合照。' }
+        ],
+        tip: '先求「越跳越嗨、越跳越暖」，動作簡單到讓所有 I 人都能秒上手。',
+        script: '「準備好加速了嗎？最後一遍全速 — 往中間喊嘿！」',
+        optionsLabel: null,
+        options: []
+      },
+      {
+        id: 'migration',
+        time: '22:55–23:00',
+        stdMin: 5,
+        coldMin: 5,
+        title: '山豬大遷徙',
+        shortTitle: '山豬大遷徙',
+        goal: '儀式感移動、零斷層接真營火',
+        audio: '各區戰旗、行軍鼓點／副歌循環',
+        baseEnergy: 60,
+        optEnergy: 92,
+        steps: [
+          { t: '22:55–22:56', name: '掌旗集結指令', desc: '五大團隊掌旗手站到出口位置，全場舉高發光手環跟著自己團隊旗幟排成兩列。' },
+          { t: '22:56–22:59', name: '有節奏的行軍移動', desc: '切換鼓點強烈音樂（或創辦人歌曲副歌循環），攜帶式藍牙喇叭走在隊伍中段維持節奏，主持人帶喊呼應口號。' },
+          { t: '22:59–23:00', name: '無縫交接第二階段真營火', desc: '抵達星空跨年區時，「山豬抱團」獲勝小隊直接帶到前排見證席，直接銜接店長點燃真營火與後續集中發放仙女棒。' }
+        ],
+        tip: '絕對不要只喊「大家移駕下一區」，冷掉的轉場會毀掉前面 85 分鐘的堆疊。',
+        script: '「左邊的 — 放山豬！右邊的 — 衝星空！跟著戰旗走，今晚的真營火等著我們！」',
+        optionsLabel: null,
+        options: []
+      }
+    ];
+
+    const HUDDLE_PRESETS = [
+      { num: 3, tag: '暖身回合', cond: '無條件，先找最近的夥伴湊隊', tip: '熟悉節奏，蹲下並舉高發光手環完成。' },
+      { num: 4, tag: '跨區破冰回合', cond: '必須有至少 2 個不同團隊', tip: '大聲喊出團隊名稱找人，不加 LINE 現場擊掌。' },
+      { num: 5, tag: '視覺觀察回合', cond: '隊伍外套或上衣要有 3 種不同顏色', tip: '快速互看顏色湊隊，全員蹲下喊「放山豬！」。' },
+      { num: 6, tag: '終極決賽回合', cond: '裡面至少要有 1 位今天剛認識的人', tip: '互相擊掌大喊「放山豬耶！」，搶第二階段見證前排席。' },
+      { num: 4, tag: '隱藏加賽回合', cond: '4 個人的鞋子顏色盡量不同或全員戴手環', tip: '舉起手環湊成一顆圓形星星拍照定格。' }
+    ];
+
+    const CHARADE_DECK_INIT = [
+      '放山豬衝進山裡搶晚餐',
+      '房多多夥伴剛接到一通超開心電話',
+      '跨年夜在山裡冷到發抖',
+      '營主拿著火把準備點真營火',
+      '拍團體大合照一直找不到鏡頭',
+      '手持仙女棒在原地畫大愛心'
+    ];
+
+    const DECISIONS_INIT = [
+      { id: 'd1', title: '創辦人創作歌曲', opts: ['播完整版 3–4 分鐘', '精華副歌版＋二階安可'], defaultOpt: '播完整版 3–4 分鐘', owner: '' },
+      { id: 'd2', title: '暖身帶動跳與火種', opts: ['2 首嗨歌組曲', '1 首嗨歌＋1 首部落節奏'], defaultOpt: '2 首嗨歌組曲', owner: '' },
+      { id: 'd3', title: '趣味互動遊戲拍板', opts: ['A. 山豬抱團（進階版）', 'B. 部落傳聲筒（動作接力）'], defaultOpt: 'A. 山豬抱團（進階版）', owner: '' },
+      { id: 'd4', title: '房多多的故事呈現', opts: ['主持人訪談＋3 題二選一', '創辦人精簡短講'], defaultOpt: '主持人訪談＋3 題二選一', owner: '' },
+      { id: 'd5', title: '2026 年度回顧方式', opts: ['A. 4 分鐘影片＋真人點名', 'B. 無螢幕串講＋真人點名'], defaultOpt: 'A. 4 分鐘影片＋真人點名', owner: '' },
+      { id: 'd6', title: '2027 展望口號文案', opts: ['「一起放山豬，越衝越自由」', '另擬團隊專屬口號'], defaultOpt: '「一起放山豬，越衝越自由」', owner: '' },
+      { id: 'd7', title: '營主營火舞對拍', opts: ['4 個 8 拍＋三段加速', '依營主既有版本微調'], defaultOpt: '4 個 8 拍＋三段加速', owner: '' },
+      { id: 'd8', title: '第二階段轉場交接', opts: ['戰旗雙列＋藍牙喇叭行軍', '自由跟隨音樂移動'], defaultOpt: '戰旗雙列＋藍牙喇叭行軍', owner: '' }
+    ];
+
+    const STORAGE_KEY = 'wild_boar_stage1_state_v1';
+
+    let state = {
+      activeTab: 'overview',
+      mode: 'standard', // standard | cold
+      selectedSegmentId: 'opening',
+      segmentOptions: { game: 'huddle', story: 'interview', recap: 'video' },
+      segmentNotes: {},
+      decisions: {},
+      soundOn: true
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!state.segmentOptions) state.segmentOptions = { game: 'huddle', story: 'interview', recap: 'video' };
+          if (!state.segmentNotes) state.segmentNotes = {};
+          if (!state.decisions) state.decisions = {};
+        }
+      } catch (e) {}
+
+      DECISIONS_INIT.forEach(d => {
+        if (!state.decisions[d.id]) {
+          state.decisions[d.id] = { done: false, choice: d.defaultOpt, owner: d.owner || '' };
+        }
+      });
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getSegDuration(seg) {
+      return state.mode === 'cold' ? seg.coldMin : seg.stdMin;
+    }
+
+    function getTotalDuration() {
+      return SEGMENTS.reduce((sum, s) => sum + getSegDuration(s), 0);
+    }
+
+    function formatTimeRange(segIdx) {
+      let minsFromStart = 0;
+      for (let i = 0; i < segIdx; i++) minsFromStart += getSegDuration(SEGMENTS[i]);
+      const startTotal = 21 * 60 + 30 + minsFromStart;
+      const endTotal = startTotal + getSegDuration(SEGMENTS[segIdx]);
+      const fmt = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+      return `${fmt(startTotal)}–${fmt(endTotal)}`;
+    }
+
+    function updateKPIs() {
+      const total = getTotalDuration();
+      document.getElementById('kpi-duration').textContent = `${total} 分鐘`;
+      const coldBanner = document.getElementById('cold-banner');
+      if (state.mode === 'cold') {
+        coldBanner.classList.remove('hidden');
+        document.getElementById('cold-total-min').textContent = total;
+        document.getElementById('kpi-game').textContent = '部落傳聲筒（雨備）';
+      } else {
+        coldBanner.classList.add('hidden');
+        const gOpt = state.segmentOptions.game;
+        document.getElementById('kpi-game').textContent = gOpt === 'charade' ? '部落傳聲筒（接力）' : '山豬抱團（進階版）';
+      }
+
+      const doneCount = DECISIONS_INIT.filter(d => state.decisions[d.id]?.done).length;
+      document.getElementById('kpi-decisions').textContent = `${doneCount} / ${DECISIONS_INIT.length}`;
+      const pct = Math.round((doneCount / DECISIONS_INIT.length) * 100);
+      const pctEl = document.getElementById('decision-pct');
+      const barEl = document.getElementById('decision-progress-bar');
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (barEl) barEl.style.width = `${pct}%`;
+
+      document.getElementById('mode-standard').classList.toggle('active', state.mode === 'standard');
+      document.getElementById('mode-cold').classList.toggle('active', state.mode === 'cold');
+    }
+
+    // Chart.js Emotion Curve
+    let emotionChartInstance = null;
+    function renderEmotionChart() {
+      const canvas = document.getElementById('emotionChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
+      const labels = SEGMENTS.map(s => s.shortTitle);
+      const optData = SEGMENTS.map(s => state.mode === 'cold' && s.id === 'game' ? 91 : s.optEnergy);
+      const baseData = SEGMENTS.map(s => s.baseEnergy);
+
+      if (emotionChartInstance) {
+        emotionChartInstance.data.labels = labels;
+        emotionChartInstance.data.datasets[0].data = optData;
+        emotionChartInstance.data.datasets[1].data = baseData;
+        emotionChartInstance.update();
+        return;
+      }
+
+      emotionChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '優化後熱度',
+              data: optData,
+              borderColor: '#e86f34',
+              backgroundColor: 'rgba(232, 111, 52, 0.16)',
+              borderWidth: 2.5,
+              tension: 0.35,
+              fill: true,
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              pointBackgroundColor: '#f2b35d',
+              pointBorderColor: '#14110f',
+              pointBorderWidth: 1.5
+            },
+            {
+              label: '原企劃初稿',
+              data: baseData,
+              borderColor: '#7a6d61',
+              borderDash: [5, 5],
+              borderWidth: 1.75,
+              tension: 0.35,
+              fill: false,
+              pointRadius: 3,
+              pointHoverRadius: 5,
+              pointBackgroundColor: '#7a6d61'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#27201c',
+              borderColor: 'rgba(246, 239, 230, 0.2)',
+              borderWidth: 1,
+              titleColor: '#f6efe6',
+              bodyColor: '#c4b5a5',
+              padding: 10,
+              callbacks: {
+                label: item => `${item.dataset.label}：${item.parsed.y} 分`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(246, 239, 230, 0.05)' },
+              ticks: { color: '#b9a896', font: { size: 11 } }
+            },
+            y: {
+              min: 20,
+              max: 100,
+              grid: { color: 'rgba(246, 239, 230, 0.07)' },
+              ticks: {
+                color: '#938476',
+                font: { size: 11 },
+                stepSize: 20
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderOverviewTable() {
+      const tbody = document.getElementById('overview-tbody');
+      tbody.innerHTML = SEGMENTS.map((seg, idx) => {
+        const dur = getSegDuration(seg);
+        const range = formatTimeRange(idx);
+        const barColor = seg.optEnergy >= 85 ? 'var(--accent-ember)' : seg.optEnergy >= 72 ? 'var(--accent-amber)' : 'var(--accent-pine)';
+        return `
+          <tr class="row-hover cursor-pointer transition-colors" data-open-seg="${seg.id}">
+            <td class="px-4 py-3 tabular text-xs sm:text-sm text-[var(--accent-amber)] whitespace-nowrap">${range}</td>
+            <td class="px-3 py-3 tabular text-xs text-[var(--text-secondary)] whitespace-nowrap">${dur} 分</td>
+            <td class="px-3 py-3 font-medium text-[var(--text-primary)] whitespace-nowrap">${seg.title}</td>
+            <td class="px-3 py-3 text-xs text-[var(--text-secondary)] hidden md:table-cell">${seg.goal}</td>
+            <td class="px-3 py-3 text-xs text-[var(--text-muted)] hidden lg:table-cell">${seg.audio}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-2 justify-end">
+                <div class="energy-bar-bg w-14 hidden sm:block">
+                  <div class="energy-bar-fill" style="width:${seg.optEnergy}%; background-color:${barColor};"></div>
+                </div>
+                <span class="tabular text-xs font-semibold text-[var(--text-secondary)] w-6">${seg.optEnergy}</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-open-seg]').forEach(row => {
+        row.addEventListener('click', () => {
+          state.selectedSegmentId = row.getAttribute('data-open-seg');
+          switchTab('segments');
+          saveState();
+        });
+      });
+    }
+
+    function renderSegmentsView() {
+      const selector = document.getElementById('segment-selector');
+      selector.innerHTML = SEGMENTS.map((seg, i) => {
+        const active = seg.id === state.selectedSegmentId;
+        return `
+          <button type="button" data-seg-id="${seg.id}" class="seg-pill px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'chip-active font-semibold' : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'}">
+            <span class="tabular opacity-75 mr-1">${i + 1}.</span>${seg.title}
+          </button>
+        `;
+      }).join('');
+
+      selector.querySelectorAll('[data-seg-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedSegmentId = btn.getAttribute('data-seg-id');
+          saveState();
+          renderSegmentsView();
+        });
+      });
+
+      const idx = Math.max(0, SEGMENTS.findIndex(s => s.id === state.selectedSegmentId));
+      const seg = SEGMENTS[idx];
+      const dur = getSegDuration(seg);
+      const range = formatTimeRange(idx);
+      const currentOpt = state.segmentOptions[seg.id];
+      const note = state.segmentNotes[seg.id] || '';
+
+      const optionsHtml = seg.options && seg.options.length ? `
+        <div class="mt-5 pt-4 border-t border-[var(--border-subtle)]">
+          <div class="text-xs font-medium text-[var(--text-muted)] mb-2">${seg.optionsLabel}</div>
+          <div class="flex flex-wrap gap-2">
+            ${seg.options.map(o => `
+              <button type="button" data-opt-seg="${seg.id}" data-opt-val="${o.id}" class="ghost-btn px-3 py-1.5 text-xs ${currentOpt === o.id ? 'chip-active font-semibold' : ''}">
+                ${o.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const card = document.getElementById('segment-detail-card');
+      card.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 rounded-full bg-[var(--accent-ember-soft)] text-[var(--accent-amber)] tabular font-semibold">${range}</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)] tabular">${dur} 分鐘</span>
+              <span class="px-2.5 py-0.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-secondary)]">預期熱度 ${seg.optEnergy}</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mt-2.5">${idx + 1}. ${seg.title}</h2>
+            <p class="text-sm text-[var(--text-secondary)] mt-1">${seg.goal} — <span class="text-[var(--text-muted)]">音控／道具：${seg.audio}</span></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="btn-seg-jump-timer" class="ember-btn px-3.5 py-2 text-xs inline-flex items-center gap-1.5">
+              <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+              帶入倒數計時
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-3">
+          ${seg.steps.map(st => `
+            <div class="surface-sub p-4 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4">
+              <div class="text-xs tabular font-semibold text-[var(--accent-amber)] sm:w-24 shrink-0 pt-0.5">${st.t}</div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-semibold text-[var(--text-primary)]">${st.name}</div>
+                <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">${st.desc}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <div class="surface-sub p-4">
+            <div class="text-xs font-semibold text-[var(--accent-amber)] mb-1.5">主持人串場金句</div>
+            <p class="text-sm text-[var(--text-primary)] leading-relaxed">${seg.script}</p>
+          </div>
+          <div class="surface-sub p-4">
+            <div class="text-xs font-semibold text-[var(--accent-pine)] mb-1.5">控場與音控提醒</div>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">${seg.tip}</p>
+          </div>
+        </div>
+
+        ${optionsHtml}
+
+        <div class="mt-5 pt-4 border-t border-[var(--border-subtle)]">
+          <label for="seg-note-input" class="block text-xs font-medium text-[var(--text-muted)] mb-1.5">此環節的現場備註／定案調整（自動保存）</label>
+          <textarea id="seg-note-input" rows="2" class="w-full px-3 py-2 text-xs sm:text-sm" placeholder="例如：確認由哪位夥伴主控、加哪首指定曲目…">${escapeHtml(note)}</textarea>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between gap-2">
+          <button type="button" id="btn-prev-seg" class="ghost-btn px-3.5 py-2 text-xs inline-flex items-center gap-1" ${idx === 0 ? 'disabled style="opacity:0.4;pointer-events:none;"' : ''}>
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>上一段
+          </button>
+          <button type="button" id="btn-next-seg" class="ghost-btn px-3.5 py-2 text-xs inline-flex items-center gap-1" ${idx === SEGMENTS.length - 1 ? 'disabled style="opacity:0.4;pointer-events:none;"' : ''}>
+            下一段<i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `;
+
+      card.querySelectorAll('[data-opt-seg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sId = btn.getAttribute('data-opt-seg');
+          const val = btn.getAttribute('data-opt-val');
+          state.segmentOptions[sId] = val;
+          saveState();
+          updateKPIs();
+          renderSegmentsView();
+          showToast('已更新此環節方案選擇');
+        });
+      });
+
+      document.getElementById('seg-note-input').addEventListener('input', e => {
+        state.segmentNotes[seg.id] = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('btn-prev-seg').addEventListener('click', () => {
+        if (idx > 0) {
+          state.selectedSegmentId = SEGMENTS[idx - 1].id;
+          saveState();
+          renderSegmentsView();
+        }
+      });
+
+      document.getElementById('btn-next-seg').addEventListener('click', () => {
+        if (idx < SEGMENTS.length - 1) {
+          state.selectedSegmentId = SEGMENTS[idx + 1].id;
+          saveState();
+          renderSegmentsView();
+        }
+      });
+
+      document.getElementById('btn-seg-jump-timer').addEventListener('click', () => {
+        const sel = document.getElementById('timer-segment-select');
+        sel.value = seg.id;
+        resetTimerToSelected();
+        switchTab('live');
+        showToast(`已載入「${seg.title}」倒數計時`);
+      });
+
+      refreshIcons();
+    }
+
+    function renderDecisions() {
+      const container = document.getElementById('decisions-list');
+      container.innerHTML = DECISIONS_INIT.map((d, i) => {
+        const cur = state.decisions[d.id] || { done: false, choice: d.defaultOpt, owner: '' };
+        return `
+          <div class="surface-card p-4 transition-colors ${cur.done ? 'border-[var(--accent-pine)]' : ''}">
+            <div class="flex items-start gap-3">
+              <input type="checkbox" class="ember-check mt-0.5 shrink-0" data-dec-done="${d.id}" ${cur.done ? 'checked' : ''} aria-label="標記 ${d.title} 已拍板" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-sm font-semibold ${cur.done ? 'text-[var(--accent-pine)]' : 'text-[var(--text-primary)]'}">
+                    ${i + 1}. ${d.title}
+                  </div>
+                  ${cur.done ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-[var(--accent-pine-soft)] text-[var(--accent-pine)] font-medium shrink-0">已拍板</span>' : ''}
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                  ${d.opts.map(opt => `
+                    <button type="button" data-dec-choice="${d.id}" data-val="${escapeHtml(opt)}" class="ghost-btn px-2.5 py-1 text-xs ${cur.choice === opt ? 'chip-active font-medium' : ''}">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="mt-3">
+                  <input type="text" data-dec-owner="${d.id}" value="${escapeHtml(cur.owner)}" placeholder="負責人／補充備註（例：阿明負責剪片）" class="w-full px-2.5 py-1.5 text-xs" />
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-dec-done]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const id = chk.getAttribute('data-dec-done');
+          state.decisions[id].done = chk.checked;
+          saveState();
+          updateKPIs();
+          renderDecisions();
+        });
+      });
+
+      container.querySelectorAll('[data-dec-choice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-dec-choice');
+          state.decisions[id].choice = btn.getAttribute('data-val');
+          saveState();
+          renderDecisions();
+        });
+      });
+
+      container.querySelectorAll('[data-dec-owner]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const id = inp.getAttribute('data-dec-owner');
+          state.decisions[id].owner = inp.value;
+          saveState();
+        });
+      });
+    }
+
+    // Live Timer Logic
+    let timerInterval = null;
+    let timerTotalSec = 600;
+    let timerRemainSec = 600;
+    let audioCtx = null;
+
+    function playBeep(freq = 660, duration = 0.14) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function populateTimerSelect() {
+      const sel = document.getElementById('timer-segment-select');
+      const prev = sel.value;
+      sel.innerHTML = SEGMENTS.map((s, i) => `<option value="${s.id}">${i + 1}. ${s.title}（${getSegDuration(s)} 分）</option>`).join('');
+      sel.value = prev && SEGMENTS.some(s => s.id === prev) ? prev : SEGMENTS[0].id;
+    }
+
+    function renderTimer() {
+      const m = Math.floor(timerRemainSec / 60);
+      const s = timerRemainSec % 60;
+      document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const pct = timerTotalSec > 0 ? Math.max(0, Math.min(100, (timerRemainSec / timerTotalSec) * 100)) : 0;
+      document.getElementById('timer-progress').style.width = `${pct}%`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function resetTimerToSelected() {
+      stopTimer();
+      const segId = document.getElementById('timer-segment-select').value;
+      const seg = SEGMENTS.find(s => s.id === segId) || SEGMENTS[0];
+      timerTotalSec = getSegDuration(seg) * 60;
+      timerRemainSec = timerTotalSec;
+      document.getElementById('timer-phase-label').textContent = `${seg.title}・待命中`;
+      renderTimer();
+    }
+
+    // Charade Deck
+    let charadeDeck = [...CHARADE_DECK_INIT];
+    function updateCharadeCount() {
+      document.getElementById('charade-remaining').textContent = charadeDeck.length;
+    }
+
+    // Huddle Draw
+    let lastHuddleIdx = 1;
+    function drawHuddle() {
+      let nextIdx = Math.floor(Math.random() * HUDDLE_PRESETS.length);
+      if (nextIdx === lastHuddleIdx) nextIdx = (nextIdx + 1) % HUDDLE_PRESETS.length;
+      lastHuddleIdx = nextIdx;
+      const item = HUDDLE_PRESETS[nextIdx];
+      document.getElementById('huddle-num').textContent = item.num;
+      document.getElementById('huddle-tag').textContent = item.tag;
+      document.getElementById('huddle-cond').textContent = item.cond;
+      document.getElementById('huddle-tip').textContent = item.tip;
+      playBeep(587, 0.1);
+    }
+
+    // Export summary text
+    function buildSummaryText() {
+      const lines = [
+        '【放山豬跨年祭｜第一階段晚會定案摘要】',
+        `日期時間：2026/12/31 21:30 起（目前模式：${state.mode === 'cold' ? '低溫／雨備精簡模式' : '標準模式'}，共 ${getTotalDuration()} 分鐘）`,
+        '地點：牛鬥一角宜蘭露營區｜部落運動會舞台區',
+        '',
+        '一、流程時間軸：'
+      ];
+      SEGMENTS.forEach((s, i) => {
+        const note = (state.segmentNotes[s.id] || '').trim();
+        lines.push(`${i + 1}. ${formatTimeRange(i)} (${getSegDuration(s)}m) ${s.title}｜${s.goal}${note ? `［備註：${note}］` : ''}`);
+      });
+      lines.push('', '二、夥伴會議拍板進度：');
+      DECISIONS_INIT.forEach((d, i) => {
+        const cur = state.decisions[d.id];
+        lines.push(`${cur.done ? '[x]' : '[ ]'} ${i + 1}. ${d.title}：${cur.choice}${cur.owner ? `（負責／備註：${cur.owner}）` : ''}`);
+      });
+      return lines.join('\n');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製到剪貼簿')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製到剪貼簿');
+      } catch (e) {
+        showToast('請手動選取文字複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
+      ['overview', 'segments', 'live', 'decisions'].forEach(id => {
+        document.getElementById(`view-${id}`).classList.toggle('hidden', id !== tab);
+      });
+      if (tab === 'overview') renderEmotionChart();
+      if (tab === 'segments') renderSegmentsView();
+      if (tab === 'decisions') renderDecisions();
+      saveState();
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    // Bind global events
+    function bindEvents() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('mode-standard').addEventListener('click', () => {
+        state.mode = 'standard';
+        saveState();
+        updateKPIs();
+        populateTimerSelect();
+        renderOverviewTable();
+        renderEmotionChart();
+        if (state.activeTab === 'segments') renderSegmentsView();
+        showToast('已切換為標準 90 分鐘模式');
+      });
+
+      document.getElementById('mode-cold').addEventListener('click', () => {
+        state.mode = 'cold';
+        saveState();
+        updateKPIs();
+        populateTimerSelect();
+        renderOverviewTable();
+        renderEmotionChart();
+        if (state.activeTab === 'segments') renderSegmentsView();
+        showToast('已切換為低溫／雨備精簡模式');
+      });
+
+      // Timer buttons
+      document.getElementById('timer-segment-select').addEventListener('change', resetTimerToSelected);
+      document.getElementById('btn-timer-start').addEventListener('click', () => {
+        if (timerInterval) return;
+        const segId = document.getElementById('timer-segment-select').value;
+        const seg = SEGMENTS.find(s => s.id === segId) || SEGMENTS[0];
+        document.getElementById('timer-phase-label').textContent = `${seg.title}・進行中`;
+        playBeep(523, 0.08);
+        timerInterval = setInterval(() => {
+          if (timerRemainSec > 0) {
+            timerRemainSec -= 1;
+            renderTimer();
+            if (timerRemainSec === 60) {
+              playBeep(784, 0.12);
+              showToast('提醒：此環節剩餘最後 1 分鐘');
+            }
+          } else {
+            stopTimer();
+            playBeep(880, 0.25);
+            document.getElementById('timer-phase-label').textContent = `${seg.title}・時間到`;
+            showToast(`「${seg.title}」時間到！請無縫墊樂轉場`);
+          }
+        }, 1000);
+      });
+
+      document.getElementById('btn-timer-pause').addEventListener('click', () => {
+        if (!timerInterval) return;
+        stopTimer();
+        document.getElementById('timer-phase-label').textContent = '已暫停';
+      });
+
+      document.getElementById('btn-timer-reset').addEventListener('click', resetTimerToSelected);
+
+      document.getElementById('btn-timer-minus').addEventListener('click', () => {
+        timerRemainSec = Math.max(0, timerRemainSec - 60);
+        renderTimer();
+      });
+
+      document.getElementById('btn-timer-plus').addEventListener('click', () => {
+        timerRemainSec += 60;
+        if (timerRemainSec > timerTotalSec) timerTotalSec = timerRemainSec;
+        renderTimer();
+      });
+
+      document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        document.getElementById('sound-label').textContent = state.soundOn ? '音效開' : '音效關';
+        saveState();
+      });
+
+      // Randomizers
+      document.getElementById('btn-draw-huddle').addEventListener('click', drawHuddle);
+      document.getElementById('btn-next-charade').addEventListener('click', () => {
+        if (charadeDeck.length === 0) {
+          showToast('題庫已全部抽完，請點「洗牌重來」');
+          return;
+        }
+        const i = Math.floor(Math.random() * charadeDeck.length);
+        const [picked] = charadeDeck.splice(i, 1);
+        document.getElementById('charade-text').textContent = picked;
+        updateCharadeCount();
+        playBeep(659, 0.1);
+      });
+
+      document.getElementById('btn-reset-charade').addEventListener('click', () => {
+        charadeDeck = [...CHARADE_DECK_INIT];
+        document.getElementById('charade-text').textContent = '已洗牌，點「翻下一題」抽題';
+        updateCharadeCount();
+        showToast('題庫已重新洗牌');
+      });
+
+      // Export & Decisions actions
+      document.getElementById('btn-export').addEventListener('click', () => {
+        document.getElementById('export-preview').value = buildSummaryText();
+        document.getElementById('export-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-close-modal').addEventListener('click', () => {
+        document.getElementById('export-modal').classList.add('hidden');
+      });
+
+      document.getElementById('export-modal').addEventListener('click', e => {
+        if (e.target.id === 'export-modal') document.getElementById('export-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-modal-copy').addEventListener('click', () => {
+        copyText(document.getElementById('export-preview').value);
+      });
+
+      document.getElementById('btn-download-txt').addEventListener('click', () => {
+        const blob = new Blob([buildSummaryText()], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '放山豬跨年祭_第一階段晚會定案摘要.txt';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+        showToast('已開始下載 .txt 摘要');
+      });
+
+      document.getElementById('btn-copy-summary').addEventListener('click', () => {
+        copyText(buildSummaryText());
+      });
+
+      document.getElementById('btn-reset-decisions').addEventListener('click', () => {
+        DECISIONS_INIT.forEach(d => {
+          state.decisions[d.id] = { done: false, choice: d.defaultOpt, owner: '' };
+        });
+        saveState();
+        updateKPIs();
+        renderDecisions();
+        showToast('已重設所有拍板項目');
+      });
+    }
+
+    // Init
+    loadState();
+    populateTimerSelect();
+    resetTimerToSelected();
+    updateCharadeCount();
+    document.getElementById('sound-label').textContent = state.soundOn ? '音效開' : '音效關';
+    updateKPIs();
+    renderOverviewTable();
+    renderEmotionChart();
+    bindEvents();
+    switchTab(state.activeTab || 'overview');
+  </script>
+</body>
+</html>
