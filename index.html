@@ -755,9 +755,11 @@
 
     function renderCoverView() {
       return `
-        <div class="flex-1 flex flex-col fade-in bg-[#162015] relative" style="min-height: 100dvh; max-height: 100dvh; overflow: hidden;">
-          <img src="${ASSETS.posterCover}" alt="放山豬入山放養計畫 2026→2027 活動封面海報" class="w-full h-full block" style="object-fit: cover; object-position: center top;" />
-          <div class="absolute bottom-0 inset-x-0 z-20 px-5 pt-10 pb-5 bg-gradient-to-t from-[#162015] via-[#162015]/90 to-transparent">
+        <div class="flex-1 flex flex-col fade-in bg-[#162015]" style="min-height: 100dvh;">
+          <div style="flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: center; background: #162015;">
+            <img src="${ASSETS.posterCover}" alt="放山豬入山放養計畫 2026→2027 活動封面海報" class="w-full block" style="height: auto; object-fit: contain; object-position: center bottom;" />
+          </div>
+          <div class="px-5" style="flex-shrink: 0; padding-top: 14px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: #162015;">
             <button type="button" data-action="start-camp" class="btn-forest w-full py-3.5 rounded-xl font-black text-base tracking-wider flex items-center justify-center gap-2 border border-[#E6D5B3]/40">
               <span>⛺</span>
               <span>${state.user.checkedIn ? "進入放養生活指南" : "開始放養"}</span>
