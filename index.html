@@ -641,9 +641,17 @@
     };
 
     const STORAGE_KEY = "wild_boar_camp_2027_v1";
+    // 請將部署完成的 Google Apps Script 網頁應用程式網址（結尾為 /exec）貼入下方引號內
+    const TRACKING_ENDPOINT = "https://script.google.com/macros/s/AKfycbyrLWHV-Fq06BjDtdcBGnJGkpNGtAGWwm3C4X5CH3Lyqby6YLSprSNNECxT-hQpfW-k/exec";
+    const OPEN_PING_COOLDOWN_MS = 30 * 60 * 1000;
 
     const state = {
       user: { name: "", team: "", checkedIn: false },
+      deviceId: "",
+      pendingSync: [],
+      lastSyncAt: "",
+      lastOpenPingAt: 0,
+      syncStatus: TRACKING_ENDPOINT ? "idle" : "unconfigured", // "unconfigured" | "idle" | "syncing" | "synced" | "pending"
       view: "cover",
       gearTab: 0,
       gearMode: "interactive", // "interactive" | "poster"
@@ -651,19 +659,54 @@
       checkedGear: {}
     };
 
+    function createDeviceId() {
+      const rand = Math.random().toString(36).slice(2, 10);
+      const ts = Date.now().toString(36).slice(-4);
+      return `wb_${ts}${rand}`;
+    }
+
+    function detectSourceEnv() {
+      if (/Line\//i.test(navigator.userAgent || "")) return "LINE";
+      const isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      return isStandalone ? "PWA" : "Browser";
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed.user && parsed.user.checkedIn && parsed.user.name) {
-          state.user = parsed.user;
-        }
-        if (parsed.checkedGear && typeof parsed.checkedGear === "object") {
-          state.checkedGear = parsed.checkedGear;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.user && parsed.user.checkedIn && parsed.user.name) {
+            state.user = parsed.user;
+          }
+          if (parsed.checkedGear && typeof parsed.checkedGear === "object") {
+            state.checkedGear = parsed.checkedGear;
+          }
+          if (typeof parsed.deviceId === "string" && parsed.deviceId) {
+            state.deviceId = parsed.deviceId;
+          }
+          if (Array.isArray(parsed.pendingSync)) {
+            state.pendingSync = parsed.pendingSync;
+          }
+          if (typeof parsed.lastSyncAt === "string") {
+            state.lastSyncAt = parsed.lastSyncAt;
+          }
+          if (typeof parsed.lastOpenPingAt === "number") {
+            state.lastOpenPingAt = parsed.lastOpenPingAt;
+          }
         }
       } catch (e) {
         // Ignore storage restrictions in sandbox
+      }
+      if (!state.deviceId) {
+        state.deviceId = createDeviceId();
+        saveState();
+      }
+      if (TRACKING_ENDPOINT) {
+        if (state.pendingSync.length > 0) state.syncStatus = "pending";
+        else if (state.lastSyncAt) state.syncStatus = "synced";
+      } else {
+        state.syncStatus = "unconfigured";
       }
     }
 
@@ -671,11 +714,116 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           user: state.user,
-          checkedGear: state.checkedGear
+          checkedGear: state.checkedGear,
+          deviceId: state.deviceId,
+          pendingSync: state.pendingSync.slice(-20),
+          lastSyncAt: state.lastSyncAt,
+          lastOpenPingAt: state.lastOpenPingAt
         }));
       } catch (e) {
         // Ignore storage restrictions in sandbox
       }
+    }
+
+    function getSyncBadgeText() {
+      if (!TRACKING_ENDPOINT) return "📱 報到資料僅存本機（待填入雲端網址）";
+      if (state.syncStatus === "syncing") return "☁️ 正在同步報到狀態...";
+      if (state.pendingSync.length > 0 || !navigator.onLine) return "⏳ 待有訊號後自動補傳";
+      if (state.lastSyncAt) return `☁️ 已同步（${state.lastSyncAt.slice(5, 16)}）`;
+      return "☁️ 雲端報到追蹤已連線";
+    }
+
+    function refreshSyncBadges() {
+      const text = getSyncBadgeText();
+      document.querySelectorAll("[data-sync-badge]").forEach(el => {
+        el.textContent = text;
+      });
+    }
+
+    let gearSyncTimer = null;
+    let isFlushingSync = false;
+
+    function enqueueTrackingEvent(eventType) {
+      if (!state.user || !state.user.checkedIn || !state.user.name || !state.user.team) return;
+      const prog = getGearProgress();
+      const payload = {
+        deviceId: state.deviceId || createDeviceId(),
+        name: state.user.name,
+        team: state.user.team,
+        gearDone: prog.done,
+        gearTotal: prog.total,
+        gearPct: prog.pct,
+        eventType,
+        source: detectSourceEnv(),
+        clientTime: new Date().toISOString()
+      };
+      if (!state.deviceId) state.deviceId = payload.deviceId;
+      state.pendingSync.push(payload);
+      if (state.pendingSync.length > 20) {
+        state.pendingSync = state.pendingSync.slice(-20);
+      }
+      if (TRACKING_ENDPOINT) {
+        state.syncStatus = navigator.onLine ? "syncing" : "pending";
+      }
+      saveState();
+      refreshSyncBadges();
+      flushSyncQueue();
+    }
+
+    function scheduleGearSync() {
+      if (!state.user || !state.user.checkedIn) return;
+      if (gearSyncTimer) clearTimeout(gearSyncTimer);
+      gearSyncTimer = setTimeout(() => {
+        enqueueTrackingEvent("裝備更新");
+      }, 2500);
+    }
+
+    async function flushSyncQueue() {
+      if (!TRACKING_ENDPOINT || isFlushingSync || state.pendingSync.length === 0 || !navigator.onLine) {
+        refreshSyncBadges();
+        return;
+      }
+      isFlushingSync = true;
+      state.syncStatus = "syncing";
+      refreshSyncBadges();
+
+      try {
+        while (state.pendingSync.length > 0 && navigator.onLine) {
+          const item = state.pendingSync[0];
+          const res = await fetch(TRACKING_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(item)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          let json = null;
+          try { json = await res.json(); } catch (_) {}
+          if (json && json.ok === false) throw new Error(json.error || "sync failed");
+
+          state.pendingSync.shift();
+          state.lastSyncAt = (json && json.serverTime) ? json.serverTime : new Date().toISOString().replace("T", " ").slice(0, 19);
+          saveState();
+        }
+        state.syncStatus = state.pendingSync.length === 0 ? "synced" : "pending";
+      } catch (e) {
+        state.syncStatus = "pending";
+      } finally {
+        isFlushingSync = false;
+        saveState();
+        refreshSyncBadges();
+      }
+    }
+
+    function pingOpenIfDue() {
+      if (!state.user || !state.user.checkedIn) return;
+      const now = Date.now();
+      if (now - state.lastOpenPingAt < OPEN_PING_COOLDOWN_MS) {
+        flushSyncQueue();
+        return;
+      }
+      state.lastOpenPingAt = now;
+      saveState();
+      enqueueTrackingEvent("開啟手冊");
     }
 
     let toastTimer = null;
@@ -896,10 +1044,13 @@
               `).join("")}
             </div>
 
-            <!-- Offline Status Strip -->
-            <div class="mt-3 flex justify-center">
+            <!-- Offline & Cloud Sync Status Strip -->
+            <div class="mt-3 flex flex-col items-center gap-1.5">
               <span data-offline-badge class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#E8F3E9] text-[#214223] border border-[#B9D8BC]">
                 ${getOfflineBadgeText()}
+              </span>
+              <span data-sync-badge class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold bg-[#FFF6E5] text-[#6E3D1C] border border-[#E8C58E]">
+                ${getSyncBadgeText()}
               </span>
             </div>
 
@@ -1364,8 +1515,11 @@
             errEl.classList.remove("hidden");
             return;
           }
+          const isSwitch = Boolean(state.user && state.user.checkedIn);
           state.user = { name, team, checkedIn: true };
+          state.lastOpenPingAt = Date.now();
           saveState();
+          enqueueTrackingEvent(isSwitch ? "切換報到" : "首次報到");
           showToast(`歡迎 ${name} 加入放養行列！`);
           navigate("home");
         });
@@ -1409,6 +1563,7 @@
             document.getElementById("do-reset-btn").addEventListener("click", () => {
               state.checkedGear = {};
               saveState();
+              scheduleGearSync();
               closeModal();
               showToast("已重設全部裝備清單");
               render();
@@ -1467,6 +1622,7 @@
           if (nowProg.done === nowProg.total && prevDone < nowProg.total) {
             showToast("🎉 35 項裝備全數備齊！準備上山放養！");
           }
+          scheduleGearSync();
         });
       });
 
@@ -1513,8 +1669,14 @@
       });
     }
 
-    window.addEventListener("online", refreshOfflineBadges);
-    window.addEventListener("offline", refreshOfflineBadges);
+    window.addEventListener("online", () => {
+      refreshOfflineBadges();
+      flushSyncQueue();
+    });
+    window.addEventListener("offline", () => {
+      refreshOfflineBadges();
+      refreshSyncBadges();
+    });
 
     if ("serviceWorker" in navigator && !isLineInApp) {
       window.addEventListener("load", () => {
@@ -1533,6 +1695,7 @@
 
     loadState();
     render();
+    pingOpenIfDue();
   </script>
 </body>
 </html>
