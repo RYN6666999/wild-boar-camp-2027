@@ -1,4 +1,4 @@
-const CACHE_NAME = "wild-boar-camp-2027-v8";
+const CACHE_NAME = "wild-boar-camp-2027-v9";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -27,6 +27,24 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
+
+  const isHtmlNav = event.request.mode === "navigate" || reqUrl.pathname.endsWith("/") || reqUrl.pathname.endsWith("/index.html");
+
+  if (isHtmlNav) {
+    // Network-first for HTML so updates appear on the first refresh while keeping offline fallback
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cached) => {
