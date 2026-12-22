@@ -621,16 +621,22 @@
 
     const SCHEDULE_DATA = {
       day1: [
-        { time: "10:00", title: "放山豬跨年露營祭｜正式開幕", desc: "主舞台集合開場，認識 5 大分區夥伴與營區生存法則。", tag: "已定案", confirmed: true },
-        { time: "12:00", title: "小隊長安全回報（第 1 次）", desc: "各小隊長清點人數並回報安全狀態；午餐與自由紮營時段。", tag: "安全回報", confirmed: true },
-        { time: "15:00", title: "小隊長安全回報（第 2 次）＋ 下午野放活動", desc: "各小隊長安全回報。詳細分組遊戲內容待規格書定案後補齊。", tag: "待補細項", confirmed: false },
-        { time: "18:00", title: "小隊長安全回報（第 3 次）＋ 晚餐時光", desc: "晚餐與營區交流時段，請記得自備環保餐具與水壺。", tag: "待補細項", confirmed: false },
-        { time: "21:00", title: "小隊長安全回報（第 4 次）", desc: "各小隊長清點人數並回報安全狀態，準備迎接跨年重頭戲。", tag: "安全回報", confirmed: true },
-        { time: "23:00", title: "跨年營火晚會・營火舞・跨年倒數", desc: "23:00 營火區集合教學營火舞 → 店長火把點燃中央營火 → 圍舞同歡 → 跨年前發放仙女棒與煙火音樂倒數 → 手機靜心寫感恩與新希望、琦琦老師與茉莉老師分享。", tag: "已定案", confirmed: true }
+        { time: "10:00", title: "五隊報到・領識別手環", desc: "報到組核對名單並發放兩天憑證手環。第一天無午餐，建議吃飽再上山或自備輕食。", tag: "已定案", confirmed: true },
+        { time: "11:00", title: "開村大會・隊呼計分", desc: "主舞台集合開場，認識 5 大分區夥伴與營區四大紅線，現場比拚隊呼氣勢並列入計分！", tag: "已定案", confirmed: true },
+        { time: "12:00", title: "小隊長安全回報（第 1 次）", desc: "各小隊長清點人數並回報安全狀態；午餐自理與自由交流時間。", tag: "安全回報", confirmed: true },
+        { time: "13:00", title: "紮營佈置・橫向拍隊呼", desc: "掛上團隊布條、三角旗與串燈；攝影組統一用橫向（16:9）幫全隊在帳篷前合照打卡。", tag: "已定案", confirmed: true },
+        { time: "15:00", title: "山林 DJ 派對 ＋ 安全回報（第 2 次）", desc: "午後山林音樂野放時光！小隊長同步清點人數並回報安全狀態。", tag: "已定案", confirmed: true },
+        { time: "16:30", title: "我是大食神 & 烤肉時光", desc: "完成三道料理題目（感動／發財／團隊精神），每道完成立刻橫向（16:9）拍照留存評分！", tag: "已定案", confirmed: true },
+        { time: "18:00", title: "小隊長安全回報（第 3 次）", desc: "各小隊長清點人數並回報安全狀態，持續享受烤肉晚餐與營區交流。", tag: "安全回報", confirmed: true },
+        { time: "21:00", title: "原民／山豬風進場 ＋ 安全回報（第 4 次）", desc: "換上隊服或主題裝扮亮相！小隊長完成第 4 次人數清點與安全回報。", tag: "已定案", confirmed: true },
+        { time: "21:30", title: "跨年晚會（分享與同樂）", desc: "手機靜心寫感恩與新希望、琦琦老師與茉莉老師分享與全場同樂。", tag: "已定案", confirmed: true },
+        { time: "23:00", title: "中央營火點燃 & 仙女棒", desc: "店長統一點燃中央真營火、營火舞同歡；仙女棒由活動組長統一領取與「插水收回」。", tag: "已定案", confirmed: true },
+        { time: "00:00", title: "倒數迎 2027！（宵夜自備泡麵）", desc: "全場倒數迎接新年，宵夜由各單位自備泡麵與點心。", tag: "已定案", confirmed: true }
       ],
       day2: [
-        { time: "上午", title: "2027 新年晨間喚醒與早餐", desc: "詳細早餐供應時間與晨間活動待 12/22 場勘與規格書定案後補齊。", tag: "12/22 後補齊", confirmed: false },
-        { time: "中午", title: "收帳整理・恢復場地・快樂下山", desc: "上山為豬，下山為人！帶走髒衣物與垃圾，完成兩天一夜放養計畫。", tag: "待補確切時間", confirmed: false }
+        { time: "08:30–10:00", title: "晨間早餐・整理行李・收帳", desc: "早餐：煎餃、小饅頭、稀飯、青菜、炒蛋、麵筋、豆漿；餐後整理行李與收帳。", tag: "已定案", confirmed: true },
+        { time: "10:00–12:00", title: "深山部落運動會", desc: "活動組長派員出戰，於中央競賽區公平競賽！遵守運動家精神。", tag: "已定案", confirmed: true },
+        { time: "12:00–13:00", title: "頒獎・領小米酒・場地復原收尾", desc: "運動會頒獎並發放小米酒伴手禮（現場禁開）；午餐提供大會便當。環保／活動／場佈組長須找值星官驗收才能離場！", tag: "已定案", confirmed: true }
       ]
     };
 
@@ -1027,9 +1033,9 @@
                 </div>
               </div>
               <ul class="text-sm text-[#2C1E14] space-y-1.5 pl-4 list-disc font-medium">
-                <li>必備：環保碗、筷子、湯匙、個人水壺／保溫瓶、環保杯。</li>
-                <li>宵夜與嘴饞救星：歡迎自備個人零食、個人泡麵與野餐墊。</li>
-                <li><strong class="text-[#B9381F]">場地規範：全營區全面禁菸、禁酒</strong>，並禁止私自生明火；熱水與供餐動線由主辦統一指引。</li>
+                <li>必備：環保碗筷、湯匙、個人水壺／環保杯、<strong>自己的露營椅</strong>。</li>
+                <li>第一天午餐<strong>無提供，請自理</strong>（建議吃飽再上山或自備輕食）。</li>
+                <li><strong class="text-[#B9381F]">場地規範：全營區全面禁菸、禁酒（小米酒現場禁開）</strong>，並禁止私自生明火。</li>
               </ul>
               <button type="button" data-action="go-gear-p1" class="mt-3 w-full py-2.5 rounded-xl bg-[#EFE3C8] text-[#6E3D1C] text-xs font-extrabold active:scale-95">
                 前往勾選「01 覓食與野餐裝備」→
@@ -1038,17 +1044,21 @@
 
             <div class="paper-card p-4 space-y-2.5">
               <div class="flex items-center justify-between">
-                <h3 class="font-black text-sm text-[#214223]">供餐時段與水源位置</h3>
-                <span class="tbd-badge text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">12/22 場勘後補齊</span>
+                <h3 class="font-black text-sm text-[#214223]">兩天餐食與飲水配置</h3>
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#E4F0E5] text-[#214223]">已定案</span>
               </div>
               <div class="text-xs text-[#6C5846] space-y-2 leading-relaxed">
                 <div class="p-2.5 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
-                  <div class="font-extrabold text-[#6E3D1C]">🍲 12/31 晚餐＆跨年宵夜</div>
-                  <div>待夥伴規格書確認菜單、開飯時間與熱水供應點後填入。</div>
+                  <div class="font-extrabold text-[#6E3D1C]">🔥 12/31 晚餐｜烤肉餐食（16:30 起）</div>
+                  <div>肉片、小雞腿、甜不辣、香腸、牛、蝦子、五花肉、水果。現場備 3 個卡式爐＋3 個韓式烤盤＋瓦斯罐；升級食材與醬料自備。宵夜泡麵點心自理。</div>
                 </div>
                 <div class="p-2.5 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
-                  <div class="font-extrabold text-[#6E3D1C]">☕ 1/1 元旦早餐＆飲水區</div>
-                  <div>待場勘確認飲水機／冰桶／冰箱位置與早餐領取方式後填入。</div>
+                  <div class="font-extrabold text-[#6E3D1C]">☕ 1/1 早餐＆午餐＆飲水</div>
+                  <div>早餐（08:30–10:00）：煎餃、小饅頭、稀飯、青菜、炒蛋、麵筋、豆漿。<br>午餐：大會提供便當（餐飲組長協助發放）。<br>飲水：現場提供飲水機 1 台＋箱水（飲水機實際位置 12/22 場勘定位）。</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[#FFF6E5] border border-[#E8C58E]">
+                  <div class="font-extrabold text-[#8C4514]">👨‍🍳 我是大食神｜三道料理題目</div>
+                  <div>① 一道令人感動的料理　② 一道吃了會發財的料理　③ 一道代表團隊精神的料理。每道完成立刻橫向（16:9）拍照留存評分！</div>
                 </div>
               </div>
             </div>
@@ -1081,17 +1091,17 @@
 
             <div class="paper-card p-4 space-y-2.5">
               <div class="flex items-center justify-between">
-                <h3 class="font-black text-sm text-[#214223]">衛浴熱水與垃圾分類區</h3>
-                <span class="tbd-badge text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">12/22 場勘後補齊</span>
+                <h3 class="font-black text-sm text-[#214223]">衛浴配置與垃圾分類區</h3>
+                <span class="tbd-badge text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">垃圾點待場勘</span>
               </div>
               <div class="text-xs text-[#6C5846] space-y-2 leading-relaxed">
                 <div class="p-2.5 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
-                  <div class="font-extrabold text-[#6E3D1C]">🚿 淋浴間數量、熱水時段與吹風機</div>
-                  <div>待 12/22 場勘實測牛鬥一角衛浴配置後補上建議分流時段。</div>
+                  <div class="font-extrabold text-[#6E3D1C]">🚿 全區 6 間獨立浴室＋6 間廁所</div>
+                  <div>人數較多隊伍或宜蘭團隊多配 1 間；入夜氣溫低，建議趁傍晚或晚會前錯峰盥洗。遇髒亂或缺衛生紙請第一時間通報環保組長，勿將異物丟入馬桶。</div>
                 </div>
                 <div class="p-2.5 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
                   <div class="font-extrabold text-[#6E3D1C]">♻️ 垃圾分類與廚餘集中點</div>
-                  <div>待場勘標記集中點位置與離營整理規則。</div>
+                  <div>待 12/22 場勘標記集中點位置與離營整理動線；結束後環保／活動／場佈組長須找值星官驗收後方可離開。</div>
                 </div>
               </div>
             </div>
@@ -1114,7 +1124,8 @@
                 </div>
               </div>
               <ul class="text-sm text-[#2C1E14] space-y-1.5 pl-4 list-disc font-medium">
-                <li>冬眠標配：睡袋／保暖棉被、防潮保暖睡墊、枕頭；怕吵怕亮請帶耳塞與眼罩。</li>
+                <li>公用睡袋<strong>每隊配發 12 個（全場共 60 個）</strong>；有衛生或習慣考量請務必自備睡袋、軟墊、充氣床。</li>
+                <li>帳篷隔音有限，請務必自備<strong>耳罩、耳塞</strong>，搭配保暖外套、毛帽與備用襪。</li>
                 <li>夜間外出上廁所請攜帶<strong>手電筒／頭燈</strong>與保暖外套、暖暖包。</li>
               </ul>
               <button type="button" data-action="go-gear-p2" class="mt-3 w-full py-2.5 rounded-xl bg-[#EFE3C8] text-[#6E3D1C] text-xs font-extrabold active:scale-95">
@@ -1125,16 +1136,16 @@
             <div class="paper-card p-4 space-y-2.5">
               <div class="flex items-center justify-between">
                 <h3 class="font-black text-sm text-[#214223]">分區營位、電源與安靜時段</h3>
-                <span class="tbd-badge text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">12/22 場勘後補齊</span>
+                <span class="tbd-badge text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">12/22 場勘定位</span>
               </div>
               <div class="text-xs text-[#6C5846] space-y-2 leading-relaxed">
                 <div class="p-2.5 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
                   <div class="font-extrabold text-[#6E3D1C]">⛺ 你的團隊營位（${escapeHtml(state.user.team || "未選擇")}）</div>
-                  <div>待 12/22 場勘完成 5 大分區（台北／宜蘭／新竹／台中／不分區）營位劃分後填入。</div>
+                  <div>五隊宮廷帳規格 3m×3m（布條下緣 ≥170cm，三角旗＋暖白串燈建議高 1.8–2.2m）。實際紮營位置待 12/22 場勘劃分後填入。</div>
                 </div>
                 <div class="p-2.5 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
                   <div class="font-extrabold text-[#6E3D1C]">🔌 電源插座與安靜時段</div>
-                  <div>待確認各區插座負荷與夜間放低音量時間。</div>
+                  <div>待 12/22 場勘確認各區插座負荷與夜間放低音量時間。</div>
                 </div>
               </div>
             </div>
@@ -1268,16 +1279,24 @@
                 <p class="text-xs text-[#5E2A20] mt-1 leading-relaxed">本營區全程<strong>禁止吸菸（含電子煙）與飲酒</strong>，請所有放山豬共同維護清新安全的深山環境。</p>
               </div>
               <div class="p-3 rounded-xl bg-[#FDECE8] border border-[#F2B8AA]">
-                <div class="text-sm font-black text-[#A62E19]">🔥 用火安全規範</div>
-                <p class="text-xs text-[#5E2A20] mt-1 leading-relaxed">營區禁止私自生明火或施放高空煙火；23:00 跨年營火晚會之火把與仙女棒將由主辦統一發放與安全控管。</p>
+                <div class="text-sm font-black text-[#A62E19]">🔥 營火與仙女棒安全 SOP</div>
+                <p class="text-xs text-[#5E2A20] mt-1 leading-relaxed">禁止私自用火、鞭炮與高空煙火；中央營火僅由<strong>店長統一點燃</strong>（周邊清空易燃物並備水桶／滅火設備）。仙女棒由<strong>活動組長</strong>統一領取清點，落實「拿幾支、插水收幾支」（環保組不經手）。</p>
               </div>
               <div class="p-3 rounded-xl bg-[#FFF6E5] border border-[#E8C58E]">
                 <div class="text-sm font-black text-[#8C4514]">📵 營會期間不交換私人聯絡方式</div>
-                <p class="text-xs text-[#6B4A2B] mt-1 leading-relaxed">專心享受當下、放心當一隻快樂放山豬！活動期間請遵守不私下交換個人 LINE 或私人聯絡資訊之規範。</p>
+                <p class="text-xs text-[#6B4A2B] mt-1 leading-relaxed">專心享受當下、放心當一隻快樂放山豬！活動期間統一透過官方活動群組聯繫，不私下交換個人 LINE 或私人聯絡資訊。</p>
               </div>
               <div class="p-3 rounded-xl bg-[#E8F3E9] border border-[#B9D8BC]">
                 <div class="text-sm font-black text-[#214223]">🛡️ 3 小時安全回報制度</div>
-                <p class="text-xs text-[#2E4D30] mt-1 leading-relaxed">12/31 當天 12:00、15:00、18:00、21:00 由各小隊長統一回報人員安全。身體不適或需協助請立即通知小隊長或主辦工作人員。</p>
+                <p class="text-xs text-[#2E4D30] mt-1 leading-relaxed">12/31 當天 12:00、15:00、18:00、21:00 由各小隊長統一回報人員安全。身體不適或需協助請立即通知小隊長或醫護站。</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
+                <div class="text-sm font-black text-[#6E3D1C]">🪪 旅平險辦理與補貼（每人 $100）</div>
+                <p class="text-xs text-[#5B4736] mt-1 leading-relaxed">以各小組為單位自辦投保（涵蓋 12/31–1/1，含受邀朋友）；每人補貼 <strong>100 元</strong>，請保留保單與收據憑證事後統一請款。</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
+                <div class="text-sm font-black text-[#6E3D1C]">✅ 離場驗收硬規定</div>
+                <p class="text-xs text-[#5B4736] mt-1 leading-relaxed">各單位<strong>環保組長、活動組長及場佈組長</strong>，結束時須找值星官確認場地復歸與物資點交，方可離開。</p>
               </div>
             </div>
 
