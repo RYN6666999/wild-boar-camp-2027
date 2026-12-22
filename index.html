@@ -1212,7 +1212,7 @@
 
       return `
         <div class="flex-1 flex flex-col fade-in pb-6">
-          ${renderSubHeader("營區地圖｜牛鬥一角宜蘭露營區", "交通導航與營區地址")}
+          ${renderSubHeader("營區地圖｜牛鬥一角宜蘭露營區", "交通導航與場域配置圖")}
           <div class="px-4 pt-4 space-y-3">
             <!-- Venue Navigation Card -->
             <div class="paper-card p-4">
@@ -1233,6 +1233,23 @@
                   <span>🗺</span><span>開啟 Google 導航</span>
                 </a>
               </div>
+            </div>
+
+            <!-- Venue Map Card -->
+            <div class="paper-card p-4">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-black text-sm text-[#214223]">牛鬥一角 場域圖</h3>
+                <a href="./venue-map.jpg" target="_blank" rel="noopener noreferrer"
+                  class="text-[11px] font-extrabold text-[#6E3D1C] px-2.5 py-0.5 rounded-full bg-[#EFE3C8]">
+                  放大檢視 ↗
+                </a>
+              </div>
+              <a href="./venue-map.jpg" target="_blank" rel="noopener noreferrer" class="block">
+                <img src="./venue-map.jpg" alt="牛鬥一角露營場域圖" class="w-full h-auto block rounded-xl border border-[#E6D5B3]" />
+              </a>
+              <p class="text-[11px] text-[#6C5846] text-center mt-2">
+                點圖片可另開大圖縮放查看（已加入離線快取）
+              </p>
             </div>
           </div>
         </div>

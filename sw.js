@@ -1,10 +1,11 @@
-const CACHE_NAME = "wild-boar-camp-2027-v10";
+const CACHE_NAME = "wild-boar-camp-2027-v11";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./venue-map.jpg"
 ];
 
 self.addEventListener("install", (event) => {
