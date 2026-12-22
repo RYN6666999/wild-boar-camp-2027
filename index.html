@@ -1210,19 +1210,11 @@
       const address = "宜蘭縣三星鄉員山村泰雅一路525巷牛頭203號";
       const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("牛鬥一角宜蘭露營區 " + address);
 
-      const zones = [
-        { icon: "🚩", name: "8 米充氣拱門報到入口", status: "12/22 場勘定位" },
-        { icon: "🔥", name: "主舞台與中央營火區（店長統一點燃）", status: "12/22 場勘定位" },
-        { icon: "⛺", name: "五大分區紮營區（台北／宜蘭／新竹／台中／不分區）", status: "12/22 場勘定位" },
-        { icon: "🚿", name: "衛浴、水源與電源集中點", status: "12/22 場勘定位" },
-        { icon: "🏥", name: "醫護站與緊急集合點", status: "12/22 場勘定位" }
-      ];
-
       return `
         <div class="flex-1 flex flex-col fade-in pb-6">
-          ${renderSubHeader("營區地圖｜牛鬥一角宜蘭露營區", "交通導航與營區分區預留位")}
+          ${renderSubHeader("營區地圖｜牛鬥一角宜蘭露營區", "交通導航與營區地址")}
           <div class="px-4 pt-4 space-y-3">
-            <!-- Venue Card -->
+            <!-- Venue Navigation Card -->
             <div class="paper-card p-4">
               <div class="flex items-center gap-3 mb-3">
                 <img src="${ASSETS.iconMap}" alt="營區地圖" class="w-16 h-12 object-contain rounded-lg" />
@@ -1240,27 +1232,6 @@
                   class="btn-forest py-2.5 rounded-xl text-xs font-extrabold text-center flex items-center justify-center gap-1">
                   <span>🗺</span><span>開啟 Google 導航</span>
                 </a>
-              </div>
-            </div>
-
-            <!-- Placeholder Map Canvas -->
-            <div class="paper-card p-4">
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="font-black text-sm text-[#214223]">營區平面配置圖</h3>
-                <span class="tbd-badge text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">12/22 場勘後上圖</span>
-              </div>
-              <div class="rounded-xl bg-[#F4E9CE] border-2 border-dashed border-[#D3B683] p-5 text-center mb-3">
-                <div class="text-2xl mb-1">🏕️</div>
-                <div class="text-xs font-extrabold text-[#6E3D1C]">營區手繪地圖預留區</div>
-                <div class="text-[11px] text-[#7D6650] mt-1">12/22 場勘確認各分區、電源、水源與醫護站後，將替換為可縮放營區全圖。</div>
-              </div>
-              <div class="space-y-2">
-                ${zones.map(z => `
-                  <div class="flex items-center justify-between gap-2 text-xs bg-[#FAF1DB] px-3 py-2 rounded-lg border border-[#E8D8B8]">
-                    <span class="font-bold text-[#2C1E14]">${z.icon} ${z.name}</span>
-                    <span class="text-[10px] font-extrabold text-[#B25211] shrink-0">${z.status}</span>
-                  </div>
-                `).join("")}
               </div>
             </div>
           </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "wild-boar-camp-2027-v7";
+const CACHE_NAME = "wild-boar-camp-2027-v8";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
