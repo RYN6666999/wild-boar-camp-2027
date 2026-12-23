@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>放山豬跨年祭｜晚會圖像化時序</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
       --bg: #14110f;
@@ -17,237 +16,328 @@
       --pine: #4f9a6e;
       --border: rgba(246, 239, 230, 0.12);
     }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: "Inter", "Noto Sans TC", "PingFang TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       overflow-x: clip;
+      line-height: 1.5;
     }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .story-card {
-      cursor: pointer;
-      transition: transform 160ms ease, border-color 160ms ease;
+    .container { max-width: 1024px; margin: 0 auto; padding: 28px 16px 64px; }
+    @media (min-width: 640px) { .container { padding: 32px 24px 64px; } }
+    .header { border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      padding: 4px 12px; border-radius: 999px; font-size: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
     }
-    .story-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--amber);
+    .badge-amber { color: var(--amber); font-weight: 600; }
+    .badge-pine { color: var(--pine); }
+    .header-row { display: flex; flex-direction: column; gap: 16px; }
+    @media (min-width: 640px) {
+      .header-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    }
+    h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 36px; } }
+    .lead { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+    .nav-group { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 14px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: var(--ember); color: #14110f;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 14px; border-radius: 10px; font-size: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    }
+    .timeline-box {
+      margin-top: 24px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--surface); padding: 16px;
+    }
+    .timeline-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 10px; }
+    .bar {
+      display: flex; width: 100%; height: 14px; border-radius: 999px;
+      overflow: hidden; gap: 2px; background: var(--surface-2);
+    }
+    .bar button { border: 0; padding: 0; height: 100%; }
+    .bar button:hover { opacity: 0.85; }
+    .legend {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 12px; font-size: 11px; color: var(--muted);
+    }
+    @media (min-width: 640px) { .legend { grid-template-columns: repeat(6, 1fr); } }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+
+    .grid { margin-top: 24px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    .story-card {
+      cursor: pointer; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-direction: column; transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .story-card:hover { transform: translateY(-2px); border-color: var(--amber); }
+    .story-wide { grid-column: 1 / -1; }
+    .story-featured { border-color: var(--ember); }
+    .media { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); overflow: hidden; }
+    .media-wide { aspect-ratio: 21 / 9; min-height: 180px; }
+    .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .overlay {
+      position: absolute; inset: 0; padding: 20px;
+      background: linear-gradient(to top, rgba(0,0,0,0.88), rgba(0,0,0,0.32), transparent);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .overlay-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(0,0,0,0.58); color: #f6efe6; }
+    .pill-ember { background: var(--ember); color: #14110f; }
+    .pill-open { font-size: 11px; color: #e5e5e5; background: rgba(0,0,0,0.6); padding: 3px 8px; border-radius: 999px; }
+    .kicker { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+    .card-title { margin: 0; font-size: 22px; font-weight: 800; color: #fff; }
+    .card-title-lg { font-size: 26px; }
+    .card-foot {
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 12px; color: var(--muted);
+    }
+    .chip { padding: 4px 8px; border-radius: 6px; background: var(--surface-2); color: var(--text); flex-shrink: 0; }
+    .substeps { padding: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 12px; }
+    @media (min-width: 640px) { .substeps { grid-template-columns: repeat(4, 1fr); } }
+    .substep { border-radius: 12px; background: var(--surface-2); padding: 12px; }
+    .substep-time { color: var(--amber); font-weight: 700; }
+    .substep-text { color: var(--text); margin-top: 2px; }
+    .featured-bottom { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) { .featured-bottom { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+
+    .hidden { display: none !important; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.82);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-panel {
+      width: 100%; max-width: 672px; max-height: 88vh; overflow-y: auto;
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .modal-hero { position: relative; aspect-ratio: 16 / 8; background: var(--surface-2); overflow: hidden; }
+    .modal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 999px;
+      border: 0; background: rgba(0,0,0,0.72); color: #fff; font-size: 20px; line-height: 1;
+    }
+    .modal-hero-cap {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    }
+    .modal-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .audio-pill {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px;
+      background: var(--surface-2); color: var(--amber); border: 1px solid var(--border);
+    }
+    .script-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .script-text {
+      font-size: 15px; color: var(--text); line-height: 1.7; white-space: pre-line;
+      border-left: 3px solid var(--ember); padding-left: 14px;
+    }
+    .tip-box {
+      border-radius: 12px; background: var(--surface-2); padding: 12px 14px;
+      font-size: 12px; color: var(--muted);
     }
   </style>
 </head>
-<body class="min-h-screen">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 pb-16">
-    <!-- Header -->
-    <header class="border-b border-[var(--border)] pb-5">
-      <div class="flex flex-wrap gap-2 mb-3">
-        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--amber)] font-medium">2026.12.31 跨年晚會</span>
-        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] tabular">21:30–23:00 (90m)</span>
-        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--pine)]">點開任一張圖看主持稿</span>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badges">
+        <span class="badge badge-amber">2026.12.31 跨年晚會</span>
+        <span class="badge tabular">21:30–23:00 (90m)</span>
+        <span class="badge badge-pine">點開任一張圖看主持稿・離線可用</span>
       </div>
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div class="header-row">
         <div>
-          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">晚會 90 分鐘・圖像化時序</h1>
-          <p class="mt-2 text-sm text-[var(--muted)]">先走心、後炸場、零斷層接 23:00 真營火。點擊任一分鏡圖即可展開該段主持稿。</p>
+          <h1>晚會 90 分鐘・圖像化時序</h1>
+          <p class="lead">先走心、後炸場、零斷層接 23:00 真營火。點擊任一分鏡圖即可展開該段主持稿。</p>
         </div>
-        <div class="flex gap-2 shrink-0">
-          <a href="boar-runway.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--ember)] text-[#14110f] hover:opacity-90">山豬時裝秀專頁 →</a>
-          <a href="index.html" class="px-3.5 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--text)]">總手冊</a>
+        <div class="nav-group">
+          <a href="boar-runway.html" class="btn-primary">山豬時裝秀與計時器 →</a>
+          <a href="index.html" class="btn-secondary">總手冊</a>
         </div>
       </div>
 
-      <!-- 視覺化 90 分鐘時間條 -->
-      <div class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div class="flex items-center justify-between text-xs mb-2.5">
-          <span class="font-semibold text-[var(--amber)]">21:30 → 23:00 節奏能量條</span>
-          <span class="text-[var(--muted)] tabular">6 大環節</span>
+      <div class="timeline-box">
+        <div class="timeline-head">
+          <span style="font-weight:700;color:var(--amber);">21:30 → 23:00 節奏能量條</span>
+          <span style="color:var(--muted);" class="tabular">6 大環節</span>
         </div>
-        <div class="flex w-full h-3.5 rounded-full overflow-hidden gap-0.5 bg-[var(--surface-2)]">
-          <button type="button" data-open="s1" title="音樂開場 (20m)" class="bg-[#d97706] hover:opacity-85 transition" style="width:22.2%"></button>
-          <button type="button" data-open="s2" title="分享＆回顧 (25m)" class="bg-[#52525b] hover:opacity-85 transition" style="width:27.8%"></button>
-          <button type="button" data-open="s3" title="展望＆感恩 (10m)" class="bg-[#3f6212] hover:opacity-85 transition" style="width:11.1%"></button>
-          <button type="button" data-open="s4" title="帳篷合照 (5m)" class="bg-[#a87c4f] hover:opacity-85 transition" style="width:5.6%"></button>
-          <button type="button" data-open="s5" title="山豬時裝秀 (25m)" class="bg-[#e86f34] hover:opacity-85 transition" style="width:27.8%"></button>
-          <button type="button" data-open="s6" title="領隊接營火 (5m)" class="bg-[#4f9a6e] hover:opacity-85 transition" style="width:5.5%"></button>
+        <div class="bar">
+          <button type="button" data-open="s1" title="音樂開場 (20m)" style="width:22.2%;background:#d97706;"></button>
+          <button type="button" data-open="s2" title="分享＆回顧 (25m)" style="width:27.8%;background:#52525b;"></button>
+          <button type="button" data-open="s3" title="展望＆感恩 (10m)" style="width:11.1%;background:#3f6212;"></button>
+          <button type="button" data-open="s4" title="帳篷合照 (5m)" style="width:5.6%;background:#a87c4f;"></button>
+          <button type="button" data-open="s5" title="山豬時裝秀 (25m)" style="width:27.8%;background:#e86f34;"></button>
+          <button type="button" data-open="s6" title="領隊接營火 (5m)" style="width:5.5%;background:#4f9a6e;"></button>
         </div>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3 text-[11px] text-[var(--muted)] tabular">
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#d97706]"></span>21:30 開場</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#52525b]"></span>21:50 分享</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#3f6212]"></span>22:15 感恩</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#a87c4f]"></span>22:25 合照</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#e86f34]"></span>22:30 時裝秀</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#4f9a6e]"></span>22:55 營火</div>
+        <div class="legend tabular">
+          <div class="legend-item"><span class="dot" style="background:#d97706;"></span>21:30 開場</div>
+          <div class="legend-item"><span class="dot" style="background:#52525b;"></span>21:50 分享</div>
+          <div class="legend-item"><span class="dot" style="background:#3f6212;"></span>22:15 感恩</div>
+          <div class="legend-item"><span class="dot" style="background:#a87c4f;"></span>22:25 合照</div>
+          <div class="legend-item"><span class="dot" style="background:#e86f34;"></span>22:30 時裝秀</div>
+          <div class="legend-item"><span class="dot" style="background:#4f9a6e;"></span>22:55 營火</div>
         </div>
       </div>
     </header>
 
-    <!-- 圖像化分鏡卡片（點擊開啟主持稿 Modal） -->
-    <main class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-      <!-- 01 -->
-      <article data-open="s1" class="story-card rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
-        <div class="relative aspect-[16/9] bg-[var(--surface-2)] overflow-hidden">
-          <img src="assets/stage1/01-opening.jpg" alt="音樂開場" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#f2b35d] tabular">21:30–21:50 ・ 20m</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
+    <main class="grid">
+      <article data-open="s1" class="story-card">
+        <div class="media">
+          <img src="assets/stage1/01-opening.jpg" alt="音樂開場" />
+          <div class="overlay">
+            <div class="overlay-top">
+              <span class="pill tabular" style="color:#f2b35d;">21:30–21:50 ・ 20m</span>
+              <span class="pill-open">點圖看稿 ↗</span>
             </div>
             <div>
-              <div class="text-xs font-semibold text-[#f2b35d] mb-0.5">01・暗燈點亮</div>
-              <h2 class="text-2xl font-bold text-white">音樂開場</h2>
+              <div class="kicker" style="color:#f2b35d;">01・暗燈點亮</div>
+              <h2 class="card-title">音樂開場</h2>
             </div>
           </div>
         </div>
-        <div class="p-4 flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
+        <div class="card-foot">
           <span>創辦人歌曲＋揮 LED 手環＋宣讀 3 守則</span>
-          <span class="px-2 py-1 rounded bg-[var(--surface-2)] text-[var(--text)] shrink-0">DJ 自由</span>
+          <span class="chip">DJ 自由</span>
         </div>
       </article>
 
-      <!-- 02 -->
-      <article data-open="s2" class="story-card rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
-        <div class="relative aspect-[16/9] bg-[var(--surface-2)] overflow-hidden">
-          <img src="assets/stage1/02-sharing.jpg" alt="琦琦／茉莉分享＆回顧" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#e4e4e7] tabular">21:50–22:15 ・ 25m</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
+      <article data-open="s2" class="story-card">
+        <div class="media">
+          <img src="assets/stage1/02-sharing.jpg" alt="琦琦／茉莉分享＆回顧" />
+          <div class="overlay">
+            <div class="overlay-top">
+              <span class="pill tabular" style="color:#e4e4e7;">21:50–22:15 ・ 25m</span>
+              <span class="pill-open">點圖看稿 ↗</span>
             </div>
             <div>
-              <div class="text-xs font-semibold text-[#e4e4e7] mb-0.5">02・走心時刻</div>
-              <h2 class="text-2xl font-bold text-white">琦琦／茉莉分享＆回顧</h2>
+              <div class="kicker" style="color:#e4e4e7;">02・走心時刻</div>
+              <h2 class="card-title">琦琦／茉莉分享＆回顧</h2>
             </div>
           </div>
         </div>
-        <div class="p-4 flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
+        <div class="card-foot">
           <span>老師分享卡＋故事（待替換）＋2026 回顧</span>
-          <span class="px-2 py-1 rounded bg-[var(--surface-2)] text-[var(--text)] shrink-0">墊樂 30%</span>
+          <span class="chip">墊樂 30%</span>
         </div>
       </article>
 
-      <!-- 03 -->
-      <article data-open="s3" class="story-card rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
-        <div class="relative aspect-[16/9] bg-[var(--surface-2)] overflow-hidden">
-          <img src="assets/stage1/03-gratitude.jpg" alt="2027 展望＋感恩" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#86efac] tabular">22:15–22:25 ・ 10m</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
+      <article data-open="s3" class="story-card">
+        <div class="media">
+          <img src="assets/stage1/03-gratitude.jpg" alt="2027 展望＋感恩" />
+          <div class="overlay">
+            <div class="overlay-top">
+              <span class="pill tabular" style="color:#86efac;">22:15–22:25 ・ 10m</span>
+              <span class="pill-open">點圖看稿 ↗</span>
             </div>
             <div>
-              <div class="text-xs font-semibold text-[#86efac] mb-0.5">03・沉澱收尾</div>
-              <h2 class="text-2xl font-bold text-white">2027 展望＋感恩</h2>
+              <div class="kicker" style="color:#86efac;">03・沉澱收尾</div>
+              <h2 class="card-title">2027 展望＋感恩</h2>
             </div>
           </div>
         </div>
-        <div class="p-4 flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
+        <div class="card-foot">
           <span>靜心寫手機 2m → 轉身對夥伴擊掌</span>
-          <span class="px-2 py-1 rounded bg-[var(--surface-2)] text-[var(--text)] shrink-0">鋼琴墊樂</span>
+          <span class="chip">鋼琴墊樂</span>
         </div>
       </article>
 
-      <!-- 04 -->
-      <article data-open="s4" class="story-card rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
-        <div class="relative aspect-[16/9] bg-[var(--surface-2)] overflow-hidden">
-          <img src="assets/boar-runway/02-aerial-layout.jpg" alt="帳篷大合照＋空拍就位" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#f2b35d] tabular">22:25–22:30 ・ 5m</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
+      <article data-open="s4" class="story-card">
+        <div class="media">
+          <img src="assets/boar-runway/02-aerial-layout.jpg" alt="帳篷大合照＋空拍就位" />
+          <div class="overlay">
+            <div class="overlay-top">
+              <span class="pill tabular" style="color:#f2b35d;">22:25–22:30 ・ 5m</span>
+              <span class="pill-open">點圖看稿 ↗</span>
             </div>
             <div>
-              <div class="text-xs font-semibold text-[#f2b35d] mb-0.5">04・轉場暖機</div>
-              <h2 class="text-2xl font-bold text-white">五帳大合照＋空拍就位</h2>
+              <div class="kicker" style="color:#f2b35d;">04・轉場暖機</div>
+              <h2 class="card-title">五帳大合照＋空拍就位</h2>
             </div>
           </div>
         </div>
-        <div class="p-4 flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
+        <div class="card-foot">
           <span>各帳篷前氣勢合照 → 往中央草地靠攏</span>
-          <span class="px-2 py-1 rounded bg-[var(--surface-2)] text-[var(--text)] shrink-0">100 BPM</span>
+          <span class="chip">100 BPM</span>
         </div>
       </article>
 
-      <!-- 05 -->
-      <article data-open="s5" class="story-card md:col-span-2 rounded-2xl overflow-hidden border border-[var(--ember)] bg-[var(--surface)] flex flex-col">
-        <div class="relative aspect-video bg-[var(--surface-2)] overflow-hidden">
-          <img src="assets/boar-runway/01-hero-runway.jpg" alt="山豬時裝秀主秀" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent p-6 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--ember)] text-[#14110f] tabular">22:30–22:55 ・ 25m 主秀</span>
-              <span class="px-2.5 py-0.5 rounded-full text-xs bg-black/60 text-white font-semibold">點圖看稿 ↗</span>
+      <article data-open="s5" class="story-card story-wide story-featured">
+        <div class="media">
+          <img src="assets/boar-runway/01-hero-runway.jpg" alt="山豬時裝秀主秀" />
+          <div class="overlay">
+            <div class="overlay-top">
+              <span class="pill pill-ember tabular">22:30–22:55 ・ 25m 主秀</span>
+              <span class="pill-open">點圖看稿 ↗</span>
             </div>
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="featured-bottom">
               <div>
-                <div class="text-xs font-semibold text-[#f2b35d] mb-1">05・全晚最高潮</div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">山豬時裝秀（10 位單人走秀）</h2>
+                <div class="kicker" style="color:#f2b35d;">05・全晚最高潮</div>
+                <h2 class="card-title card-title-lg">山豬時裝秀（10 位單人走秀）</h2>
               </div>
-              <a href="boar-runway.html" onclick="event.stopPropagation()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--ember)] text-[#14110f] shrink-0 text-center">開啟計時器與專頁 →</a>
+              <a href="boar-runway.html" onclick="event.stopPropagation()" class="btn-primary">開啟計時器與專頁 →</a>
             </div>
           </div>
         </div>
-        <div class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-[var(--surface)]">
-          <div class="rounded-xl bg-[var(--surface-2)] p-3">
-            <div class="text-[var(--amber)] font-semibold tabular">22:30 (4m)</div>
-            <div class="text-[var(--text)] mt-0.5">搭火車暖場＋空拍</div>
-          </div>
-          <div class="rounded-xl bg-[var(--surface-2)] p-3">
-            <div class="text-[var(--amber)] font-semibold tabular">22:34 (1.5m)</div>
-            <div class="text-[var(--text)] mt-0.5">退步開燈・鋪童軍繩</div>
-          </div>
-          <div class="rounded-xl bg-[var(--surface-2)] p-3">
-            <div class="text-[var(--amber)] font-semibold tabular">22:35 (10m)</div>
-            <div class="text-[var(--text)] mt-0.5">10 位單人走秀・3 連拍</div>
-          </div>
-          <div class="rounded-xl bg-[var(--surface-2)] p-3">
-            <div class="text-[var(--amber)] font-semibold tabular">22:45 (4.5m)</div>
-            <div class="text-[var(--text)] mt-0.5">Mute 3s 尖叫加冕</div>
-          </div>
+        <div class="substeps">
+          <div class="substep"><div class="substep-time tabular">22:30 (4m)</div><div class="substep-text">搭火車暖場＋空拍</div></div>
+          <div class="substep"><div class="substep-time tabular">22:34 (1.5m)</div><div class="substep-text">退步開燈・鋪童軍繩</div></div>
+          <div class="substep"><div class="substep-time tabular">22:35 (10m)</div><div class="substep-text">10 位單人走秀・3 連拍</div></div>
+          <div class="substep"><div class="substep-time tabular">22:45 (4.5m)</div><div class="substep-text">Mute 3s 尖叫加冕</div></div>
         </div>
       </article>
 
-      <!-- 06 -->
-      <article data-open="s6" class="story-card md:col-span-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
-        <div class="relative aspect-[21/9] bg-[var(--surface-2)] overflow-hidden">
-          <img src="assets/boar-runway/05-supermodel-award.jpg" alt="山豬超模領隊接真營火" class="w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#86efac] tabular">22:55–23:00 ・ 5m</span>
-              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
+      <article data-open="s6" class="story-card story-wide">
+        <div class="media media-wide">
+          <img src="assets/boar-runway/05-supermodel-award.jpg" alt="山豬超模領隊接真營火" />
+          <div class="overlay">
+            <div class="overlay-top">
+              <span class="pill tabular" style="color:#86efac;">22:55–23:00 ・ 5m</span>
+              <span class="pill-open">點圖看稿 ↗</span>
             </div>
             <div>
-              <div class="text-xs font-semibold text-[#86efac] mb-0.5">06・無縫交接</div>
-              <h2 class="text-2xl font-bold text-white">山豬超模領隊 → 23:00 真營火點燃</h2>
+              <div class="kicker" style="color:#86efac;">06・無縫交接</div>
+              <h2 class="card-title">山豬超模領隊 → 23:00 真營火點燃</h2>
             </div>
           </div>
         </div>
-        <div class="p-4 flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
+        <div class="card-foot">
           <span>冠軍掛背帶站 C 位 → 帶隊圍繞中央營火 → 店長點火＆仙女棒</span>
-          <span class="px-2 py-1 rounded bg-[var(--surface-2)] text-[var(--text)] shrink-0">115 BPM 漸強</span>
+          <span class="chip">115 BPM 漸強</span>
         </div>
       </article>
     </main>
   </div>
 
-  <!-- 主持稿彈窗 Modal -->
-  <div id="script-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl">
-      <div class="relative aspect-[16/8] bg-[var(--surface-2)] overflow-hidden">
-        <img id="m-img" src="" alt="" class="w-full h-full object-cover" />
-        <button type="button" id="m-close" aria-label="關閉" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white text-lg flex items-center justify-center hover:bg-black">×</button>
-        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-5">
-          <div id="m-time" class="text-xs font-semibold text-[var(--amber)] tabular"></div>
-          <h3 id="m-title" class="text-xl sm:text-2xl font-bold text-white mt-0.5"></h3>
+  <div id="script-modal" class="hidden modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-hero">
+        <img id="m-img" src="" alt="" />
+        <button type="button" id="m-close" aria-label="關閉" class="modal-close">×</button>
+        <div class="modal-hero-cap">
+          <div id="m-time" class="kicker tabular" style="color:var(--amber);"></div>
+          <h3 id="m-title" style="margin:2px 0 0;font-size:22px;color:#fff;"></h3>
         </div>
       </div>
-      <div class="p-5 sm:p-6 space-y-4">
-        <div class="flex flex-wrap gap-2 text-xs">
-          <span id="m-audio" class="px-3 py-1 rounded-full bg-[var(--surface-2)] text-[var(--amber)] border border-[var(--border)]"></span>
-        </div>
+      <div class="modal-body">
+        <div><span id="m-audio" class="audio-pill"></span></div>
         <div>
-          <div class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider mb-2">主持人逐字稿</div>
-          <div id="m-script" class="text-sm sm:text-base text-[var(--text)] leading-relaxed whitespace-pre-line border-l-2 border-[var(--ember)] pl-4"></div>
+          <div class="script-label">主持人逐字稿</div>
+          <div id="m-script" class="script-text"></div>
         </div>
-        <div class="rounded-xl bg-[var(--surface-2)] p-3.5 text-xs text-[var(--muted)]">
-          <span class="font-semibold text-[var(--amber)]">控場提醒：</span>
+        <div class="tip-box">
+          <strong style="color:var(--amber);">控場提醒：</strong>
           <span id="m-tip"></span>
         </div>
       </div>
@@ -298,7 +388,7 @@
       },
       s6: {
         img: 'assets/boar-runway/05-supermodel-award.jpg',
-        time: '22:55–23:10 ・ 營火點燃＆仙女棒銜接',
+        time: '22:55–23:00 ・ 5 分鐘（接 23:00 營火舞＆仙女棒）',
         title: '06・山豬超模領隊 → 23:00 真營火點燃',
         audio: 'DJ Cue：行軍鼓點漸強｜110–120 BPM｜點火時音樂拉滿',
         script: '【1. 領隊拉開安全圈 22:55】\n「恭喜今晚的山豬超模！掛上榮譽背帶站 C 位，帶大家往中央營火移動。所有人站到安全線與水桶外側，把中間留給店長！」\n\n【2. 宣讀紅線 22:57】\n「今晚只有中央這一座真營火，嚴禁私自用火、鞭炮跟高空煙火！」\n\n【3. 店長統一點火 22:58–23:00】\n「由我們店長親手點亮 2026 最燙的營火！全場舉高手環，5、4、3、2、1——點火！」（閉嘴 5–10 秒留給火苗與尖叫）\n\n【4. 接營火舞 23:00–23:05】\n「火起來了！不管老夥伴還是新朋友，圍成大圈跟著音樂一起跳！」\n\n【5. 仙女棒安全規則 23:05】\n「仙女棒統一由各組『活動組長』領取清點，玩完一律『插水收回』，拿幾支收幾支、不准丟草地！稍後 00:00 一起倒數迎 2027！」',

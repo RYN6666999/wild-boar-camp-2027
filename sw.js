@@ -1,11 +1,21 @@
-const CACHE_NAME = "wild-boar-camp-2027-v12";
+const CACHE_NAME = "wild-boar-camp-2027-v13";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./stage1.html",
+  "./boar-runway.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./venue-map.jpg"
+  "./venue-map.jpg",
+  "./assets/stage1/01-opening.jpg",
+  "./assets/stage1/02-sharing.jpg",
+  "./assets/stage1/03-gratitude.jpg",
+  "./assets/boar-runway/01-hero-runway.jpg",
+  "./assets/boar-runway/02-aerial-layout.jpg",
+  "./assets/boar-runway/03-conga-drone.jpg",
+  "./assets/boar-runway/04-runway-pose.jpg",
+  "./assets/boar-runway/05-supermodel-award.jpg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -29,10 +39,12 @@ self.addEventListener("fetch", (event) => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  const isHtmlNav = event.request.mode === "navigate" || reqUrl.pathname.endsWith("/") || reqUrl.pathname.endsWith("/index.html");
+  const isHtmlNav =
+    event.request.mode === "navigate" ||
+    reqUrl.pathname.endsWith("/") ||
+    reqUrl.pathname.endsWith(".html");
 
   if (isHtmlNav) {
-    // Network-first for HTML so updates appear on the first refresh while keeping offline fallback
     event.respondWith(
       fetch(event.request)
         .then((res) => {

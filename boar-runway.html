@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山豬時裝秀｜原住民 ＆ 山豬視覺企劃 × 主持稿</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <title>山豬時裝秀｜10 位單人走秀計時器 × 視覺企劃</title>
   <style>
     :root {
       --bg: #14110f;
@@ -15,336 +14,292 @@
       --amber: #f2b35d;
       --ember: #e86f34;
       --pine: #4f9a6e;
+      --danger: #ef4444;
       --border: rgba(246, 239, 230, 0.12);
     }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: "Inter", "Noto Sans TC", "PingFang TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       overflow-x: clip;
+      line-height: 1.5;
     }
-    .tab-btn.active {
-      background: rgba(232, 111, 52, 0.18);
-      color: var(--amber);
-      border-color: var(--ember);
-      font-weight: 600;
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1024px; margin: 0 auto; padding: 28px 16px 64px; }
+    .header { border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      padding: 4px 12px; border-radius: 999px; font-size: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
     }
-    .tabular { font-variant-numeric: tabular-nums; }
+    .badge-amber { color: var(--amber); font-weight: 600; }
+    .header-row { display: flex; flex-direction: column; gap: 16px; }
+    @media (min-width: 640px) {
+      .container { padding: 32px 24px 64px; }
+      .header-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    }
+    h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 34px; } }
+    .lead { margin: 8px 0 0; font-size: 14px; color: var(--muted); max-width: 680px; }
+    .nav-group { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-link {
+      display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 10px;
+      font-size: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    }
+    .btn-link:hover { color: var(--text); border-color: var(--amber); }
+
+    .timer-card {
+      margin-top: 20px; border: 1px solid var(--ember); background: var(--surface);
+      border-radius: 16px; padding: 18px;
+    }
+    .timer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .timer-kicker { font-size: 12px; font-weight: 700; color: var(--amber); }
+    .timer-now { font-size: 18px; font-weight: 700; margin-top: 2px; }
+    .timer-display {
+      font-size: 48px; font-weight: 800; font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em; color: var(--text); line-height: 1;
+    }
+    .timer-display.warn { color: var(--amber); }
+    .timer-display.done { color: var(--danger); }
+    .timer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .t-btn {
+      cursor: pointer; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 16px; font-size: 14px; font-weight: 700;
+      background: var(--surface-2); color: var(--text); font-family: inherit;
+    }
+    .t-btn-primary { background: var(--ember); color: #14110f; border-color: var(--ember); }
+    .t-btn-next { background: rgba(79, 154, 110, 0.2); border-color: var(--pine); color: #86efac; }
+    .t-btn:active { transform: scale(0.98); }
+    .models-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 16px;
+    }
+    @media (min-width: 640px) { .models-grid { grid-template-columns: repeat(5, 1fr); } }
+    .model-btn {
+      cursor: pointer; text-align: left; padding: 9px 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      font-size: 12px; font-family: inherit; font-variant-numeric: tabular-nums;
+    }
+    .model-btn strong { display: block; color: var(--text); font-size: 13px; }
+    .model-btn.active {
+      border-color: var(--ember); background: rgba(232, 111, 52, 0.18); color: var(--amber);
+    }
+    .model-btn.active strong { color: var(--amber); }
+    .model-btn.done { opacity: 0.55; }
+    .timer-tip { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+
+    .hero {
+      margin-top: 24px; position: relative; overflow: hidden;
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+    }
+    .hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .hero-cap {
+      padding: 18px 20px;
+      background: linear-gradient(to top, rgba(0,0,0,0.88), rgba(0,0,0,0.35), transparent);
+    }
+    @media (min-width: 640px) {
+      .hero-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; }
+    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    .card {
+      border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--surface); display: flex; flex-direction: column;
+    }
+    .card-wide { grid-column: 1 / -1; }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--surface-2); }
+    .card-wide img { aspect-ratio: 16 / 9; }
+    .card-body { padding: 16px 20px; }
+    .kicker { font-size: 12px; font-weight: 700; color: var(--amber); }
+    h2, h3 { margin: 4px 0 0; font-weight: 700; }
+    h2 { font-size: 20px; color: #fff; }
+    h3 { font-size: 18px; color: var(--text); }
+    .card-desc { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
   </style>
 </head>
-<body class="min-h-screen">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 pb-16">
-    <header class="border-b border-[var(--border)] pb-5">
-      <div class="flex flex-wrap gap-2 mb-3">
-        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">2026.12.31 放山豬跨年祭</span>
-        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--amber)]">22:25–22:55 主秀時段</span>
-        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">同店兩人一組（5 組雙人走秀）</span>
-        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--pine)]">DJ 自由選曲・BPM／音量 Cue</span>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badges">
+        <span class="badge">2026.12.31 放山豬跨年祭</span>
+        <span class="badge badge-amber">22:30–22:55 主秀</span>
+        <span class="badge">主題：原住民 ＆ 山豬</span>
+        <span class="badge">10 位單人走秀（C10 取 1）</span>
       </div>
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div class="header-row">
         <div>
-          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">山豬時裝秀｜原住民 ＆ 山豬視覺企劃</h1>
-          <p class="mt-2 text-sm sm:text-base text-[var(--muted)] max-w-2xl">五頂帳篷環繞中央草地。22:25 帳篷大合照後，22:30 搭火車暖場（空拍）→ 平鋪 U 型粗童軍繩 → 5 店各派 1 組雙人檔走秀＋底端 3 連拍 → 全場尖叫選出唯一「山豬超模獎」，22:55 冠軍領隊接 23:00 真營火。</p>
+          <h1>山豬時裝秀｜視覺企劃 × 走秀計時器</h1>
+          <p class="lead">五頂帳篷環繞中央草地。搭火車暖場結束後，全場退開平鋪 U 型粗童軍繩，5 間店各派 2 位模特採交錯兩輪單人走秀（每人 50 秒），尖叫選出唯一「山豬超模獎」。</p>
         </div>
-        <div class="flex gap-2 shrink-0">
-          <a href="stage1.html" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--text)]">← 晚會執行台</a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--text)]">總手冊 →</a>
-        </div>
+        <nav class="nav-group">
+          <a href="stage1.html" class="btn-link">← 晚會執行台</a>
+          <a href="index.html" class="btn-link">總手冊 →</a>
+        </nav>
       </div>
-
-      <!-- 視覺化 35 分鐘主秀節奏條（全頁常駐） -->
-      <div class="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div class="flex items-center justify-between text-xs mb-2.5">
-          <span class="font-semibold text-[var(--amber)]">22:25–23:00 圖像化節奏總覽（點擊跳轉主持稿）</span>
-          <span class="text-[var(--muted)] tabular">共 35 分鐘</span>
-        </div>
-        <div class="flex w-full h-3 rounded-full overflow-hidden gap-0.5 bg-[var(--surface-2)]">
-          <a href="#cue-photo" title="帳篷大合照 (5m)" class="bg-[#a87c4f] hover:opacity-85 transition" style="width:14.3%"></a>
-          <a href="#cue-conga" title="搭火車暖場 (4m)" class="bg-[#e86f34] hover:opacity-85 transition" style="width:11.4%"></a>
-          <a href="#cue-rope" title="60秒鋪繩 (1.5m)" class="bg-[#6e5c4f] hover:opacity-85 transition" style="width:4.3%"></a>
-          <a href="#cue-walk" title="5店雙人走秀 (10m)" class="bg-[#f2b35d] hover:opacity-85 transition" style="width:28.6%"></a>
-          <a href="#cue-award" title="尖叫加冕 (4.5m)" class="bg-[#ef4444] hover:opacity-85 transition" style="width:12.8%"></a>
-          <a href="#cue-walk" title="彈性緩衝 (5m)" class="bg-[#3d342d] hover:opacity-85 transition" style="width:14.3%"></a>
-          <a href="#cue-fire" title="超模領隊接營火 (5m)" class="bg-[#4f9a6e] hover:opacity-85 transition" style="width:14.3%"></a>
-        </div>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3 text-[11px] text-[var(--muted)] tabular">
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#a87c4f]"></span>22:25 合照</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#e86f34]"></span>22:30 火車</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#6e5c4f]"></span>22:34 鋪繩</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#f2b35d]"></span>22:35 走秀</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>22:45 加冕</div>
-          <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#4f9a6e]"></span>22:55 營火</div>
-        </div>
-      </div>
-
-      <!-- 雙頁籤切換 -->
-      <nav class="mt-5 flex flex-wrap gap-2" aria-label="頁面檢視切換">
-        <button type="button" data-view="visual" class="tab-btn active px-4 py-2 rounded-xl text-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] transition">
-          視覺企劃圖鑑
-        </button>
-        <button type="button" data-view="script" class="tab-btn px-4 py-2 rounded-xl text-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] transition">
-          主持逐字稿 ＆ DJ Cue（圖文對照）
-        </button>
-      </nav>
     </header>
 
-    <!-- 頁籤 1：視覺企劃 -->
-    <div id="view-visual">
-      <section class="mt-6">
-        <div class="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-          <img src="assets/boar-runway/01-hero-runway.jpg" alt="五頂帳篷環繞 × 草地平鋪童軍繩展台" class="w-full aspect-video object-cover block" />
-          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent sm:absolute sm:inset-x-0 sm:bottom-0">
-            <div>
-              <div class="text-xs font-semibold text-[var(--amber)]">01・主視覺氛圍</div>
-              <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">五頂帳篷環繞 × 草地平鋪童軍繩展台</h2>
-              <p class="text-xs sm:text-sm text-neutral-200 mt-1 max-w-2xl">團康搭火車結束、全場讓開中央空地後，直接把粗童軍繩平鋪在草地上拉出 U 型軌道（無欄杆、無木板），五頂帳篷環繞中央、兩側觀眾與攝影手閃光燈包圍。</p>
-            </div>
-          </div>
+    <section class="timer-card" aria-label="10 位單人走秀計時器">
+      <div class="timer-top">
+        <div>
+          <div class="timer-kicker">現場叫號計時器（每組 50 秒・含定點 3 連拍）</div>
+          <div id="runway-timer-label" class="timer-now">第 01 位・台北（第 1 輪）</div>
         </div>
-      </section>
+        <div id="runway-timer-display" class="timer-display">00:50</div>
+      </div>
+      <div class="timer-actions">
+        <button type="button" id="rt-start" class="t-btn t-btn-primary">▶ 開始</button>
+        <button type="button" id="rt-pause" class="t-btn">⏸ 暫停</button>
+        <button type="button" id="rt-reset" class="t-btn">↺ 重置</button>
+        <button type="button" id="rt-next" class="t-btn t-btn-next">下一位 →</button>
+      </div>
+      <div id="models-grid" class="models-grid"></div>
+      <p class="timer-tip">小提醒：倒數剩 10 秒數字轉黃、歸零轉紅；點「下一位 →」會自動標記前一位完成並重置為 50 秒。全頁離線可用。</p>
+    </section>
 
-      <section class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-        <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col md:col-span-2">
-          <div class="w-full aspect-video bg-[var(--surface-2)] overflow-hidden">
-            <img src="assets/boar-runway/02-aerial-layout.jpg" alt="五帳環繞中央 × 單向進出零塞車" loading="lazy" class="w-full h-full object-cover block" />
-          </div>
-          <div class="p-4 sm:p-5">
-            <div class="text-xs font-semibold text-[var(--amber)]">02・高空動線配置圖</div>
-            <h3 class="text-lg font-bold text-[var(--text)] mt-1">五帳環繞中央 × 單向進出零塞車</h3>
-            <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">搭火車結束後人群往外讓出空間，於中央草地平鋪 U 型童軍繩。後台左側叫號出發 → U 型底端 3 連拍 → 後台右側集合，所有觀眾與攝影手皆站於繩外。</p>
-          </div>
-        </article>
+    <section class="hero">
+      <img src="assets/boar-runway/01-hero-runway.jpg" alt="五頂帳篷環繞 × 草地平鋪童軍繩展台" />
+      <div class="hero-cap">
+        <div class="kicker">01・主視覺氛圍</div>
+        <h2>五頂帳篷環繞 × 草地平鋪童軍繩展台</h2>
+        <p class="card-desc" style="color:#e5e5e5;">團康搭火車結束、全場讓開中央空地後，直接把粗童軍繩平鋪在草地上拉出 U 型軌道（無欄杆、無木板），兩側觀眾與閃光燈包圍。</p>
+      </div>
+    </section>
 
-        <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
-          <div class="w-full aspect-[4/3] bg-[var(--surface-2)] overflow-hidden">
-            <img src="assets/boar-runway/03-conga-drone.jpg" alt="帳篷合照 × 搭火車暖場 × 空拍" loading="lazy" class="w-full h-full object-cover block" />
-          </div>
-          <div class="p-4 sm:p-5">
-            <div class="text-xs font-semibold text-[var(--amber)]">03・Step 1 情緒爆點</div>
-            <h3 class="text-lg font-bold text-[var(--text)] mt-1">帳篷合照 × 搭火車暖場 × 空拍</h3>
-            <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">22:25 先在各自帳篷前大合照，22:30 DJ 放嗨歌帶全場在中央草地搭肩膀接火車繞場，空拍機記錄最嗨瞬間；結束後立刻請大家往外讓開空間鋪設童軍繩。</p>
-          </div>
-        </article>
-
-        <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
-          <div class="w-full aspect-[4/3] bg-[var(--surface-2)] overflow-hidden">
-            <img src="assets/boar-runway/04-runway-pose.jpg" alt="童軍繩平鋪展台 × 定點 3 連拍" loading="lazy" class="w-full h-full object-cover block" />
-          </div>
-          <div class="p-4 sm:p-5">
-            <div class="text-xs font-semibold text-[var(--amber)]">04・Step 2 雙人走秀比賽</div>
-            <h3 class="text-lg font-bold text-[var(--text)] mt-1">童軍繩平鋪展台 × 5 店雙人 3 連拍</h3>
-            <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">童軍繩鋪設完成後，5 間店各派 2 位模特「同店兩人一組」依序出場（共 5 組，節奏緊湊），走到 U 型底端面向左、中、右各擺 1 個雙人互動 Pose，兩側閃光燈狂閃。</p>
-          </div>
-        </article>
-
-        <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col md:col-span-2">
-          <div class="w-full aspect-video bg-[var(--surface-2)] overflow-hidden">
-            <img src="assets/boar-runway/05-supermodel-award.jpg" alt="山豬超模獎・全場尖叫決戰" loading="lazy" class="w-full h-full object-cover block" />
-          </div>
-          <div class="p-4 sm:p-5">
-            <div class="text-xs font-semibold text-[var(--amber)]">05・Step 3 冠軍加冕</div>
-            <h3 class="text-lg font-bold text-[var(--text)] mt-1">山豬超模獎・全場尖叫決戰</h3>
-            <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">5 組（10 位）全數走完返台一字排開，全場尖叫 PK 選出唯一冠軍組合（掛上榮譽背帶＋美相關獎品待定），22:55 冠軍領隊站 C 位陪店長見證 23:00 真營火點燃。</p>
-          </div>
-        </article>
-      </section>
-    </div>
-
-    <!-- 頁籤 2：主持逐字稿 & DJ Cue（圖文整合） -->
-    <div id="view-script" class="hidden mt-6 space-y-6">
-      <!-- 雙人走秀 50 秒計時控台 -->
-      <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <div class="text-xs font-semibold text-[var(--amber)]">現場控台小工具・同店兩人一組</div>
-            <h2 class="text-lg font-bold mt-0.5">5 組雙人走秀 50 秒叫號計時器</h2>
-            <p class="text-xs text-[var(--muted)] mt-1">點選店別後開始倒數，協助主持人掌控「出場 → 定點 3 連拍 → 退場」節奏。</p>
-          </div>
-          <div class="text-right">
-            <div id="runway-timer-label" class="text-xs text-[var(--amber)]">第 1 組・台北店</div>
-            <div id="runway-timer-display" class="text-4xl font-bold tabular tracking-tight">00:50</div>
-          </div>
+    <section class="grid">
+      <article class="card card-wide">
+        <img src="assets/boar-runway/02-aerial-layout.jpg" alt="五帳環繞中央 × 單向進出零塞車" loading="lazy" />
+        <div class="card-body">
+          <div class="kicker">02・高空動線配置圖</div>
+          <h3>五帳環繞中央 × 單向進出零塞車</h3>
+          <p class="card-desc">後台左側叫號出發 → U 型底端 3 連拍 → 後台右側集合，所有觀眾與攝影手皆站於繩外。</p>
         </div>
-        <div class="mt-4 flex flex-wrap gap-2" id="pair-buttons">
-          <button type="button" data-pair="1" data-name="台北店" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--ember)] bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold">1. 台北店</button>
-          <button type="button" data-pair="2" data-name="宜蘭店" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">2. 宜蘭店</button>
-          <button type="button" data-pair="3" data-name="新竹店" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">3. 新竹店</button>
-          <button type="button" data-pair="4" data-name="台中店" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">4. 台中店</button>
-          <button type="button" data-pair="5" data-name="不分區" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">5. 不分區</button>
+      </article>
+
+      <article class="card">
+        <img src="assets/boar-runway/03-conga-drone.jpg" alt="帳篷合照 × 搭火車暖場 × 空拍" loading="lazy" />
+        <div class="card-body">
+          <div class="kicker">03・Step 1 情緒爆點</div>
+          <h3>帳篷合照 × 搭火車暖場 × 空拍</h3>
+          <p class="card-desc">先在各自帳篷前大合照，接著 DJ 放嗨歌帶全場在中央草地搭肩膀接火車繞場，空拍機記錄最嗨瞬間；結束後往外讓開鋪童軍繩。</p>
         </div>
-        <div class="mt-3 flex gap-2">
-          <button type="button" id="rt-start" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--ember)] text-[#14110f]">開始 50 秒</button>
-          <button type="button" id="rt-pause" class="px-4 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)]">暫停</button>
-          <button type="button" id="rt-reset" class="px-4 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)]">重設</button>
+      </article>
+
+      <article class="card">
+        <img src="assets/boar-runway/04-runway-pose.jpg" alt="童軍繩平鋪展台 × 定點 3 連拍" loading="lazy" />
+        <div class="card-body">
+          <div class="kicker">04・Step 2 模特走秀比賽</div>
+          <h3>童軍繩平鋪展台 × 定點 3 連拍</h3>
+          <p class="card-desc">5 間店各推派 2 位模特採交錯兩輪依序出場，走到 U 型底端面向左、中、右各擺 1 個動作，兩側閃光燈狂閃。</p>
         </div>
-      </section>
+      </article>
 
-      <!-- 圖文對照卡片 -->
-      <section class="space-y-4">
-        <article id="cue-photo" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-          <div class="sm:col-span-4 bg-[var(--surface-2)]">
-            <img src="assets/boar-runway/02-aerial-layout.jpg" alt="五帳歸位大合照" class="w-full h-full object-cover min-h-[140px]" />
-          </div>
-          <div class="sm:col-span-8 p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(168,124,79,0.22)] text-[#f2b35d] font-semibold tabular">22:25–22:30 (5m)</span>
-              <span class="text-xs text-[var(--muted)]">DJ：95–105 BPM｜音量 40%→60%</span>
-            </div>
-            <h3 class="text-base font-bold">帳篷大合照 ＋ 空拍就位</h3>
-            <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[#a87c4f] pl-3">
-              「各位放山豬，剛剛的感恩與期許收進心裡了嗎？現在把手機先收起來，所有夥伴站回你們自己的帳篷前面——先給自己一個最強的氣勢大合照！空拍機準備好了嗎？3、2、1，房多多——讚！」
-            </p>
-          </div>
-        </article>
-
-        <article id="cue-conga" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-          <div class="sm:col-span-4 bg-[var(--surface-2)]">
-            <img src="assets/boar-runway/03-conga-drone.jpg" alt="搭火車暖場" class="w-full h-full object-cover min-h-[140px]" />
-          </div>
-          <div class="sm:col-span-8 p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(232,111,52,0.22)] text-[var(--amber)] font-semibold tabular">22:30–22:34 (4m)</span>
-              <span class="text-xs text-[var(--muted)]">DJ：高能嗨歌｜125–132 BPM｜音量 90%</span>
-            </div>
-            <h3 class="text-base font-bold">搭火車暖場 × 空拍錄影</h3>
-            <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[var(--ember)] pl-3">
-              「好！把雙手搭在前面夥伴的肩膀上，我們要開『放山豬跨年號』火車囉！DJ 音樂給我催下去！空拍機在頭頂幫大家錄影，笑開來、喊出來，繞著中央草地衝兩圈！」
-            </p>
-          </div>
-        </article>
-
-        <article id="cue-rope" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-          <div class="sm:col-span-4 bg-[var(--surface-2)]">
-            <img src="assets/boar-runway/01-hero-runway.jpg" alt="鋪設童軍繩" class="w-full h-full object-cover min-h-[140px]" />
-          </div>
-          <div class="sm:col-span-8 p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(110,92,79,0.35)] text-[var(--text)] font-semibold tabular">22:34–22:35.5 (1.5m)</span>
-              <span class="text-xs text-[var(--muted)]">DJ：不斷音 Duck 50%｜118–122 BPM</span>
-            </div>
-            <h3 class="text-base font-bold">60 秒無冷場鋪繩轉場</h3>
-            <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[#6e5c4f] pl-3">
-              「火車進站！所有人現在『往後退三大步』，把中央草地讓出來——而且把你們的手機手電筒打開當作星光燈！工作人員正在鋪設 U 型童軍繩伸展台！所有人站到繩子外面，閃光燈準備好了嗎？」
-            </p>
-          </div>
-        </article>
-
-        <article id="cue-walk" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-          <div class="sm:col-span-4 bg-[var(--surface-2)]">
-            <img src="assets/boar-runway/04-runway-pose.jpg" alt="5店雙人走秀" class="w-full h-full object-cover min-h-[140px]" />
-          </div>
-          <div class="sm:col-span-8 p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(242,179,93,0.22)] text-[var(--amber)] font-semibold tabular">22:35.5–22:45.5 (10m)</span>
-              <span class="text-xs text-[var(--muted)]">DJ：秀場重拍｜120–126 BPM｜喊號 Duck 50%</span>
-            </div>
-            <h3 class="text-base font-bold">5 店雙人組走秀（每組 45–55 秒）</h3>
-            <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[var(--amber)] pl-3">
-              「今晚五間店，各派出最強的『原民＆山豬風』雙人搭檔！走到 U 型最底端，聽我口令擺出 3 個 Pose：<strong>左邊看這裡！中間看這裡！右邊看這裡！</strong>」
-            </p>
-            <p class="text-xs text-[var(--muted)] mt-2">順序：台北店 → 宜蘭店 → 新竹店 → 台中店 → 不分區（`22:50–22:55` 為彈性緩衝）。</p>
-          </div>
-        </article>
-
-        <article id="cue-award" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden grid grid-cols-1 sm:grid-cols-12">
-          <div class="sm:col-span-4 bg-[var(--surface-2)]">
-            <img src="assets/boar-runway/05-supermodel-award.jpg" alt="山豬超模獎加冕" class="w-full h-full object-cover min-h-[140px]" />
-          </div>
-          <div class="sm:col-span-8 p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(239,68,68,0.22)] text-[#fca5a5] font-semibold tabular">22:45.5–22:50 (4.5m)</span>
-              <span class="text-xs text-[var(--muted)]">DJ：Drum Roll → 投票 Mute 3 秒 → 慶典神曲 100%</span>
-            </div>
-            <h3 class="text-base font-bold">山豬超模獎・尖叫分貝決戰</h3>
-            <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[#ef4444] pl-3">
-              「五組雙人超模全部回到中央一字排開！今晚唯一的大獎——『山豬超模獎』！沒有評審、只有你們的尖叫聲！DJ 音樂給我靜音 3 秒，尖叫聲最大的一組直接拿下榮譽背帶跟神秘大獎！」
-            </p>
-          </div>
-        </article>
-
-        <article id="cue-fire" class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 border-l-4 border-l-[var(--pine)]">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(79,154,110,0.22)] text-[#86efac] font-semibold tabular">22:55–23:00 (5m)</span>
-            <span class="text-xs text-[var(--muted)]">DJ：行軍鼓點漸強｜110–120 BPM｜音量 80%</span>
-          </div>
-          <h3 class="text-base font-bold">山豬超模領隊 → 23:00 真營火點燃</h3>
-          <p class="text-sm text-[var(--text)] mt-2 leading-relaxed">
-            「恭喜我們的山豬超模！掛上榮譽背帶站到最前面 C 位，陪店長一起迎接今晚的重頭戲——全場舉起手環，跟著超模往中央營火移動，23:00 我們一起點燃 2026 最燙的營火！」
-          </p>
-        </article>
-      </section>
-    </div>
+      <article class="card card-wide">
+        <img src="assets/boar-runway/05-supermodel-award.jpg" alt="山豬超模獎・全場尖叫決戰" loading="lazy" />
+        <div class="card-body">
+          <div class="kicker">05・Step 3 C10 取 1 加冕</div>
+          <h3>山豬超模獎・全場尖叫決戰</h3>
+          <p class="card-desc">10 位模特全數走完返台一字排開，DJ 靜音 3 秒，全場尖叫 PK 選出唯一冠軍，掛上榮譽背帶＋獎品（待定），接著站 C 位領隊接 23:00 真營火。</p>
+        </div>
+      </article>
+    </section>
   </div>
 
   <script>
-    function switchTab(v) {
-      document.querySelectorAll('.tab-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.view === v);
-      });
-      document.getElementById('view-visual').classList.toggle('hidden', v !== 'visual');
-      document.getElementById('view-script').classList.toggle('hidden', v !== 'script');
+    const SOLO_DURATION = 50;
+    const MODELS = [
+      { id: 1, name: "台北", round: "第 1 輪" },
+      { id: 2, name: "宜蘭", round: "第 1 輪" },
+      { id: 3, name: "新竹", round: "第 1 輪" },
+      { id: 4, name: "台中", round: "第 1 輪" },
+      { id: 5, name: "不分區", round: "第 1 輪" },
+      { id: 6, name: "台北", round: "第 2 輪" },
+      { id: 7, name: "宜蘭", round: "第 2 輪" },
+      { id: 8, name: "新竹", round: "第 2 輪" },
+      { id: 9, name: "台中", round: "第 2 輪" },
+      { id: 10, name: "不分區", round: "第 2 輪" }
+    ];
+
+    let currentIdx = 0;
+    let remaining = SOLO_DURATION;
+    let timerId = null;
+    const doneSet = new Set();
+
+    const displayEl = document.getElementById("runway-timer-display");
+    const labelEl = document.getElementById("runway-timer-label");
+    const gridEl = document.getElementById("models-grid");
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+
+    function renderDisplay() {
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      displayEl.textContent = pad(m) + ":" + pad(s);
+      displayEl.classList.toggle("warn", remaining > 0 && remaining <= 10);
+      displayEl.classList.toggle("done", remaining === 0);
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.view));
-    });
-
-    // 點擊頂部節奏條直接切到主持稿並捲動到對應段落
-    document.querySelectorAll('a[href^="#cue-"]').forEach(link => {
-      link.addEventListener('click', () => switchTab('script'));
-    });
-
-    // 雙人走秀 50 秒計時器
-    let rtSec = 50;
-    let rtTimer = null;
-    const rtDisplay = document.getElementById('runway-timer-display');
-    const rtLabel = document.getElementById('runway-timer-label');
-
-    function renderRt() {
-      const m = String(Math.floor(rtSec / 60)).padStart(2, '0');
-      const s = String(rtSec % 60).padStart(2, '0');
-      rtDisplay.textContent = `${m}:${s}`;
+    function renderModels() {
+      gridEl.innerHTML = "";
+      MODELS.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "model-btn" + (idx === currentIdx ? " active" : "") + (doneSet.has(idx) ? " done" : "");
+        btn.innerHTML = "<strong>" + pad(item.id) + "・" + item.name + "</strong><span>" + item.round + (doneSet.has(idx) ? " ✓" : "") + "</span>";
+        btn.addEventListener("click", () => selectModel(idx));
+        gridEl.appendChild(btn);
+      });
+      const cur = MODELS[currentIdx];
+      labelEl.textContent = "第 " + pad(cur.id) + " 位・" + cur.name + "（" + cur.round + "）";
     }
 
-    document.querySelectorAll('.pair-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        clearInterval(rtTimer);
-        rtTimer = null;
-        rtSec = 50;
-        renderRt();
-        rtLabel.textContent = `第 ${btn.dataset.pair} 組・${btn.dataset.name}`;
-        document.querySelectorAll('.pair-btn').forEach(b => {
-          b.className = 'pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]';
-        });
-        btn.className = 'pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--ember)] bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold';
-      });
-    });
+    function stopTimer() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
 
-    document.getElementById('rt-start').addEventListener('click', () => {
-      if (rtTimer) return;
-      rtTimer = setInterval(() => {
-        if (rtSec > 0) {
-          rtSec--;
-          renderRt();
+    function selectModel(idx) {
+      stopTimer();
+      currentIdx = idx;
+      remaining = SOLO_DURATION;
+      renderDisplay();
+      renderModels();
+    }
+
+    document.getElementById("rt-start").addEventListener("click", () => {
+      if (timerId !== null) return;
+      if (remaining === 0) remaining = SOLO_DURATION;
+      renderDisplay();
+      timerId = setInterval(() => {
+        if (remaining > 0) {
+          remaining -= 1;
+          renderDisplay();
         } else {
-          clearInterval(rtTimer);
-          rtTimer = null;
+          stopTimer();
+          doneSet.add(currentIdx);
+          renderModels();
         }
       }, 1000);
     });
 
-    document.getElementById('rt-pause').addEventListener('click', () => {
-      clearInterval(rtTimer);
-      rtTimer = null;
+    document.getElementById("rt-pause").addEventListener("click", stopTimer);
+
+    document.getElementById("rt-reset").addEventListener("click", () => {
+      stopTimer();
+      remaining = SOLO_DURATION;
+      renderDisplay();
     });
 
-    document.getElementById('rt-reset').addEventListener('click', () => {
-      clearInterval(rtTimer);
-      rtTimer = null;
-      rtSec = 50;
-      renderRt();
+    document.getElementById("rt-next").addEventListener("click", () => {
+      doneSet.add(currentIdx);
+      const nextIdx = (currentIdx + 1) % MODELS.length;
+      selectModel(nextIdx);
     });
+
+    renderDisplay();
+    renderModels();
   </script>
 </body>
 </html>
