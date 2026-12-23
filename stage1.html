@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>放山豬跨年祭｜晚會圖像化時序總覽</title>
+  <title>放山豬跨年祭｜晚會圖像化時序</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
@@ -25,6 +25,14 @@
       overflow-x: clip;
     }
     .tabular { font-variant-numeric: tabular-nums; }
+    .story-card {
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .story-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+    }
   </style>
 </head>
 <body class="min-h-screen">
@@ -34,12 +42,12 @@
       <div class="flex flex-wrap gap-2 mb-3">
         <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--amber)] font-medium">2026.12.31 跨年晚會</span>
         <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] tabular">21:30–23:00 (90m)</span>
-        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--pine)]">無菸無酒・接真營火</span>
+        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--pine)]">點開任一張圖看主持稿</span>
       </div>
       <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
           <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">晚會 90 分鐘・圖像化時序</h1>
-          <p class="mt-2 text-sm text-[var(--muted)]">先走心、後炸場、零斷層接 23:00 真營火。</p>
+          <p class="mt-2 text-sm text-[var(--muted)]">先走心、後炸場、零斷層接 23:00 真營火。點擊任一分鏡圖即可展開該段主持稿。</p>
         </div>
         <div class="flex gap-2 shrink-0">
           <a href="boar-runway.html" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--ember)] text-[#14110f] hover:opacity-90">山豬時裝秀專頁 →</a>
@@ -54,12 +62,12 @@
           <span class="text-[var(--muted)] tabular">6 大環節</span>
         </div>
         <div class="flex w-full h-3.5 rounded-full overflow-hidden gap-0.5 bg-[var(--surface-2)]">
-          <a href="#s1" title="音樂開場 (20m)" class="bg-[#d97706] hover:opacity-85 transition" style="width:22.2%"></a>
-          <a href="#s2" title="分享＆回顧 (25m)" class="bg-[#52525b] hover:opacity-85 transition" style="width:27.8%"></a>
-          <a href="#s3" title="展望＆感恩 (10m)" class="bg-[#3f6212] hover:opacity-85 transition" style="width:11.1%"></a>
-          <a href="#s4" title="帳篷合照 (5m)" class="bg-[#a87c4f] hover:opacity-85 transition" style="width:5.6%"></a>
-          <a href="#s5" title="山豬時裝秀 (25m)" class="bg-[#e86f34] hover:opacity-85 transition" style="width:27.8%"></a>
-          <a href="#s6" title="領隊接營火 (5m)" class="bg-[#4f9a6e] hover:opacity-85 transition" style="width:5.5%"></a>
+          <button type="button" data-open="s1" title="音樂開場 (20m)" class="bg-[#d97706] hover:opacity-85 transition" style="width:22.2%"></button>
+          <button type="button" data-open="s2" title="分享＆回顧 (25m)" class="bg-[#52525b] hover:opacity-85 transition" style="width:27.8%"></button>
+          <button type="button" data-open="s3" title="展望＆感恩 (10m)" class="bg-[#3f6212] hover:opacity-85 transition" style="width:11.1%"></button>
+          <button type="button" data-open="s4" title="帳篷合照 (5m)" class="bg-[#a87c4f] hover:opacity-85 transition" style="width:5.6%"></button>
+          <button type="button" data-open="s5" title="山豬時裝秀 (25m)" class="bg-[#e86f34] hover:opacity-85 transition" style="width:27.8%"></button>
+          <button type="button" data-open="s6" title="領隊接營火 (5m)" class="bg-[#4f9a6e] hover:opacity-85 transition" style="width:5.5%"></button>
         </div>
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3 text-[11px] text-[var(--muted)] tabular">
           <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#d97706]"></span>21:30 開場</div>
@@ -72,16 +80,16 @@
       </div>
     </header>
 
-    <!-- 圖像化分鏡卡片（模仿 boar-runway.html 風格，極簡文字） -->
+    <!-- 圖像化分鏡卡片（點擊開啟主持稿 Modal） -->
     <main class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
       <!-- 01 -->
-      <article id="s1" class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
+      <article data-open="s1" class="story-card rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
         <div class="relative aspect-[16/9] bg-[var(--surface-2)] overflow-hidden">
           <img src="assets/stage1/01-opening.jpg" alt="音樂開場" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#f2b35d] tabular">21:30–21:50 ・ 20m</span>
-              <span class="text-xs text-neutral-200">能量 75%</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
             </div>
             <div>
               <div class="text-xs font-semibold text-[#f2b35d] mb-0.5">01・暗燈點亮</div>
@@ -96,13 +104,13 @@
       </article>
 
       <!-- 02 -->
-      <article id="s2" class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
+      <article data-open="s2" class="story-card rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
         <div class="relative aspect-[16/9] bg-[var(--surface-2)] overflow-hidden">
           <img src="assets/stage1/02-sharing.jpg" alt="琦琦／茉莉分享＆回顧" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#e4e4e7] tabular">21:50–22:15 ・ 25m</span>
-              <span class="text-xs text-neutral-200">能量 74%</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
             </div>
             <div>
               <div class="text-xs font-semibold text-[#e4e4e7] mb-0.5">02・走心時刻</div>
@@ -117,13 +125,13 @@
       </article>
 
       <!-- 03 -->
-      <article id="s3" class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
+      <article data-open="s3" class="story-card rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
         <div class="relative aspect-[16/9] bg-[var(--surface-2)] overflow-hidden">
           <img src="assets/stage1/03-gratitude.jpg" alt="2027 展望＋感恩" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#86efac] tabular">22:15–22:25 ・ 10m</span>
-              <span class="text-xs text-neutral-200">能量 70%</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
             </div>
             <div>
               <div class="text-xs font-semibold text-[#86efac] mb-0.5">03・沉澱收尾</div>
@@ -137,14 +145,14 @@
         </div>
       </article>
 
-      <!-- 04（圖片卡片） -->
-      <article id="s4" class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
+      <!-- 04 -->
+      <article data-open="s4" class="story-card rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
         <div class="relative aspect-[16/9] bg-[var(--surface-2)] overflow-hidden">
           <img src="assets/boar-runway/02-aerial-layout.jpg" alt="帳篷大合照＋空拍就位" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-5 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#f2b35d] tabular">22:25–22:30 ・ 5m</span>
-              <span class="text-xs text-neutral-200">能量 84%</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
             </div>
             <div>
               <div class="text-xs font-semibold text-[#f2b35d] mb-0.5">04・轉場暖機</div>
@@ -158,21 +166,21 @@
         </div>
       </article>
 
-      <!-- 05（全寬主秀圖片卡片） -->
-      <article id="s5" class="md:col-span-2 rounded-2xl overflow-hidden border border-[var(--ember)] bg-[var(--surface)] flex flex-col">
+      <!-- 05 -->
+      <article data-open="s5" class="story-card md:col-span-2 rounded-2xl overflow-hidden border border-[var(--ember)] bg-[var(--surface)] flex flex-col">
         <div class="relative aspect-video bg-[var(--surface-2)] overflow-hidden">
           <img src="assets/boar-runway/01-hero-runway.jpg" alt="山豬時裝秀主秀" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent p-6 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--ember)] text-[#14110f] tabular">22:30–22:55 ・ 25m 主秀</span>
-              <span class="text-xs text-white font-semibold">能量 99%</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs bg-black/60 text-white font-semibold">點圖看稿 ↗</span>
             </div>
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <div class="text-xs font-semibold text-[#f2b35d] mb-1">05・全晚最高潮</div>
                 <h2 class="text-2xl sm:text-3xl font-bold text-white">山豬時裝秀（5 店雙人組）</h2>
               </div>
-              <a href="boar-runway.html" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--ember)] text-[#14110f] shrink-0 text-center">開啟完整逐字稿＆計時器 →</a>
+              <a href="boar-runway.html" onclick="event.stopPropagation()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--ember)] text-[#14110f] shrink-0 text-center">開啟計時器與專頁 →</a>
             </div>
           </div>
         </div>
@@ -196,14 +204,14 @@
         </div>
       </article>
 
-      <!-- 06（全寬營火銜接圖片卡片） -->
-      <article id="s6" class="md:col-span-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
+      <!-- 06 -->
+      <article data-open="s6" class="story-card md:col-span-2 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
         <div class="relative aspect-[21/9] bg-[var(--surface-2)] overflow-hidden">
           <img src="assets/boar-runway/05-supermodel-award.jpg" alt="山豬超模領隊接真營火" class="w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-black/50 text-[#86efac] tabular">22:55–23:00 ・ 5m</span>
-              <span class="text-xs text-neutral-200">能量 95%</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/60 text-neutral-200">點圖看稿 ↗</span>
             </div>
             <div>
               <div class="text-xs font-semibold text-[#86efac] mb-0.5">06・無縫交接</div>
@@ -218,5 +226,110 @@
       </article>
     </main>
   </div>
+
+  <!-- 主持稿彈窗 Modal -->
+  <div id="script-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl">
+      <div class="relative aspect-[16/8] bg-[var(--surface-2)] overflow-hidden">
+        <img id="m-img" src="" alt="" class="w-full h-full object-cover" />
+        <button type="button" id="m-close" aria-label="關閉" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white text-lg flex items-center justify-center hover:bg-black">×</button>
+        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-5">
+          <div id="m-time" class="text-xs font-semibold text-[var(--amber)] tabular"></div>
+          <h3 id="m-title" class="text-xl sm:text-2xl font-bold text-white mt-0.5"></h3>
+        </div>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span id="m-audio" class="px-3 py-1 rounded-full bg-[var(--surface-2)] text-[var(--amber)] border border-[var(--border)]"></span>
+        </div>
+        <div>
+          <div class="text-xs font-semibold text-[var(--muted)] uppercase tracking-wider mb-2">主持人逐字稿</div>
+          <div id="m-script" class="text-sm sm:text-base text-[var(--text)] leading-relaxed whitespace-pre-line border-l-2 border-[var(--ember)] pl-4"></div>
+        </div>
+        <div class="rounded-xl bg-[var(--surface-2)] p-3.5 text-xs text-[var(--muted)]">
+          <span class="font-semibold text-[var(--amber)]">控場提醒：</span>
+          <span id="m-tip"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPTS = {
+      s1: {
+        img: 'assets/stage1/01-opening.jpg',
+        time: '21:30–21:50 ・ 20 分鐘',
+        title: '01・音樂開場',
+        audio: 'DJ Cue：創辦人歌曲＋溫柔墊樂（自由選曲）',
+        script: '「各位放山豬、還有今晚第一次跟我們一起在山裡跨年的新朋友們——大家晚上好！\n\n現在請把你們手上的 LED 發光手環打開，3、2、1——放山豬，把你們的光打開！\n\n今晚很簡單，沒有壓力、沒有菸、沒有酒，只有最真的夥伴跟最燙的營火。接下來我們先走心、再炸場，22:25 還有一場超狂的山豬時裝秀等著你們！」',
+        tip: '暗燈集結留 2 分鐘，歌播完直接切低音量暖色墊樂，不要留空白冷場。'
+      },
+      s2: {
+        img: 'assets/stage1/02-sharing.jpg',
+        time: '21:50–22:15 ・ 25 分鐘',
+        title: '02・琦琦／茉莉分享＆回顧',
+        audio: 'DJ Cue：雙麥克風＋輕暖墊樂（音量 30%）',
+        script: '「在我們正式迎接 2027 之前，今晚很想把這段最溫柔的時間，留給一路陪著我們、也陪著許多朋友走過高低起伏的兩位重要夥伴。\n\n接下來把麥克風交給我們的琦琦老師與茉莉老師，大家給他們最熱烈的掌聲！（分享完畢後）\n\n謝謝兩位老師。不管你是跟我們一起打拚很久的老夥伴，還是今天剛認識的新朋友，希望今晚的每一句話都能暖到你心裡。」',
+        tip: '25 分鐘內保持節奏緊湊；老師分享結束後順勢接上溫暖的年度回顧或互動。'
+      },
+      s3: {
+        img: 'assets/stage1/03-gratitude.jpg',
+        time: '22:15–22:25 ・ 10 分鐘',
+        title: '03・2027 展望＋感恩',
+        audio: 'DJ Cue：溫柔鋼琴墊樂（漸強銜接下一段）',
+        script: '「現在給自己安靜的 2 分鐘，打開手機備忘錄寫下兩件事：第一，2026 年你最想感謝的人或自己；第二，2027 年你最想實現的一個願望。\n\n寫好了嗎？手機收進口袋，轉過身看著你左右兩邊的人——不管是老朋友還是剛認識的新朋友，給對方一個擊掌，說一句：『今年辛苦了，明年繼續一起加油！』」',
+        tip: '一定要留足 60–90 秒讓大家看著眼睛說話，這是全晚最溫暖的信任建立時刻。'
+      },
+      s4: {
+        img: 'assets/boar-runway/02-aerial-layout.jpg',
+        time: '22:25–22:30 ・ 5 分鐘',
+        title: '04・五帳大合照＋空拍就位',
+        audio: 'DJ Cue：95–105 BPM｜音量 40%→60%',
+        script: '「各位放山豬，剛剛的感恩與期許收進心裡了嗎？現在所有人站回你們自己的帳篷前面——先給自己一個最強的氣勢大合照！\n\n空拍機準備好了嗎？3、2、1，房多多——讚！拍完立刻往中央草地靠攏，下一秒要炸場囉！」',
+        tip: '拍完馬上讓工作人員確認空拍機高度，準備切換高能搭火車音樂。'
+      },
+      s5: {
+        img: 'assets/boar-runway/01-hero-runway.jpg',
+        time: '22:30–22:55 ・ 25 分鐘主秀',
+        title: '05・山豬時裝秀（5 店雙人組）',
+        audio: 'DJ Cue：120–132 BPM｜鋪繩 Duck 50%｜投票 Mute 3s',
+        script: '「雙手搭在前面夥伴的肩膀上，『放山豬跨年號』火車出發！DJ 音樂催下去！（繞兩圈後）\n\n火車進站！所有人『往後退三大步』、打開手機手電筒當星光燈！歡迎今晚五組最強的原民＆山豬雙人超模，走到 U 型底端聽我口令：左邊看這裡！中間看這裡！右邊看這裡！\n\n五組全部返台！沒有評審、只有你們的尖叫聲！DJ 靜音 3 秒，尖叫聲最大的一組就是今晚的『山豬超模』！」',
+        tip: '需要 50 秒雙人叫號計時器請點右上「開啟計時器與專頁 →」跳轉 boar-runway.html。'
+      },
+      s6: {
+        img: 'assets/boar-runway/05-supermodel-award.jpg',
+        time: '22:55–23:00 ・ 5 分鐘',
+        title: '06・山豬超模領隊 → 23:00 真營火點燃',
+        audio: 'DJ Cue：行軍鼓點漸強｜110–120 BPM｜音量 80%',
+        script: '「恭喜今晚的山豬超模！掛上榮譽背帶站到最前面 C 位，陪店長一起迎接今晚的重頭戲。\n\n全場舉高發光手環，跟著超模往中央營火移動——23:00，我們一起點燃 2026 最燙的營火！」',
+        tip: '鼓點不要停，一路帶到營火圈站定位，直接交接給店長點火與仙女棒。'
+      }
+    };
+
+    const modal = document.getElementById('script-modal');
+    function openScript(id) {
+      const d = SCRIPTS[id];
+      if (!d) return;
+      document.getElementById('m-img').src = d.img;
+      document.getElementById('m-time').textContent = d.time;
+      document.getElementById('m-title').textContent = d.title;
+      document.getElementById('m-audio').textContent = d.audio;
+      document.getElementById('m-script').textContent = d.script;
+      document.getElementById('m-tip').textContent = d.tip;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeScript() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-open]').forEach(el => {
+      el.addEventListener('click', () => openScript(el.dataset.open));
+    });
+    document.getElementById('m-close').addEventListener('click', closeScript);
+    modal.addEventListener('click', e => { if (e.target === modal) closeScript(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeScript(); });
+  </script>
 </body>
 </html>
