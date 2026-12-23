@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>山豬時裝秀｜原住民 ＆ 山豬視覺企劃</title>
+  <title>山豬時裝秀｜原住民 ＆ 山豬視覺企劃 × 主持稿</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
@@ -23,76 +23,276 @@
       font-family: "Inter", "Noto Sans TC", "PingFang TC", sans-serif;
       overflow-x: clip;
     }
+    .tab-btn.active {
+      background: rgba(232, 111, 52, 0.18);
+      color: var(--amber);
+      border-color: var(--ember);
+      font-weight: 600;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="min-h-screen">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 pb-16">
     <header class="border-b border-[var(--border)] pb-5">
-      <div class="flex flex-wrap gap-2 mb-3"><span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">2026.12.31 放山豬跨年祭</span><span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">主題：原住民 ＆ 山豬</span><span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">五頂帳篷環繞中央</span><span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">搭火車結束 → 平鋪童軍繩 → C10 取 1</span></div>
-      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">山豬時裝秀｜原住民 ＆ 山豬視覺企劃</h1>
-      <p class="mt-2 text-sm sm:text-base text-[var(--muted)] max-w-2xl">五頂帳篷環繞中央草地。團康搭火車結束後，全場讓開空間、工作人員直接於草地平鋪 U 型童軍繩展台，5 間店各派 2 位模特（C10 取 1）依序走秀，全場尖叫選出唯一「山豬超模獎」。</p>
+      <div class="flex flex-wrap gap-2 mb-3">
+        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">2026.12.31 放山豬跨年祭</span>
+        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--amber)]">22:25–22:55 主秀時段</span>
+        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">同店兩人一組（5 組雙人走秀）</span>
+        <span class="px-3 py-1 rounded-full text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">DJ 自由選曲・BPM／音量 Cue</span>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">山豬時裝秀｜原住民 ＆ 山豬視覺企劃</h1>
+          <p class="mt-2 text-sm sm:text-base text-[var(--muted)] max-w-2xl">五頂帳篷環繞中央草地。22:25 帳篷大合照後，22:30 搭火車暖場（空拍）→ 平鋪 U 型粗童軍繩 → 5 店各派 1 組雙人檔走秀＋底端 3 連拍 → 全場尖叫選出唯一「山豬超模獎」，22:55 冠軍領隊接 23:00 真營火。</p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <a href="stage1.html" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--text)]">← 晚會執行台</a>
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--text)]">總手冊 →</a>
+        </div>
+      </div>
+
+      <!-- 雙頁籤切換 -->
+      <nav class="mt-5 flex flex-wrap gap-2" aria-label="頁面檢視切換">
+        <button type="button" data-view="visual" class="tab-btn active px-4 py-2 rounded-xl text-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] transition">
+          視覺企劃圖鑑
+        </button>
+        <button type="button" data-view="script" class="tab-btn px-4 py-2 rounded-xl text-sm border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] transition">
+          主持逐字稿 ＆ DJ Cue
+        </button>
+      </nav>
     </header>
-    
-        <section class="mt-6">
-          <div class="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
-            <img src="assets/boar-runway/01-hero-runway.jpg" alt="五頂帳篷環繞 × 草地平鋪童軍繩展台" class="w-full aspect-video object-cover block" />
-            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent sm:absolute sm:inset-x-0 sm:bottom-0">
-              <div>
-                <div class="text-xs font-semibold text-[var(--amber)]">01・主視覺氛圍</div>
-                <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">五頂帳篷環繞 × 草地平鋪童軍繩展台</h2>
-                <p class="text-xs sm:text-sm text-neutral-200 mt-1 max-w-2xl">團康搭火車結束、全場讓開中央空地後，直接把粗童軍繩平鋪在草地上拉出 U 型軌道（無欄杆、無木板），五頂帳篷環繞中央、兩側觀眾與攝影手閃光燈包圍。</p>
-              </div>
+
+    <!-- 頁籤 1：視覺企劃 -->
+    <div id="view-visual">
+      <section class="mt-6">
+        <div class="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+          <img src="assets/boar-runway/01-hero-runway.jpg" alt="五頂帳篷環繞 × 草地平鋪童軍繩展台" class="w-full aspect-video object-cover block" />
+          <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 bg-gradient-to-t from-black/85 via-black/40 to-transparent sm:absolute sm:inset-x-0 sm:bottom-0">
+            <div>
+              <div class="text-xs font-semibold text-[var(--amber)]">01・主視覺氛圍</div>
+              <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">五頂帳篷環繞 × 草地平鋪童軍繩展台</h2>
+              <p class="text-xs sm:text-sm text-neutral-200 mt-1 max-w-2xl">團康搭火車結束、全場讓開中央空地後，直接把粗童軍繩平鋪在草地上拉出 U 型軌道（無欄杆、無木板），五頂帳篷環繞中央、兩側觀眾與攝影手閃光燈包圍。</p>
             </div>
           </div>
-        </section>
-        
-    <section class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
-      
-            <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col md:col-span-2">
-              <div class="w-full aspect-video bg-[var(--surface-2)] overflow-hidden">
-                <img src="assets/boar-runway/02-aerial-layout.jpg" alt="五帳環繞中央 × 單向進出零塞車" loading="lazy" class="w-full h-full object-cover block" />
-              </div>
-              <div class="p-4 sm:p-5">
-                <div class="text-xs font-semibold text-[var(--amber)]">02・高空動線配置圖</div>
-                <h3 class="text-lg font-bold text-[var(--text)] mt-1">五帳環繞中央 × 單向進出零塞車</h3>
-                <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">搭火車結束後人群往外讓出空間，於中央草地平鋪 U 型童軍繩。後台左側叫號出發 → U 型底端 3 連拍 → 後台右側集合，所有觀眾與攝影手皆站於繩外。</p>
-              </div>
-            </article>
-            
-            <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col ">
-              <div class="w-full aspect-[4/3] bg-[var(--surface-2)] overflow-hidden">
-                <img src="assets/boar-runway/03-conga-drone.jpg" alt="帳篷合照 × 搭火車暖場 × 空拍" loading="lazy" class="w-full h-full object-cover block" />
-              </div>
-              <div class="p-4 sm:p-5">
-                <div class="text-xs font-semibold text-[var(--amber)]">03・Step 1 情緒爆點</div>
-                <h3 class="text-lg font-bold text-[var(--text)] mt-1">帳篷合照 × 搭火車暖場 × 空拍</h3>
-                <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">先在各自帳篷前大合照，接著 DJ 放嗨歌帶全場在中央草地搭肩膀接火車繞場，空拍機記錄最嗨瞬間；結束後立刻請大家往外讓開空間鋪設童軍繩。</p>
-              </div>
-            </article>
-            
-            <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col ">
-              <div class="w-full aspect-[4/3] bg-[var(--surface-2)] overflow-hidden">
-                <img src="assets/boar-runway/04-runway-pose.jpg" alt="童軍繩平鋪展台 × 定點 3 連拍" loading="lazy" class="w-full h-full object-cover block" />
-              </div>
-              <div class="p-4 sm:p-5">
-                <div class="text-xs font-semibold text-[var(--amber)]">04・Step 2 模特走秀比賽</div>
-                <h3 class="text-lg font-bold text-[var(--text)] mt-1">童軍繩平鋪展台 × 定點 3 連拍</h3>
-                <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">童軍繩鋪設完成後，5 間店各推派 2 位模特採交錯兩輪依序出場，走到 U 型底端面向左、中、右各擺 1 個動作，兩側閃光燈狂閃。</p>
-              </div>
-            </article>
-            
-            <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col ">
-              <div class="w-full aspect-[4/3] bg-[var(--surface-2)] overflow-hidden">
-                <img src="assets/boar-runway/05-supermodel-award.jpg" alt="山豬超模獎・全場尖叫決戰" loading="lazy" class="w-full h-full object-cover block" />
-              </div>
-              <div class="p-4 sm:p-5">
-                <div class="text-xs font-semibold text-[var(--amber)]">05・Step 3 C10 取 1 加冕</div>
-                <h3 class="text-lg font-bold text-[var(--text)] mt-1">山豬超模獎・全場尖叫決戰</h3>
-                <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">10 位模特全數走完返台一字排開，全場尖叫 PK 選出唯一冠軍，掛上榮譽背帶＋美相關獎品（待定）。</p>
-              </div>
-            </article>
-            
-    </section>
+        </div>
+      </section>
+
+      <section class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col md:col-span-2">
+          <div class="w-full aspect-video bg-[var(--surface-2)] overflow-hidden">
+            <img src="assets/boar-runway/02-aerial-layout.jpg" alt="五帳環繞中央 × 單向進出零塞車" loading="lazy" class="w-full h-full object-cover block" />
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="text-xs font-semibold text-[var(--amber)]">02・高空動線配置圖</div>
+            <h3 class="text-lg font-bold text-[var(--text)] mt-1">五帳環繞中央 × 單向進出零塞車</h3>
+            <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">搭火車結束後人群往外讓出空間，於中央草地平鋪 U 型童軍繩。後台左側叫號出發 → U 型底端 3 連拍 → 後台右側集合，所有觀眾與攝影手皆站於繩外。</p>
+          </div>
+        </article>
+
+        <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
+          <div class="w-full aspect-[4/3] bg-[var(--surface-2)] overflow-hidden">
+            <img src="assets/boar-runway/03-conga-drone.jpg" alt="帳篷合照 × 搭火車暖場 × 空拍" loading="lazy" class="w-full h-full object-cover block" />
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="text-xs font-semibold text-[var(--amber)]">03・Step 1 情緒爆點</div>
+            <h3 class="text-lg font-bold text-[var(--text)] mt-1">帳篷合照 × 搭火車暖場 × 空拍</h3>
+            <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">22:25 先在各自帳篷前大合照，22:30 DJ 放嗨歌帶全場在中央草地搭肩膀接火車繞場，空拍機記錄最嗨瞬間；結束後立刻請大家往外讓開空間鋪設童軍繩。</p>
+          </div>
+        </article>
+
+        <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
+          <div class="w-full aspect-[4/3] bg-[var(--surface-2)] overflow-hidden">
+            <img src="assets/boar-runway/04-runway-pose.jpg" alt="童軍繩平鋪展台 × 定點 3 連拍" loading="lazy" class="w-full h-full object-cover block" />
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="text-xs font-semibold text-[var(--amber)]">04・Step 2 雙人走秀比賽</div>
+            <h3 class="text-lg font-bold text-[var(--text)] mt-1">童軍繩平鋪展台 × 5 店雙人 3 連拍</h3>
+            <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">童軍繩鋪設完成後，5 間店各派 2 位模特「同店兩人一組」依序出場（共 5 組，節奏緊湊），走到 U 型底端面向左、中、右各擺 1 個雙人互動 Pose，兩側閃光燈狂閃。</p>
+          </div>
+        </article>
+
+        <article class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] flex flex-col">
+          <div class="w-full aspect-[4/3] bg-[var(--surface-2)] overflow-hidden">
+            <img src="assets/boar-runway/05-supermodel-award.jpg" alt="山豬超模獎・全場尖叫決戰" loading="lazy" class="w-full h-full object-cover block" />
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="text-xs font-semibold text-[var(--amber)]">05・Step 3 冠軍加冕</div>
+            <h3 class="text-lg font-bold text-[var(--text)] mt-1">山豬超模獎・全場尖叫決戰</h3>
+            <p class="text-sm text-[var(--muted)] mt-1.5 leading-relaxed">5 組（10 位）全數走完返台一字排開，全場尖叫 PK 選出唯一冠軍組合（掛上榮譽背帶＋美相關獎品待定），22:55 冠軍領隊站 C 位陪店長見證 23:00 真營火點燃。</p>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- 頁籤 2：主持逐字稿 & DJ Cue -->
+    <div id="view-script" class="hidden mt-6 space-y-6">
+      <!-- 雙人走秀 50 秒計時控台 -->
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="text-xs font-semibold text-[var(--amber)]">現場控台小工具・同店兩人一組</div>
+            <h2 class="text-lg font-bold mt-0.5">5 組雙人走秀 50 秒叫號計時器</h2>
+            <p class="text-xs text-[var(--muted)] mt-1">點選店別後開始倒數，協助主持人掌控「出場 → 定點 3 連拍 → 退場」節奏。</p>
+          </div>
+          <div class="text-right">
+            <div id="runway-timer-label" class="text-xs text-[var(--amber)]">第 1 組・台北店</div>
+            <div id="runway-timer-display" class="text-4xl font-bold tabular tracking-tight">00:50</div>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2" id="pair-buttons">
+          <button type="button" data-pair="1" data-name="台北店" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--ember)] bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold">1. 台北店</button>
+          <button type="button" data-pair="2" data-name="宜蘭店" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">2. 宜蘭店</button>
+          <button type="button" data-pair="3" data-name="新竹店" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">3. 新竹店</button>
+          <button type="button" data-pair="4" data-name="台中店" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">4. 台中店</button>
+          <button type="button" data-pair="5" data-name="不分區" class="pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]">5. 不分區</button>
+        </div>
+        <div class="mt-3 flex gap-2">
+          <button type="button" id="rt-start" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--ember)] text-[#14110f]">開始 50 秒</button>
+          <button type="button" id="rt-pause" class="px-4 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)]">暫停</button>
+          <button type="button" id="rt-reset" class="px-4 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)]">重設</button>
+        </div>
+      </section>
+
+      <!-- 逐段主持稿 + DJ Cue 卡片 -->
+      <section class="space-y-4">
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold tabular">22:25–22:30 (5m)</span>
+            <span class="text-xs text-[var(--muted)]">DJ Cue：曲風自由｜95–105 BPM｜音量 40%→60%</span>
+          </div>
+          <h3 class="text-base font-bold">帳篷大合照 ＋ 空拍就位</h3>
+          <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[var(--amber)] pl-3">
+            「各位放山豬，剛剛的感恩與期許收進心裡了嗎？現在把手機先收起來，所有夥伴站回你們自己的帳篷前面——先給自己一個最強的氣勢大合照！空拍機準備好了嗎？3、2、1，房多多——讚！」
+          </p>
+          <p class="text-xs text-[var(--muted)] mt-2">備註：取代舊版山豬抱團／驅寒跳，拍完立刻引導全場往中央草地靠攏。</p>
+        </article>
+
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold tabular">22:30–22:34 (4m)</span>
+            <span class="text-xs text-[var(--muted)]">DJ Cue：曲風自由（高能嗨歌）｜125–132 BPM｜音量 90%</span>
+          </div>
+          <h3 class="text-base font-bold">搭火車暖場 × 空拍錄影</h3>
+          <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[var(--amber)] pl-3">
+            「好！把雙手搭在前面夥伴的肩膀上，我們要開『放山豬跨年號』火車囉！DJ 音樂給我催下去！空拍機在頭頂幫大家錄影，笑開來、喊出來，繞著中央草地衝兩圈！」
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold tabular">22:34–22:35.5 (1.5m)</span>
+            <span class="text-xs text-[var(--muted)]">DJ Cue：不斷音，Duck 音量至 50%｜118–122 BPM</span>
+          </div>
+          <h3 class="text-base font-bold">60 秒無冷場鋪繩轉場</h3>
+          <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[var(--amber)] pl-3">
+            「火車進站！所有人現在『往後退三大步』，把中央草地讓出來——而且把你們的手機手電筒打開當作星光燈！工作人員正在幫我們鋪設今晚最狂的 U 型童軍繩伸展台！所有人站到繩子外面，閃光燈準備好了嗎？」
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold tabular">22:35.5–22:45.5 (10m)</span>
+            <span class="text-xs text-[var(--muted)]">DJ Cue：曲風自由（重拍秀場感）｜120–126 BPM｜音量 85%（喊號 Duck 50%）</span>
+          </div>
+          <h3 class="text-base font-bold">5 店雙人組走秀（每組 45–55 秒，共 5 組）</h3>
+          <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[var(--amber)] pl-3">
+            「今晚我們五間店，各派出最強的『原民＆山豬風』雙人搭檔！走到 U 型最底端，聽我口令擺出 3 個 Pose：**左邊看這裡！中間看這裡！右邊看這裡！**」
+          </p>
+          <ul class="mt-2.5 text-xs text-[var(--muted)] space-y-1 list-disc list-inside">
+            <li>出場順序：台北店 → 宜蘭店 → 新竹店 → 台中店 → 不分區（同店兩人一組）。</li>
+            <li>每組走完直接由右側退場集合，不回頭塞車，主持人馬上叫下一組。</li>
+            <li>緩衝 5 分鐘彈性放在 `22:50–22:55` 供補拍、換電池或即興加碼。</li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold tabular">22:45.5–22:50 (4.5m)</span>
+            <span class="text-xs text-[var(--muted)]">DJ Cue：Drum Roll → 投票 3 秒 Mute → 冠軍慶典神曲 100%</span>
+          </div>
+          <h3 class="text-base font-bold">山豬超模獎・尖叫分貝決戰</h3>
+          <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[var(--amber)] pl-3">
+            「五組雙人超模全部回到中央一字排開！今晚唯一的大獎——『山豬超模獎』！沒有評審、只有你們的尖叫聲！DJ 音樂給我靜音 3 秒，尖叫聲最大的一組，直接拿下榮譽背帶跟神秘美妝／美容大獎！」
+          </p>
+        </article>
+
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold tabular">22:55–23:00 (5m)</span>
+            <span class="text-xs text-[var(--muted)]">DJ Cue：行軍鼓點／部落戰歌漸強｜110–120 BPM｜音量 80%</span>
+          </div>
+          <h3 class="text-base font-bold">山豬超模領隊 → 23:00 真營火點燃</h3>
+          <p class="text-sm text-[var(--text)] mt-2 leading-relaxed border-l-2 border-[var(--amber)] pl-3">
+            「恭喜我們的山豬超模！現在掛上榮譽背帶，站到最前面 C 位，陪店長一起迎接今晚的重頭戲——全場舉起手環，跟著超模往中央營火移動，23:00 我們一起點燃 2026 最燙的營火！」
+          </p>
+        </article>
+      </section>
+    </div>
   </div>
+
+  <script>
+    // 頁籤切換
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const v = btn.dataset.view;
+        document.getElementById('view-visual').classList.toggle('hidden', v !== 'visual');
+        document.getElementById('view-script').classList.toggle('hidden', v !== 'script');
+      });
+    });
+
+    // 雙人走秀 50 秒計時器
+    let rtSec = 50;
+    let rtTimer = null;
+    const rtDisplay = document.getElementById('runway-timer-display');
+    const rtLabel = document.getElementById('runway-timer-label');
+
+    function renderRt() {
+      const m = String(Math.floor(rtSec / 60)).padStart(2, '0');
+      const s = String(rtSec % 60).padStart(2, '0');
+      rtDisplay.textContent = `${m}:${s}`;
+    }
+
+    document.querySelectorAll('.pair-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearInterval(rtTimer);
+        rtTimer = null;
+        rtSec = 50;
+        renderRt();
+        rtLabel.textContent = `第 ${btn.dataset.pair} 組・${btn.dataset.name}`;
+        document.querySelectorAll('.pair-btn').forEach(b => {
+          b.className = 'pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]';
+        });
+        btn.className = 'pair-btn px-3 py-1.5 rounded-lg text-xs border border-[var(--ember)] bg-[rgba(232,111,52,0.18)] text-[var(--amber)] font-semibold';
+      });
+    });
+
+    document.getElementById('rt-start').addEventListener('click', () => {
+      if (rtTimer) return;
+      rtTimer = setInterval(() => {
+        if (rtSec > 0) {
+          rtSec--;
+          renderRt();
+        } else {
+          clearInterval(rtTimer);
+          rtTimer = null;
+        }
+      }, 1000);
+    });
+
+    document.getElementById('rt-pause').addEventListener('click', () => {
+      clearInterval(rtTimer);
+      rtTimer = null;
+    });
+
+    document.getElementById('rt-reset').addEventListener('click', () => {
+      clearInterval(rtTimer);
+      rtTimer = null;
+      rtSec = 50;
+      renderRt();
+    });
+  </script>
 </body>
 </html>
