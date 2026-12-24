@@ -1087,6 +1087,20 @@
       `;
     }
 
+    function renderCrossLinks(links) {
+      return `
+        <div class="mt-4 pt-3 border-t border-[#E3D1AD]/70">
+          <div class="text-[11px] font-extrabold text-[#7A6450] mb-2">🔗 相關頁面快速跳轉</div>
+          <div class="flex flex-wrap gap-2">
+            ${links.map(l => l.href
+              ? `<a href="${l.href}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#D96B1B] text-[#FFFBF0] active:scale-95">${l.label}</a>`
+              : `<button type="button" data-nav="${l.nav}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#EFE3C8] text-[#6E3D1C] border border-[#DFC99E] active:scale-95">${l.label}</button>`
+            ).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderGearView() {
       const page = GEAR_PAGES[state.gearTab];
       const totalProg = getGearProgress();
@@ -1182,6 +1196,7 @@
               </button>
             </div>
           </div>
+          ${renderCrossLinks([{ nav: "competition", label: "競賽準備（戰袍・運動鞋・食材）→" }, { nav: "schedule", label: "活動流程 →" }, { nav: "food", label: "吃喝篇 →" }])}
         </div>
       `;
     }
@@ -1230,6 +1245,7 @@
               </div>
             </div>
           </div>
+          ${renderCrossLinks([{ nav: "competition", label: "競賽準備（食神三道菜）→" }, { nav: "gear", label: "裝備篇（環保餐具）→" }, { nav: "restroom", label: "拉撒篇（垃圾分類）→" }])}
         </div>
       `;
     }
@@ -1273,6 +1289,7 @@
               </div>
             </div>
           </div>
+          ${renderCrossLinks([{ nav: "map", label: "營區地圖（衛浴／垃圾區）→" }, { nav: "food", label: "吃喝篇 →" }])}
         </div>
       `;
     }
@@ -1318,6 +1335,7 @@
               </div>
             </div>
           </div>
+          ${renderCrossLinks([{ nav: "competition", label: "競賽準備（帳篷布置）→" }, { nav: "map", label: "營區地圖（分區營位）→" }, { nav: "gear", label: "裝備篇 →" }])}
         </div>
       `;
     }
@@ -1362,6 +1380,7 @@
               </div>
             </div>
           </div>
+          ${renderCrossLinks([{ nav: "competition", label: "競賽準備 →" }, { href: "stage1.html", label: "晚會時序（stage1）→" }, { href: "boar-runway.html", label: "山豬時裝秀專頁 →" }])}
         </div>
       `;
     }
@@ -1462,6 +1481,7 @@
               </div>
             </div>
           </div>
+          ${renderCrossLinks([{ nav: "sleep", label: "睡覺篇（分區營位）→" }, { nav: "restroom", label: "拉撒篇（衛浴位置）→" }, { nav: "competition", label: "競賽準備 →" }])}
         </div>
       `;
     }
@@ -1499,6 +1519,7 @@
               <img src="${ASSETS.posterCover}" alt="放山豬入山放養計畫封面海報" class="w-full h-auto rounded-xl shadow-md" />
             </div>
           </div>
+          ${renderCrossLinks([{ nav: "gear", label: "裝備篇 →" }, { nav: "competition", label: "競賽準備 →" }])}
         </div>
       `;
     }
