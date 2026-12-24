@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120f0d" />
+  <link rel="manifest" href="./manifest.json" />
   <title>放山豬跨年祭｜兩天一夜完整細流・主持串場總控台</title>
   <style>
     :root {
@@ -297,6 +299,7 @@
         <span class="badge badge-amber">2026.12.31 – 2027.01.01</span>
         <span class="badge">牛鬥一角宜蘭露營區</span>
         <span class="badge badge-pine" id="total-stats">載入中...</span>
+        <span class="badge" id="offline-badge">離線快取準備中…</span>
       </div>
       <div class="header-row">
         <div>
@@ -791,6 +794,29 @@
 
     calcStats();
     render();
+    (function initOfflinePWA() {
+      const badge = document.getElementById("offline-badge");
+      const isLine = /Line\//i.test(navigator.userAgent || "");
+      if (isLine) {
+        if (badge) { badge.textContent = "請改用 Safari/Chrome 以支援離線"; badge.style.color = "#f2b866"; }
+        return;
+      }
+      if (!("serviceWorker" in navigator)) {
+        if (badge) badge.textContent = "此瀏覽器不支援離線快取";
+        return;
+      }
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .then(() => navigator.serviceWorker.ready)
+          .then(() => {
+            if (badge) { badge.textContent = "● 離線已就緒"; badge.style.color = "#9ce0b5"; }
+          })
+          .catch(() => {
+            if (badge) badge.textContent = "離線快取暫不可用";
+          });
+      });
+    })();
+
   </script>
 </body>
 </html>

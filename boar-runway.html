@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json" />
   <title>山豬時裝秀｜10 位單人走秀計時器 × 視覺企劃</title>
   <style>
     :root {
@@ -302,5 +303,6 @@
     renderDisplay();
     renderModels();
   </script>
+  <script>if("serviceWorker"in navigator&&!/Line\//i.test(navigator.userAgent||"")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>

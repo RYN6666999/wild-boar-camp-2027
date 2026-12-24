@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json" />
   <title>放山豬跨年祭｜晚會圖像化時序</title>
   <style>
     :root {
@@ -422,5 +423,6 @@
     modal.addEventListener('click', e => { if (e.target === modal) closeScript(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeScript(); });
   </script>
+  <script>if("serviceWorker"in navigator&&!/Line\//i.test(navigator.userAgent||"")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
