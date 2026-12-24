@@ -5,22 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#120f0d" />
   <link rel="manifest" href="./manifest.json" />
-  <title>放山豬跨年祭｜兩天一夜完整細流・主持串場總控台</title>
+  <title>放山豬跨年祭｜現場視覺總控台</title>
   <style>
     :root {
-      --bg: #120f0d;
+      --bg: #110e0c;
       --surface: #1b1613;
-      --surface-2: #231d19;
-      --surface-3: #2c241f;
+      --surface-2: #241e1a;
+      --surface-3: #2e2620;
       --text: #f7f1e9;
-      --text-soft: #d6c8ba;
-      --muted: #a99a8c;
+      --text-soft: #d5c7b9;
+      --muted: #a49587;
       --amber: #f2b866;
       --ember: #e8743b;
-      --pine: #68b887;
-      --sky: #5cc4f5;
+      --pine: #34d399;
+      --sky: #38bdf8;
       --border: rgba(247, 241, 233, 0.09);
-      --border-strong: rgba(247, 241, 233, 0.16);
+      --border-strong: rgba(247, 241, 233, 0.17);
+      /* 6-person signature colors */
+      --c-weiyun: #f59e0b;
+      --c-jingxiang: #fb7185;
+      --c-xiangting: #f472b6;
+      --c-jiancheng: #34d399;
+      --c-zongren: #38bdf8;
+      --c-hongren: #a78bfa;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -29,397 +36,479 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       overflow-x: clip;
-      line-height: 1.65;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
+    button, select { font-family: inherit; cursor: pointer; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .container { max-width: 920px; margin: 0 auto; padding: 28px 18px 88px; }
-    @media (min-width: 640px) { .container { padding: 40px 28px 96px; } }
+    .hidden { display: none !important; }
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 88px; }
+    @media (min-width: 640px) { .container { padding: 32px 26px 96px; } }
 
-    /* Header */
-    .header { padding-bottom: 22px; border-bottom: 1px solid var(--border); }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    /* Compact Header */
+    .header { padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .badge {
-      padding: 4px 12px; border-radius: 999px; font-size: 12px;
+      padding: 3px 10px; border-radius: 999px; font-size: 11.5px;
       background: var(--surface-2); color: var(--muted);
     }
     .badge-amber { color: var(--amber); font-weight: 700; }
-    .badge-pine { color: #9ce0b5; }
-    .header-row { display: flex; flex-direction: column; gap: 16px; }
-    @media (min-width: 760px) {
-      .header-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    .header-row { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 720px) {
+      .header-row { flex-direction: row; align-items: center; justify-content: space-between; }
     }
-    h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
-    @media (min-width: 640px) { h1 { font-size: 30px; } }
-    .lead { margin: 8px 0 0; font-size: 14px; color: var(--muted); max-width: 560px; line-height: 1.65; }
-    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+    h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
+    @media (min-width: 640px) { h1 { font-size: 26px; } }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .btn-primary {
-      display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: 4px; padding: 8px 13px; border-radius: 10px;
       font-size: 12.5px; font-weight: 700; background: var(--ember); color: #120f0d; border: 0;
     }
     .btn-secondary {
-      display: inline-flex; align-items: center; padding: 9px 13px; border-radius: 10px;
+      display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 10px;
       font-size: 12.5px; border: 1px solid var(--border); background: var(--surface); color: var(--text-soft);
     }
-    .btn-secondary:hover { color: var(--text); border-color: var(--amber); }
+    .btn-secondary:hover { border-color: var(--amber); color: var(--text); }
+    .btn-routing {
+      display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700; border: 1px solid rgba(52,211,153,0.4);
+      background: rgba(52,211,153,0.1); color: #86efac;
+    }
+    .btn-routing:hover { background: rgba(52,211,153,0.18); }
 
-    /* Day Tabs */
-    .tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px;
+    /* Sticky Top Control Dock */
+    .control-dock {
+      margin-top: 16px; display: flex; flex-direction: column; gap: 12px;
     }
-    .tab-btn {
-      padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 15px; font-weight: 800;
-      text-align: center; transition: all 150ms ease;
+    .day-and-view {
+      display: grid; grid-template-columns: 1fr; gap: 10px;
     }
-    .tab-btn:hover { border-color: var(--border-strong); color: var(--text); }
-    .tab-btn.active {
-      border-color: rgba(232,116,59,0.65); background: rgba(232,116,59,0.14); color: var(--amber);
+    @media (min-width: 720px) {
+      .day-and-view { grid-template-columns: auto 1fr; align-items: center; }
     }
-    .tab-sub { display: block; font-size: 12px; font-weight: 500; opacity: 0.8; margin-top: 3px; }
 
-    /* Taipei 6-person Roster Bar */
-    .roster-card {
-      margin-top: 18px; border-radius: 16px; border: 1px solid var(--border);
-      background: var(--surface); padding: 16px 18px;
+    /* Segmented Controls */
+    .seg-group {
+      display: flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 4px; gap: 4px;
     }
-    .roster-head {
-      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: 6px 12px; margin-bottom: 12px;
+    .seg-btn {
+      flex: 1; padding: 9px 12px; border-radius: 9px; border: 0; background: transparent;
+      color: var(--muted); font-size: 13px; font-weight: 700; transition: all 140ms ease;
+      white-space: nowrap; text-align: center;
     }
-    .roster-title { font-size: 13.5px; font-weight: 800; color: var(--amber); letter-spacing: 0.02em; }
-    .roster-hint { font-size: 12px; color: var(--muted); }
-    .roster-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--surface-3); color: var(--amber); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .view-btn.active { background: rgba(232,116,59,0.22); color: #fed7aa; }
+
+    /* 6-Person Color Filter Strip */
+    .person-strip {
+      display: flex; align-items: center; gap: 7px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none;
     }
-    @media (min-width: 640px) { .roster-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
-    @media (min-width: 860px) { .roster-grid { grid-template-columns: repeat(6, 1fr); } }
-    .member-btn {
-      text-align: left; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    .person-strip::-webkit-scrollbar { display: none; }
+    .p-chip {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-soft); font-size: 13px; font-weight: 700;
       transition: all 140ms ease;
     }
-    .member-btn:hover { border-color: rgba(242,184,102,0.55); background: var(--surface-3); transform: translateY(-1px); }
-    .member-btn.active {
-      border-color: var(--ember); background: rgba(232,116,59,0.2);
-      box-shadow: 0 0 0 1px rgba(232,116,59,0.35);
+    .p-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .p-chip.active {
+      border-color: var(--chip-color, var(--amber));
+      background: color-mix(in srgb, var(--chip-color, var(--amber)) 20%, var(--surface));
+      color: #fff;
     }
-    .member-name { font-size: 14px; font-weight: 800; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-    .member-count { font-size: 11px; font-weight: 700; color: var(--amber); opacity: 0.9; }
-    .member-role { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .p-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+    .p-cnt { font-size: 11px; opacity: 0.78; font-weight: 600; }
 
-    /* External Routing Collapsible */
-    .routing-details {
-      margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;
+    /* ================= VIEW 1: LIVE NOW / NEXT CUE MODE ================= */
+    .live-wrap { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .live-topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .routing-summary {
-      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-      font-size: 13px; font-weight: 700; color: #9ce0b5; padding: 2px 0;
+    .live-progress-wrap { flex: 1; min-width: 180px; }
+    .live-progress-meta {
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px;
     }
-    .routing-summary::-webkit-details-marker { display: none; }
-    .routing-summary .r-chev { font-size: 15px; color: var(--muted); transition: transform 150ms ease; }
-    .routing-details[open] .routing-summary .r-chev { transform: rotate(180deg); }
-    .routing-list {
-      margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 10px;
+    .progress-track {
+      height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden;
     }
-    @media (min-width: 680px) { .routing-list { grid-template-columns: 1fr 1fr; } }
-    .routing-item {
-      border-radius: 12px; background: var(--surface-2);
-      padding: 12px 14px; font-size: 12.5px; line-height: 1.65; color: var(--text-soft);
+    .progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--ember), var(--amber));
+      transition: width 220ms ease;
     }
-    .routing-item strong { color: var(--text); font-size: 13px; display: inline; }
-    .routing-who {
-      display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; color: #fed7aa;
-      background: rgba(232,116,59,0.22);
+    .live-tools { display: flex; align-items: center; gap: 8px; }
+    .jump-select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 10px; font-size: 12.5px; max-width: 210px;
+    }
+    .now-btn {
+      padding: 7px 11px; border-radius: 10px; border: 1px solid rgba(56,189,248,0.45);
+      background: rgba(56,189,248,0.12); color: #7dd3fc; font-size: 12px; font-weight: 700;
+      white-space: nowrap;
     }
 
-    /* Controls strip */
-    .controls {
-      margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center;
+    .now-card {
+      border-radius: 22px; border: 1px solid rgba(232,116,59,0.45);
+      background: linear-gradient(165deg, #241c17 0%, #1a1512 100%);
+      padding: 22px 20px; box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    }
+    @media (min-width: 640px) { .now-card { padding: 28px 28px; } }
+    .now-kicker {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .now-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: rgba(232,116,59,0.2); color: var(--amber);
+    }
+    .live-pulse {
+      width: 7px; height: 7px; border-radius: 999px; background: var(--ember);
+      box-shadow: 0 0 0 4px rgba(232,116,59,0.28);
+    }
+    .now-block-name { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .now-time {
+      margin-top: 14px; font-size: 32px; font-weight: 800; color: var(--amber);
+      letter-spacing: -0.02em; line-height: 1.1;
+    }
+    @media (min-width: 640px) { .now-time { font-size: 38px; } }
+    .now-title { margin: 8px 0 0; font-size: 21px; font-weight: 800; line-height: 1.35; }
+    @media (min-width: 640px) { .now-title { font-size: 24px; } }
+
+    .now-people-row {
+      margin-top: 16px; display: flex; flex-wrap: wrap; gap: 7px;
+    }
+    .avatar-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      color: #fff; background: rgba(255,255,255,0.08); border: 1px solid transparent;
+    }
+    .avatar-pill.off {
+      opacity: 0.28; font-weight: 600; background: transparent; border-color: var(--border);
+    }
+
+    .now-duty-card {
+      margin-top: 16px; border-radius: 14px; background: rgba(0,0,0,0.26);
+      border: 1px solid var(--border); padding: 14px 16px;
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+    }
+    @media (min-width: 640px) { .now-duty-card { grid-template-columns: 1.35fr 1fr; } }
+    .duty-col-label { font-size: 11.5px; font-weight: 800; color: var(--amber); letter-spacing: 0.05em; margin-bottom: 3px; }
+    .duty-col-text { font-size: 14px; color: var(--text); line-height: 1.65; }
+    .duty-col-muted { font-size: 13.5px; color: var(--text-soft); line-height: 1.65; }
+
+    .now-script {
+      margin-top: 16px; border-left: 3px solid var(--ember);
+      background: rgba(255,255,255,0.03); border-radius: 0 14px 14px 0;
+      padding: 14px 16px; font-size: 16px; line-height: 1.8; color: var(--text); white-space: pre-line;
+    }
+    .now-script-label {
+      font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 6px; display: block;
+    }
+
+    .now-extra { margin-top: 12px; }
+    .now-extra summary {
+      cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--muted); padding: 6px 2px;
+    }
+    .now-extra-body {
+      margin-top: 8px; display: flex; flex-direction: column; gap: 8px;
+    }
+
+    /* Next Preview Card */
+    .next-card {
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; text-align: left; width: 100%; color: var(--text);
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .next-card:hover { border-color: var(--amber); background: var(--surface-2); }
+    .next-kicker { font-size: 11.5px; font-weight: 800; color: #86efac; letter-spacing: 0.04em; }
+    .next-title { font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .next-who { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+    /* Big Thumb Controls */
+    .live-nav {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px;
+    }
+    .nav-big-btn {
+      padding: 15px 16px; border-radius: 14px; font-size: 15px; font-weight: 800;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      transition: all 140ms ease;
+    }
+    .nav-big-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-big-btn.next {
+      background: var(--ember); color: #120f0d; border-color: transparent;
+    }
+    .nav-big-btn.next:hover:not(:disabled) { filter: brightness(1.06); }
+
+    /* ================= VIEW 2: 6-PERSON SWIMLANE HEATMAP ================= */
+    .swim-wrap { margin-top: 18px; display: flex; flex-direction: column; gap: 16px; }
+    .load-card {
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface); padding: 16px 18px;
+    }
+    .load-title { font-size: 13px; font-weight: 800; color: var(--amber); margin-bottom: 12px; }
+    .load-bars { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    @media (min-width: 640px) { .load-bars { grid-template-columns: 1fr 1fr; gap: 10px 24px; } }
+    .load-row { display: grid; grid-template-columns: 54px 1fr 48px; align-items: center; gap: 10px; font-size: 13px; }
+    .load-name { font-weight: 800; }
+    .load-track { height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .load-fill { height: 100%; border-radius: 999px; }
+    .load-num { text-align: right; font-size: 12px; color: var(--muted); font-weight: 700; }
+
+    .matrix-card {
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden;
+    }
+    .matrix-head-note {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12px; color: var(--muted);
+    }
+    .matrix-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .matrix-table {
+      width: 100%; border-collapse: collapse; min-width: 580px;
+    }
+    .matrix-table th, .matrix-table td {
+      padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: center; vertical-align: middle;
+    }
+    .matrix-table th {
+      font-size: 12px; font-weight: 800; color: var(--text-soft); background: var(--surface-2);
+      position: sticky; top: 0; z-index: 2;
+    }
+    .matrix-table th.col-time, .matrix-table td.col-time {
+      text-align: left; padding-left: 14px; min-width: 175px;
+      position: sticky; left: 0; background: var(--surface); z-index: 1;
+      border-right: 1px solid var(--border);
+    }
+    .matrix-table th.col-time { background: var(--surface-2); z-index: 3; }
+    .matrix-table tr.peak-row td.col-time { border-left: 3px solid var(--ember); }
+    .matrix-table tr:hover td { background: rgba(255,255,255,0.03); }
+    .matrix-table tr:hover td.col-time { background: var(--surface-2); }
+    .m-time { font-size: 11.5px; font-weight: 800; color: var(--amber); }
+    .m-btitle { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 2px; line-height: 1.3; }
+    .m-heat {
+      display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 700;
+      padding: 1px 7px; border-radius: 999px;
+    }
+    .heat-high { background: rgba(232,116,59,0.22); color: #fed7aa; }
+    .heat-mid { background: rgba(242,184,102,0.15); color: var(--amber); }
+    .heat-low { background: rgba(52,211,153,0.12); color: #86efac; }
+
+    .cell-pill {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      min-width: 58px; padding: 6px 7px; border-radius: 10px; border: 0;
+      font-size: 11.5px; font-weight: 800; color: #fff; transition: transform 120ms ease;
+    }
+    .cell-pill:hover { transform: scale(1.05); }
+    .cell-sub { font-size: 10px; opacity: 0.82; font-weight: 600; margin-top: 1px; }
+    .cell-rest { color: rgba(255,255,255,0.18); font-size: 13px; }
+    .col-dim { opacity: 0.22; }
+
+    /* ================= VIEW 3: CLEAN TIMELINE LIST ================= */
+    .list-tools {
+      margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 10px;
     }
-    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 7px; }
     .pill-btn {
-      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
-      transition: all 140ms ease;
     }
-    .pill-btn:hover { color: var(--text); border-color: var(--border-strong); }
-    .pill-btn.active {
-      border-color: rgba(242,184,102,0.65); background: rgba(242,184,102,0.14); color: var(--amber);
-    }
-    .legend-line {
-      margin-top: 10px; font-size: 12px; color: var(--muted);
-      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-    }
-    .legend-dot {
-      display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 5px; vertical-align: middle;
-    }
+    .pill-btn.active { border-color: rgba(242,184,102,0.65); background: rgba(242,184,102,0.14); color: var(--amber); }
 
-    /* Block Accordion */
-    .blocks-wrap { margin-top: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .blocks-wrap { margin-top: 16px; display: flex; flex-direction: column; gap: 16px; }
     .block {
       border-radius: 18px; border: 1px solid var(--border); background: var(--surface); overflow: hidden;
     }
-    .block.peak-block {
-      border-color: rgba(232,116,59,0.45);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.28);
-    }
+    .block.peak-block { border-color: rgba(232,116,59,0.48); }
     .block-head {
       width: 100%; border: 0; background: transparent; color: var(--text);
-      padding: 20px 22px; display: flex; align-items: center; justify-content: space-between;
-      gap: 16px; text-align: left; transition: background 140ms ease;
+      padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; text-align: left;
     }
     .block-head:hover { background: rgba(255,255,255,0.025); }
-    .block-head-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .block-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .block-head-left { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .block-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .b-time {
-      font-size: 12.5px; font-weight: 800; color: var(--amber); background: rgba(242,184,102,0.12);
-      padding: 3px 10px; border-radius: 999px; letter-spacing: 0.02em;
+      font-size: 12px; font-weight: 800; color: var(--amber); background: rgba(242,184,102,0.12);
+      padding: 2px 10px; border-radius: 999px;
     }
     .b-count { font-size: 12px; color: var(--muted); }
-    .b-title { margin: 0; font-size: 18.5px; font-weight: 800; line-height: 1.35; }
-    .b-sub { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-    .chev { font-size: 18px; color: var(--muted); flex-shrink: 0; transition: transform 150ms ease, color 150ms ease; }
+    .b-title { margin: 0; font-size: 17.5px; font-weight: 800; line-height: 1.35; }
+    .b-sub { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .chev { font-size: 17px; color: var(--muted); flex-shrink: 0; transition: transform 150ms ease; }
     .block.open .chev { transform: rotate(180deg); color: var(--amber); }
 
     .block-body {
-      display: none; border-top: 1px solid var(--border); padding: 16px 18px 20px;
+      display: none; border-top: 1px solid var(--border); padding: 14px 16px 18px;
       background: rgba(0,0,0,0.18);
     }
-    @media (min-width: 640px) { .block-body { padding: 18px 22px 24px; } }
-    .block.open .block-body { display: flex; flex-direction: column; gap: 11px; }
-
+    .block.open .block-body { display: flex; flex-direction: column; gap: 10px; }
     .block-hero {
-      width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px;
-      display: block; margin-bottom: 6px; background: #0c0907;
+      width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 12px;
+      display: block; margin-bottom: 4px; background: #0c0907;
     }
 
-    /* Micro-step Row (Clean, Spacious, Low-Noise) */
     .step-row {
       width: 100%; border: 1px solid rgba(247,241,233,0.06); background: var(--surface-2);
-      border-radius: 14px; padding: 15px 18px; text-align: left; color: var(--text);
-      display: grid; grid-template-columns: 94px 1fr 20px; gap: 14px; align-items: start;
-      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+      border-radius: 14px; padding: 14px 16px; text-align: left; color: var(--text);
+      display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: start;
+      transition: border-color 140ms ease, background 140ms ease;
     }
     @media (max-width: 580px) {
-      .step-row { grid-template-columns: 1fr 18px; gap: 6px 10px; padding: 14px 15px; }
+      .step-row { grid-template-columns: 1fr auto; gap: 6px 10px; }
       .step-time { grid-column: 1 / -1; }
-      .step-arrow { align-self: center; }
     }
     .step-row:hover { border-color: rgba(242,184,102,0.5); background: var(--surface-3); }
-    .step-time {
-      font-size: 12.5px; font-weight: 800; color: var(--amber);
-      padding-top: 2px; letter-spacing: 0.01em;
-    }
+    .step-time { font-size: 12.5px; font-weight: 800; color: var(--amber); padding-top: 2px; }
     .step-main { min-width: 0; }
-    .step-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .step-title { font-size: 15.5px; font-weight: 700; line-height: 1.45; color: var(--text); }
-    .step-desc {
-      font-size: 13.5px; color: var(--text-soft); margin-top: 5px; line-height: 1.65;
-    }
+    .step-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .step-title { font-size: 15px; font-weight: 700; line-height: 1.4; }
+    .step-desc { font-size: 13px; color: var(--text-soft); margin-top: 5px; line-height: 1.6; }
     .step-desc.member-focus {
       color: #fde68a; background: rgba(232,116,59,0.1);
       border-left: 3px solid var(--ember); padding: 6px 10px; border-radius: 0 8px 8px 0;
-      margin-top: 8px;
     }
     .step-footer {
-      margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
-      font-size: 12px; color: var(--muted);
+      margin-top: 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
     }
-    .tp-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      color: #fed7aa; background: rgba(232,116,59,0.16);
+    .dots-bar { display: inline-flex; align-items: center; gap: 4px; }
+    .mini-dot {
+      width: 18px; height: 18px; border-radius: 999px; font-size: 10px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; color: #110e0c;
     }
-    .gp-text { color: var(--muted); font-size: 12px; }
-    .tag {
-      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
-    }
-    .tag-confirmed { color: #9ce0b5; background: rgba(104,184,135,0.14); }
+    .mini-dot.off { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.22); }
+    .gp-text { font-size: 12px; color: var(--muted); }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .tag-confirmed { color: #9ce0b5; background: rgba(52,211,153,0.14); }
     .tag-proposed { color: #fde68a; background: rgba(242,184,102,0.14); }
-    .tag-safety { color: #7dd3fc; background: rgba(92,196,245,0.15); }
-    .tag-taipei { color: #fed7aa; background: rgba(232,116,59,0.2); }
-    .tag-groups { color: var(--text-soft); background: rgba(255,255,255,0.07); }
-    .step-arrow { font-size: 18px; color: var(--muted); padding-top: 1px; text-align: right; }
-    .step-row:hover .step-arrow { color: var(--amber); }
+    .tag-safety { color: #7dd3fc; background: rgba(56,189,248,0.16); }
+    .step-arrow { font-size: 18px; color: var(--muted); padding-top: 2px; }
 
-    /* Modal */
-    .hidden { display: none !important; }
+    /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.78);
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.8);
       backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center; padding: 18px;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-panel {
-      width: 100%; max-width: 660px; max-height: 88vh; overflow-y: auto;
+      width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto;
       border-radius: 20px; border: 1px solid var(--border-strong); background: var(--surface);
-      padding: 26px 26px 28px; box-shadow: 0 28px 70px rgba(0,0,0,0.6);
+      padding: 24px 22px 26px; box-shadow: 0 28px 70px rgba(0,0,0,0.65);
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .modal-close {
       width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--surface-2); color: var(--text); font-size: 18px; flex-shrink: 0;
     }
-    .modal-close:hover { border-color: var(--amber); }
-    .modal-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .sec-label {
-      margin: 20px 0 8px; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em;
-    }
-    .duty-box {
-      border-radius: 14px; background: rgba(232,116,59,0.09); padding: 14px 16px;
-      font-size: 13.5px; color: var(--text); line-height: 1.7;
-    }
-    .duty-row + .duty-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-    .duty-label { font-weight: 800; color: var(--amber); margin-right: 8px; }
-    .script-box {
-      font-size: 15.5px; line-height: 1.82; color: var(--text); white-space: pre-line;
-      border-left: 3px solid var(--ember); background: rgba(255,255,255,0.025);
-      padding: 12px 16px; border-radius: 0 12px 12px 0;
-    }
+    .sec-label { margin: 18px 0 7px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em; }
     .tip-box {
-      border-radius: 14px; background: var(--surface-2); padding: 14px 16px;
-      font-size: 13.5px; color: var(--text-soft); line-height: 1.75;
+      border-radius: 12px; background: var(--surface-2); padding: 13px 15px;
+      font-size: 13.5px; color: var(--text-soft); line-height: 1.7;
     }
     .planb-box {
-      border-radius: 14px; background: rgba(104,184,135,0.12);
-      border: 1px solid rgba(104,184,135,0.35); padding: 14px 16px;
-      font-size: 13.5px; color: #dcfce7; line-height: 1.75; white-space: pre-line;
+      border-radius: 12px; background: rgba(52,211,153,0.11);
+      border: 1px solid rgba(52,211,153,0.35); padding: 13px 15px;
+      font-size: 13.5px; color: #dcfce7; line-height: 1.7; white-space: pre-line;
     }
-    .modal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .modal-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+    /* Visual Routing Cards (in modal) */
+    .route-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    .route-card {
+      display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start;
+      border-radius: 14px; background: var(--surface-2); padding: 13px 14px;
+      border-left: 4px solid var(--rc, var(--amber));
+    }
+    .route-icon { font-size: 24px; text-align: center; line-height: 1.2; }
+    .route-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .route-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .route-who {
+      padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      color: #110e0c; background: var(--rc, var(--amber));
+    }
+    .route-desc { font-size: 12.5px; color: var(--text-soft); margin-top: 4px; line-height: 1.6; }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="header">
-      <div class="badges">
-        <span class="badge badge-amber">2026.12.31 – 2027.01.01</span>
-        <span class="badge">牛鬥一角宜蘭露營區</span>
-        <span class="badge badge-pine" id="total-stats">載入中...</span>
-        <span class="badge" id="offline-badge">離線快取準備中…</span>
+      <div class="top-bar">
+        <div class="badges">
+          <span class="badge badge-amber">2026.12.31 – 2027.01.01</span>
+          <span class="badge" id="total-stats">載入中…</span>
+          <span class="badge" id="offline-badge">離線快取準備中…</span>
+        </div>
+        <button type="button" class="btn-routing" id="btn-open-routing">❓ 有事找誰（對外窗口）</button>
       </div>
       <div class="header-row">
-        <div>
-          <h1>兩天一夜完整細流・主持串場總控台</h1>
-          <p class="lead">按時段展開的分鐘級執行細流。點任一條可查看<strong>主持口令、台北值星分工與雨備 B 計畫</strong>。</p>
-        </div>
+        <h1>放山豬跨年祭・現場視覺總控台</h1>
         <nav class="nav-group">
           <a href="index.html" class="btn-secondary">← 總手冊</a>
-          <a href="flow-gallery.html" class="btn-secondary">圖庫 9 張</a>
           <a href="stage1.html" class="btn-secondary">晚會 90m</a>
           <a href="boar-runway.html" class="btn-primary">時裝秀計時器 →</a>
         </nav>
       </div>
     </header>
 
-    <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-day="day1">
-        Day 1（12/31 四）
-        <span class="tab-sub">10 大段｜報到・紮營・大食神・晚會時裝秀・營火倒數</span>
-      </button>
-      <button type="button" class="tab-btn" data-day="day2">
-        Day 2（1/1 五）
-        <span class="tab-sub">3 大段｜早餐收帳・深山部落運動會・頒獎驗收</span>
-      </button>
-    </div>
-
-    <section class="roster-card" aria-label="台北值星團隊 6 人分工篩選">
-      <div class="roster-head">
-        <div class="roster-title">台北值星團隊 6 人分工（點名字只看自己上場時段）</div>
-        <div class="roster-hint">點名字只看自己負責時段，再點一次恢復全部</div>
-      </div>
-      <div class="roster-grid" id="roster-grid">
-        <button type="button" class="member-btn" data-member="暐雲">
-          <div class="member-name"><span>暐雲</span><span class="member-count" data-count="暐雲"></span></div>
-          <div class="member-role">值星總控・回報驗收</div>
-        </button>
-        <button type="button" class="member-btn" data-member="景翔">
-          <div class="member-name"><span>景翔</span><span class="member-count" data-count="景翔"></span></div>
-          <div class="member-role">雙主控主持（搭湘婷）</div>
-        </button>
-        <button type="button" class="member-btn" data-member="湘婷">
-          <div class="member-name"><span>湘婷</span><span class="member-count" data-count="湘婷"></span></div>
-          <div class="member-role">雙主控主持（搭景翔）</div>
-        </button>
-        <button type="button" class="member-btn" data-member="建成">
-          <div class="member-name"><span>建成</span><span class="member-count" data-count="建成"></span></div>
-          <div class="member-role">店長・醫護點火頒獎</div>
-        </button>
-        <button type="button" class="member-btn" data-member="宗仁">
-          <div class="member-name"><span>宗仁</span><span class="member-count" data-count="宗仁"></span></div>
-          <div class="member-role">資訊・音控 DJ</div>
-        </button>
-        <button type="button" class="member-btn" data-member="泓任">
-          <div class="member-name"><span>泓任</span><span class="member-count" data-count="泓任"></span></div>
-          <div class="member-role">資訊・畫面主持協助・主裁判</div>
-        </button>
-      </div>
-      <details class="routing-details">
-        <summary class="routing-summary">
-          <span>其他團隊有事找誰？台北值星對外窗口速查（點此展開）</span>
-          <span class="r-chev">▾</span>
-        </summary>
-        <div class="routing-list">
-          <div class="routing-item">
-            <strong>人員回報・雨備・仙女棒・離營驗收</strong><span class="routing-who">找 暐雲（值星）</span><br>
-            4 次安全回報（12/15/18/21）、隊員失聯或請假異動、天氣雨備決策、領／還仙女棒、Day 2 標記 4 離營簽核、營主協調。
-          </div>
-          <div class="routing-item">
-            <strong>受傷不適・用電／火源安全・停車・裝備異常</strong><span class="routing-who">找 建成（店長）</span><br>
-            標記 2 醫護站處理、延長線／營釘／烤肉爐具／營火安全、車輛淨空問題、頭燈／睡袋／對講機短少或損壞。
-          </div>
-          <div class="routing-item">
-            <strong>臨時廣播・上台名單異動・流程規則詢問</strong><span class="routing-who">找 景翔／湘婷（主持）</span><br>
-            全場廣播尋人或宣導、隊呼／分享／走秀臨時換人或調順序、現場活動玩法確認（主持稿字句微調可找泓任協助）。
-          </div>
-          <div class="routing-item">
-            <strong>麥克風異常・音樂檔案・音量調整</strong><span class="routing-who">找 宗仁（音控 DJ）</span><br>
-            麥克風沒電／無聲／爆音、各隊表演要播指定音檔、現場音樂太大或太小聲。
-          </div>
-          <div class="routing-item">
-            <strong>簡報畫面・主持稿協助・模特報到・計分與裁判爭議</strong><span class="routing-who">找 泓任（畫面／主持協助／主裁判）</span><br>
-            現場畫面／簡報切換（如有）、協助修正主持稿語言與現場主持支援、時裝秀 10 位模特後台檢錄、大食神與 Day 2 運動會分數／裁判爭議判定。
-          </div>
+    <div class="control-dock">
+      <div class="day-and-view">
+        <div class="seg-group" role="tablist" aria-label="切換天數">
+          <button type="button" class="seg-btn active" data-day="day1">Day 1（12/31）</button>
+          <button type="button" class="seg-btn" data-day="day2">Day 2（1/1）</button>
         </div>
-      </details>
-    </section>
+        <div class="seg-group" role="tablist" aria-label="切換視圖模式">
+          <button type="button" class="seg-btn view-btn active" data-view="live">🎯 現在／下一步</button>
+          <button type="button" class="seg-btn view-btn" data-view="swim">📊 6人泳道圖</button>
+          <button type="button" class="seg-btn view-btn" data-view="list">📋 完整細流</button>
+        </div>
+      </div>
 
-    <div class="controls">
-      <div class="filter-group">
-        <button type="button" class="pill-btn active" data-filter="all">全部細流</button>
-        <button type="button" class="pill-btn" data-filter="safety">只看安全／紅線／回報</button>
-        <button type="button" class="pill-btn" data-filter="proposed">只看建議細流（待確認）</button>
-      </div>
-      <div class="filter-group">
-        <button type="button" class="pill-btn" id="btn-expand-all">全部展開</button>
-        <button type="button" class="pill-btn" id="btn-collapse-all">全部收合</button>
-      </div>
+      <div class="person-strip" id="person-strip" aria-label="依台北值星成員篩選"></div>
     </div>
 
-    <div class="legend-line"><span><span class="legend-dot" style="background:var(--sky);"></span>安全紅線／定時回報</span><span><span class="legend-dot" style="background:var(--amber);"></span>待確認建議細流（其餘皆已定案）</span><span>點任一條細流展開口令與細節</span></div>
+    <!-- VIEW 1: LIVE NOW / NEXT CUE -->
+    <section id="view-live" class="live-wrap"></section>
 
-    <main id="blocks-wrap" class="blocks-wrap"></main>
+    <!-- VIEW 2: 6-PERSON SWIMLANE HEATMAP -->
+    <section id="view-swim" class="swim-wrap hidden"></section>
+
+    <!-- VIEW 3: CLEAN TIMELINE LIST -->
+    <section id="view-list" class="hidden">
+      <div class="list-tools">
+        <div class="filter-group">
+          <button type="button" class="pill-btn active" data-filter="all">全部細流</button>
+          <button type="button" class="pill-btn" data-filter="safety">只看安全／紅線</button>
+          <button type="button" class="pill-btn" data-filter="proposed">只看待確認</button>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="pill-btn" id="btn-expand-all">全部展開</button>
+          <button type="button" class="pill-btn" id="btn-collapse-all">全部收合</button>
+        </div>
+      </div>
+      <main id="blocks-wrap" class="blocks-wrap"></main>
+    </section>
   </div>
 
+  <!-- STEP DETAIL MODAL -->
   <div id="step-modal" class="hidden modal-backdrop">
     <div class="modal-panel">
       <div class="modal-head">
         <div>
-          <div id="m-block" style="font-size:11.5px;color:var(--muted);font-weight:700;"></div>
-          <div id="m-time" class="tabular" style="font-size:13px;font-weight:800;color:var(--amber);margin-top:2px;"></div>
-          <h2 id="m-title" style="margin:3px 0 0;font-size:21px;font-weight:800;"></h2>
+          <div id="m-block" style="font-size:12px;color:var(--muted);font-weight:700;"></div>
+          <div id="m-time" class="tabular" style="font-size:14px;font-weight:800;color:var(--amber);margin-top:2px;"></div>
+          <h2 id="m-title" style="margin:4px 0 0;font-size:20px;font-weight:800;line-height:1.35;"></h2>
         </div>
         <button type="button" id="m-close" class="modal-close" aria-label="關閉">×</button>
       </div>
-      <div id="m-meta" class="modal-meta"></div>
-      <div class="sec-label" style="color:var(--amber);">人力分工（台北值星 × 五隊工作組）</div>
-      <div id="m-duty" class="duty-box"></div>
+      <div id="m-people" class="now-people-row" style="margin-top:12px;"></div>
+      <div id="m-duty" class="now-duty-card" style="margin-top:12px;"></div>
       <div class="sec-label">主持人串場／現場口令</div>
-      <div id="m-script" class="script-box"></div>
-      <div class="sec-label">執行細節與控場提醒</div>
+      <div id="m-script" class="now-script" style="margin-top:0;"></div>
+      <div class="sec-label">控場提醒</div>
       <div id="m-tip" class="tip-box"></div>
       <div id="m-planb-wrap" class="hidden">
         <div class="sec-label" style="color:#86efac;">異常／雨備 B 計畫</div>
@@ -429,7 +518,67 @@
     </div>
   </div>
 
+  <!-- EXTERNAL ROUTING MODAL -->
+  <div id="routing-modal" class="hidden modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:12px;color:#86efac;font-weight:800;">其他團隊速查｜台北值星對外窗口</div>
+          <h2 style="margin:3px 0 0;font-size:20px;font-weight:800;">現場遇到狀況，直接找這 5 個窗口</h2>
+        </div>
+        <button type="button" id="r-close" class="modal-close" aria-label="關閉">×</button>
+      </div>
+      <div class="route-grid">
+        <div class="route-card" style="--rc:var(--c-weiyun);">
+          <div class="route-icon">📋</div>
+          <div>
+            <div class="route-head"><span class="route-title">人員回報・雨備・仙女棒・離營驗收</span><span class="route-who">找 暐雲（值星）</span></div>
+            <div class="route-desc">4 次定時安全回報、隊員失聯或請假異動、天氣雨備拍板、仙女棒領取與插水點收、Day 2 標記 4 離營簽核、營主協調。</div>
+          </div>
+        </div>
+        <div class="route-card" style="--rc:var(--c-jiancheng);">
+          <div class="route-icon">🩺</div>
+          <div>
+            <div class="route-head"><span class="route-title">受傷不適・用電火源安全・裝備異常</span><span class="route-who">找 建成（店長）</span></div>
+            <div class="route-desc">標記 2 醫護站照護、延長線／營釘／烤肉爐具／營火安全、草地停車淨空、頭燈／睡袋／對講機短少損壞。</div>
+          </div>
+        </div>
+        <div class="route-card" style="--rc:var(--c-jingxiang);">
+          <div class="route-icon">🎤</div>
+          <div>
+            <div class="route-head"><span class="route-title">臨時廣播・上台名單異動・規則詢問</span><span class="route-who">找 景翔／湘婷（主持）</span></div>
+            <div class="route-desc">全場廣播尋人或宣導、隊呼／分享／走秀臨時換人或調順序、現場活動玩法確認（主持稿字句微調可找泓任）。</div>
+          </div>
+        </div>
+        <div class="route-card" style="--rc:var(--c-zongren);">
+          <div class="route-icon">🎧</div>
+          <div>
+            <div class="route-head"><span class="route-title">麥克風異常・音樂檔案・音量調整</span><span class="route-who">找 宗仁（音控 DJ）</span></div>
+            <div class="route-desc">麥克風沒電／無聲／爆音、各隊表演要播指定音樂或音檔、現場音量太大或太小聲。</div>
+          </div>
+        </div>
+        <div class="route-card" style="--rc:var(--c-hongren);">
+          <div class="route-icon">🖥️</div>
+          <div>
+            <div class="route-head"><span class="route-title">簡報畫面・主持協助・模特・裁判爭議</span><span class="route-who">找 泓任（畫面／裁判）</span></div>
+            <div class="route-desc">簡報與露天電影院投影（如有）、協助修正主持稿語言、時裝秀 10 位模特後台檢錄、大食神與運動會分數／犯規加賽判定。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
+    const TEAM = [
+      { name: "暐雲", short: "暐", role: "值星總控", color: "#f59e0b" },
+      { name: "景翔", short: "景", role: "雙主控主持", color: "#fb7185" },
+      { name: "湘婷", short: "湘", role: "雙主控主持", color: "#f472b6" },
+      { name: "建成", short: "建", role: "醫護・點火頒獎", color: "#34d399" },
+      { name: "宗仁", short: "宗", role: "音控 DJ", color: "#38bdf8" },
+      { name: "泓任", short: "泓", role: "畫面・主持協助・裁判", color: "#a78bfa" }
+    ];
+    const TEAM_MAP = Object.fromEntries(TEAM.map(m => [m.name, m]));
+
     const FLOW_BLOCKS = {
       day1: [
         {
@@ -569,9 +718,6 @@
 
     const STEP_MANPOWER = {"報到台開台・迎賓暖場": [["暐雲", "宗仁"], "暐雲確認名冊與物資點交表；宗仁開 30% 迎賓音樂", "報到組・場佈組"], "五隊核名單・領識別手環": [["暐雲"], "暐雲抽檢物資簽收（快速帳/對講機/布條/頭燈×10）", "報到組・小隊長・場佈組長"], "卸裝備・車輛移至停車場": [["建成"], "建成督導中央草地淨空與車輛移至停車場", "場佈組・小隊長"], "開村集合倒數 10 分鐘廣播": [["景翔", "湘婷", "宗仁", "泓任"], "景翔／湘婷喊話集合並試音；宗仁確認雙麥克風訊號；泓任協助確認主持稿語言與流程卡", "活動組長・小隊長"], "開場點火氣氛・五隊點名": [["景翔", "湘婷", "宗仁"], "景翔／湘婷主主持點名五隊；宗仁配入場音效", "活動組・小隊長"], "營區導覽・四大安全紅線公約": [["景翔", "湘婷", "暐雲", "泓任"], "景翔／湘婷口播四大紅線；暐雲同步比出地圖標記 1–5 方位；泓任於旁協助主持稿順詞與提示", "全體・小隊長"], "五隊隊呼亮相＋現場計分": [["景翔", "湘婷", "泓任", "宗仁"], "景翔／湘婷串場；泓任現場隊呼計分；宗仁控音", "活動組・攝影組"], "宣布兩天行程重點＋大合照": [["景翔", "湘婷", "泓任"], "景翔／湘婷預告行程；泓任支援 16:9 開村大合照", "攝影組・活動組"], "第 1 次安全回報發送": [["暐雲"], "暐雲於群組發模板並 5 分鐘內收齊五隊人數", "小隊長 ×5"], "未回報隊伍電話追蹤／異常尋人": [["暐雲", "建成"], "暐雲 T+10 電話催報；T+15 啟動建成帶人戴頭燈尋人", "未回報隊小隊長"], "紮營開工前 15 分鐘提醒": [["暐雲"], "暐雲確認每隊 10 支公用頭燈與拉線需求皆就位", "場佈組長・小隊長"], "五隊就位（A–E 輪動區）＋拉電": [["暐雲", "建成"], "暐雲核對營位；建成巡查標記 5 電源總點拉線安全", "場佈組長・小隊長"], "搭帳・掛布條・佈置串燈": [["宗仁"], "宗仁放 40% 午後輕鬆歌單", "各隊夥伴・場佈組"], "攝影組逐帳橫向（16:9）巡拍": [["景翔", "湘婷", "泓任"], "景翔／湘婷帶隊按 A→E 喊隊呼；泓任支援攝影組橫拍", "攝影組・小隊長"], "營區安全巡檢＋DJ 派對/露天電影院集結預告": [["建成", "景翔", "湘婷"], "建成巡延長線離地與營釘安全；景翔／湘婷廣播集結", "場佈組・環保組"], "第 2 次安全回報＋派對開場": [["暐雲", "景翔", "湘婷", "宗仁"], "暐雲收齊第 2 次回報；景翔／湘婷切午後派對／電影院模式；宗仁催音樂", "小隊長 ×5"], "自由 DJ 音樂野放／露天電影院（細節待補）": [["宗仁", "泓任", "景翔", "湘婷"], "宗仁 DJ 控場（105–120 BPM）；泓任負責露天電影院畫面／投影播映（影片製作中待補細節）；景翔／湘婷帶動互動", "活動組・攝影組"], "私下確認 21:50 Plan B 講者": [["暐雲", "景翔", "湘婷"], "暐雲＋景翔／湘婷私下對接五隊代表預告 3 分鐘備案故事", "五隊店長／代表"], "音樂降溫＋大食神備料轉場": [["宗仁", "景翔", "湘婷", "建成"], "宗仁降溫歌單；景翔／湘婷廣播；建成確認大食神旁備妥水桶", "餐飲組長"], "宣讀賽制與三道料理題目": [["景翔", "湘婷", "泓任"], "景翔／湘婷宣讀三題與用火規範；泓任確認評分表就緒", "餐飲組長・各隊主廚"], "開火烹調・第一道「感動」拍照評分": [["景翔", "湘婷", "泓任"], "景翔／湘婷倒數截稿；泓任紀錄第一道料理評分", "餐飲組・攝影組"], "第二道「發財」烹調與拍照評分": [["景翔", "湘婷", "泓任"], "景翔／湘婷炒熱菜名創意；泓任紀錄第二道料理評分", "餐飲組・攝影組"], "第 3 次安全回報＋低溫照明提醒": [["暐雲", "景翔", "湘婷"], "暐雲收齊 18:00 回報並追漏；景翔／湘婷提醒保暖與頭燈", "小隊長 ×5"], "第三道「團隊精神」拍照＋評分彙整": [["泓任"], "泓任收齊三道菜分數並彙整封存（隔天頒獎揭曉）", "攝影組・餐飲組・環保組"], "爐具熄火冷卻＋垃圾竹籤分類": [["建成", "景翔", "湘婷"], "建成逐爐巡查瓦斯拆卸熄火；景翔／湘婷廣播清場防晚會踩雷", "餐飲組長・環保組長・場佈組"], "換裝準備（原民／山豬戰袍）": [["宗仁", "泓任", "景翔", "湘婷", "暐雲", "建成"], "台北 6 人輪流換裝＋宗仁檢音控＋泓任檢畫面／簡報、協助修訂晚會主持稿與開離線計時頁", "全體夥伴・小隊長"], "入口進場・發 LED 手環・第 4 次回報": [["暐雲", "景翔", "湘婷", "建成"], "暐雲收第 4 次回報；景翔／湘婷迎賓叮嚀先別開燈；建成盯入口動線", "報到組・小隊長 ×5"], "總召 × 場地方｜雨備 Go/No-Go 拍板": [["暐雲", "建成"], "暐雲對接營主拍板雨備並對講機通報；建成待命切換動線", "場地方（營主）"], "10 位走秀模特檢錄確認": [["泓任"], "泓任專責後台檢錄 01–10 號動線（與暐雲拆開不撞車）", "活動組・場佈組 4 人待命"], "暗燈試音・主持與 DJ 就位": [["景翔", "湘婷", "宗仁", "泓任"], "景翔／湘婷＋宗仁確認雙麥滿電；泓任確認畫面／簡報、離線計時器與主持稿最終版", "場佈組（控場燈）"], "01｜音樂開場・齊開 LED 手環（20m）": [["景翔", "湘婷", "宗仁"], "景翔／湘婷喊 321 開燈；宗仁播創辦人歌曲接暖色墊樂", "活動組・攝影組"], "02｜分享＆回顧（Plan A / Plan B）": [["景翔", "湘婷", "宗仁", "暐雲", "泓任"], "景翔／湘婷主持串場；宗仁控暖樂；暐雲控 25m 總時長；泓任協助主持銜接與順詞", "分享老師或五隊代表・攝影組"], "03｜2027 展望＋靜心寫感恩（10m）": [["景翔", "湘婷", "宗仁"], "景翔／湘婷引導寫感恩與擊掌；宗仁降暖樂", "小隊長 ×5（22:20 先準備整隊）"], "04｜五帳大合照＋空拍就位（5m）": [["景翔", "湘婷", "泓任"], "景翔／湘婷喊站回帳前；泓任操作空拍／主畫面快拍", "小隊長 ×5・攝影組"], "05a｜搭火車暖場＋空拍（4m）": [["景翔", "湘婷", "宗仁", "泓任", "建成", "暐雲"], "景翔／湘婷帶火車、宗仁 120–132 BPM、泓任空拍、建成防滑、暐雲催場佈 4 人拿繩就位", "活動組・場佈組 4 人待命"], "05b｜退三大步＋4 人頭燈鋪童軍繩（1.5m）": [["景翔", "湘婷", "宗仁", "建成", "暐雲"], "景翔／湘婷喊退三大步；宗仁 Duck 50%；建成＋暐雲盯人群讓開與繩平整", "場佈組 4 人（戴頭燈鋪繩主力）"], "05c｜10 位單人輪流走秀・3 連拍（10m）": [["景翔", "湘婷", "泓任", "宗仁"], "景翔／湘婷主持 3 連拍；泓任按 boar-runway.html 50 秒計時器；宗仁控走秀樂", "活動組（後台推 01–10 號）・攝影組"], "05d｜Mute 3s 尖叫決戰＋神秘大獎（10m 含緩衝）": [["景翔", "湘婷", "泓任", "宗仁", "建成"], "景翔／湘婷決戰、宗仁 Mute 3s、泓任分貝計＋遞背帶；建成提前 10m 先赴營火區備水桶火種", "攝影組"], "06｜超模領隊拉安全圈 → 準備點火（5m）": [["景翔", "湘婷", "暐雲", "建成"], "景翔／湘婷喊 5 步驟安全口令；暐雲拉安全圈；建成（店長）點燃中央真營火", "冠軍超模・場佈組（順手收童軍繩）"], "部落營火舞大圈帶動": [["景翔", "湘婷", "宗仁", "建成"], "景翔／湘婷帶大圈舞；宗仁放部落舞曲；建成守火堆外圈防過近", "活動組"], "各隊活動組長統一領仙女棒＋清點": [["暐雲", "建成"], "暐雲登記五隊領取支數；建成確認雙回收水桶已裝滿水", "活動組長 ×5（唯一窗口）"], "仙女棒安全點放・拍照留念": [["建成"], "建成巡守點放安全距離，嚴禁私放煙火", "活動組長・攝影組"], "仙女棒「插水收回」點數確認": [["暐雲", "建成"], "暐雲逐隊核對回收支數；建成確認全數插水熄滅零遺留", "活動組長 ×5"], "自由圍爐暖身・衛浴錯峰・錄影準備": [["景翔", "湘婷", "宗仁"], "景翔／湘婷提醒如廁保暖與倒數；宗仁鋪陳倒數氛圍音樂", "餐飲組（標記 1 熱水）・環保組"], "跨年倒數前 5 分鐘聚氣暖場": [["景翔", "湘婷", "宗仁"], "景翔／湘婷聚氣舉手環；宗仁精準對拍倒數音樂", "活動組・攝影組"], "10 秒倒數 → 2027 新年快樂！": [["景翔", "湘婷", "泓任", "宗仁"], "景翔／湘婷領喊 10→1；泓任拍跨年主畫面；宗仁接新年嗨歌", "全體・攝影組"], "宵夜泡麵熱水動線＆垃圾分類": [["景翔", "湘婷"], "景翔／湘婷口播飲水區熱水與標記 3 湯汁分類規範", "環保組・餐飲組"], "營火安全降溫＆放輕音量休息": [["暐雲", "建成"], "暐雲與建成確認營火餘燼完全控管並留值夜照明後撤崗", "場佈組"], "晨間起床廣播・開放早餐": [["景翔", "湘婷", "宗仁"], "景翔／湘婷起床廣播報菜單；宗仁放 35% 早晨民謠", "餐飲組"], "分流用餐＆個人裝備收拾": [["暐雲"], "暐雲巡場提醒吃飽先收行李", "餐飲組・環保組"], "開始收帳＆回收公用頭燈/睡袋": [["暐雲"], "暐雲預先抽點各隊 10 支頭燈＋12 個睡袋，短少即刻協尋", "小隊長・場佈組長"], "草地營釘遺留檢查＋運動會集合廣播": [["建成", "景翔", "湘婷"], "建成開標記 2 醫護站並巡草地無營釘；景翔／湘婷廣播集合", "場佈組・活動組"], "01｜集合點名＋競賽區安全確認": [["景翔", "湘婷", "泓任", "建成"], "景翔／湘婷點名；泓任核對上場隊伍；建成確認全體穿布鞋", "活動組長 ×5"], "02｜帶動動態暖身操（7m）": [["景翔", "湘婷", "宗仁"], "景翔／湘婷帶動動態暖身操（可邀活動組同帶）；宗仁配節奏樂", "活動組"], "03｜宣讀賽制、計分與安全紅線": [["景翔", "湘婷", "泓任"], "景翔／湘婷串場；泓任以主裁判身分宣讀計分與哨音規則", "活動組長 ×5"], "04｜第一回合｜團隊暖身破冰賽（30m）": [["泓任", "景翔", "湘婷", "建成", "宗仁"], "泓任吹哨執法＋即時記分；景翔／湘婷轉播加油；建成醫護待命；宗仁配樂", "活動組長（派員/關主）・攝影組"], "05｜中場補水 10m ＋ 公布即時積分": [["泓任", "景翔", "湘婷", "建成"], "泓任寫白板公布積分；景翔／湘婷預告逆轉；建成巡查有無擦傷扭傷", "餐飲組（補水）・場佈組（換道具）"], "06｜第二回合｜協作策略賽（30m）": [["泓任", "景翔", "湘婷", "宗仁"], "泓任主裁判講清犯規標準＋記分；景翔／湘婷帶節奏；宗仁控音", "活動組長・攝影組"], "07｜壓軸大對決＋平手加賽緩衝（20m）": [["泓任", "景翔", "湘婷", "宗仁", "建成"], "泓任主裁判與加賽判定；景翔／湘婷拉高潮；宗仁燃曲；建成緊盯防扭傷", "全體・攝影組"], "08｜計分結算＋喘口氣大合照": [["泓任", "景翔", "湘婷"], "泓任結算兩天總積分；景翔／湘婷帶大汗合照", "攝影組・報到組＆餐飲組（先搬小米酒/便當就位）"], "兩天一夜總積分揭曉＆頒獎": [["景翔", "湘婷", "建成", "泓任", "宗仁"], "景翔／湘婷主持揭曉；建成（店長）頒獎；泓任遞獎；宗仁頒獎音效", "攝影組（16:9 領獎照）"], "發放小米酒伴手禮＋禁開宣導": [["景翔", "湘婷", "暐雲"], "景翔／湘婷口播營區禁酒與酒駕宣導；暐雲現場督導發放", "報到組（發放主力）"], "發放大會便當＆午餐交流": [["暐雲", "建成", "景翔", "湘婷", "宗仁", "泓任"], "台北 6 人輪流用餐；暐雲與建成提早 5 分鐘吃完先赴標記 4 就位", "餐飲組長・環保組"], "五隊 LNT 淨空巡場（無痕山林）": [["暐雲"], "暐雲巡視五區無垃圾、煙蒂與營釘", "環保組長・全隊"], "三組長至「標記 4」找值星官驗收離營": [["暐雲", "建成"], "暐雲於標記 4 核對簽核放行；建成協助清點頭燈/睡袋/對講機", "環保組長・活動組長・場佈組長（三長必到）"]};
 
-    let currentDay = "day1";
-    let currentFilter = "all";
-    let currentMember = null; // null or "暐雲"|"景翔"|"湘婷"|"建成"|"宗仁"|"泓任"
     const BLOCK_IMAGES = {
       "d1-b1": "./assets/flow/01-checkin-arch.jpg",
       "d1-b2": "./assets/flow/02-opening-ceremony.jpg",
@@ -584,11 +730,12 @@
       "d2-b3": "./assets/flow/09-awards-farewell.jpg"
     };
 
+    let currentDay = "day1";
+    let currentView = "live"; // "live" | "swim" | "list"
+    let currentFilter = "all";
+    let currentMember = null;
+    let liveCursor = 0;
     const openBlocks = new Set(["d1-b8", "d2-b2"]);
-
-    const wrapEl = document.getElementById("blocks-wrap");
-    const modal = document.getElementById("step-modal");
-    const statsEl = document.getElementById("total-stats");
 
     function getManpower(step) {
       const m = STEP_MANPOWER[step.title];
@@ -596,110 +743,315 @@
       return { taipei: m[0], taipeiTask: m[1], groups: m[2] };
     }
 
-    function calcStats() {
-      const d1 = FLOW_BLOCKS.day1.reduce((n, b) => n + b.steps.length, 0);
-      const d2 = FLOW_BLOCKS.day2.reduce((n, b) => n + b.steps.length, 0);
-      statsEl.textContent = "共 " + (FLOW_BLOCKS.day1.length + FLOW_BLOCKS.day2.length) + " 大段 / " + (d1 + d2) + " 條細流・台北 6 人分工版";
-      updateMemberCounts();
+    function getFlatSteps(day, member) {
+      const out = [];
+      FLOW_BLOCKS[day].forEach(block => {
+        block.steps.forEach(step => {
+          const mp = getManpower(step);
+          if (!member || mp.taipei.includes(member)) {
+            out.push({ block, step, mp });
+          }
+        });
+      });
+      return out;
     }
 
-    function updateMemberCounts() {
+    function parseStartMinutes(timeStr) {
+      const m = /^(\d{2}):(\d{2})/.exec(timeStr || "");
+      if (!m) return 0;
+      let h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+      if (currentDay === "day1" && h < 6) h += 24;
+      return h * 60 + min;
+    }
+
+    function jumpToCurrentClock() {
+      const list = getFlatSteps(currentDay, currentMember);
+      if (!list.length) return;
+      const now = new Date();
+      let mins = now.getHours() * 60 + now.getMinutes();
+      if (currentDay === "day1" && now.getHours() < 6) mins += 24 * 60;
+      let best = 0;
+      for (let i = 0; i < list.length; i++) {
+        if (parseStartMinutes(list[i].step.time) <= mins) best = i;
+      }
+      liveCursor = best;
+      renderLive();
+    }
+
+    function shortKeyword(name, blockSteps) {
+      const tasks = blockSteps.map(s => getManpower(s).taipeiTask).join(" ");
+      if (name === "暐雲") {
+        if (tasks.includes("驗收") || tasks.includes("簽核")) return "離營簽核";
+        if (tasks.includes("雨備")) return "雨備拍板";
+        if (tasks.includes("仙女棒")) return "仙女棒點清";
+        if (tasks.includes("回報")) return "安全回報";
+        if (tasks.includes("餘燼")) return "熄火控管";
+        return "總控";
+      }
+      if (name === "景翔" || name === "湘婷") {
+        if (tasks.includes("倒數")) return "倒數主持";
+        if (tasks.includes("時裝秀") || tasks.includes("走秀")) return "晚會主秀";
+        if (tasks.includes("頒獎")) return "頒獎主持";
+        if (tasks.includes("暖身")) return "運動帶動";
+        return "主控主持";
+      }
+      if (name === "建成") {
+        if (tasks.includes("點燃") || tasks.includes("點火")) return "店長點火";
+        if (tasks.includes("頒獎")) return "店長頒獎";
+        if (tasks.includes("醫護")) return "醫護安全";
+        if (tasks.includes("熄火")) return "巡火清場";
+        if (tasks.includes("仙女棒")) return "火場安全";
+        return "安全機動";
+      }
+      if (name === "宗仁") {
+        if (tasks.includes("DJ")) return "山林 DJ";
+        if (tasks.includes("倒數")) return "倒數對拍";
+        if (tasks.includes("走秀")) return "晚會音控";
+        return "音控配樂";
+      }
+      if (name === "泓任") {
+        if (tasks.includes("計時器")) return "計時/空拍";
+        if (tasks.includes("檢錄")) return "模特檢錄";
+        if (tasks.includes("主裁判") || tasks.includes("吹哨")) return "主裁判";
+        if (tasks.includes("電影院")) return "投影畫面";
+        if (tasks.includes("評分") || tasks.includes("計分")) return "計分統計";
+        if (tasks.includes("頒獎")) return "畫面遞獎";
+        return "主持協助";
+      }
+      return "支援";
+    }
+
+    function renderPersonStrip() {
+      const strip = document.getElementById("person-strip");
+      const allSteps = getFlatSteps(currentDay, null);
+      let html = '<button type="button" class="p-chip' + (!currentMember ? ' active' : '') + '" data-member="" style="--chip-color:var(--amber);">' +
+        '<span>👥 全員</span><span class="p-cnt">' + allSteps.length + '</span></button>';
+      TEAM.forEach(m => {
+        const cnt = allSteps.filter(x => x.mp.taipei.includes(m.name)).length;
+        const active = currentMember === m.name ? " active" : "";
+        html += '<button type="button" class="p-chip' + active + '" data-member="' + m.name + '" style="--chip-color:' + m.color + ';">' +
+          '<span class="p-dot" style="background:' + m.color + ';"></span>' +
+          '<span>' + m.name + '</span><span class="p-cnt">' + cnt + '</span></button>';
+      });
+      strip.innerHTML = html;
+      strip.querySelectorAll(".p-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const m = btn.dataset.member || null;
+          currentMember = (currentMember === m) ? null : m;
+          liveCursor = 0;
+          renderAll();
+        });
+      });
+    }
+
+    function renderPeoplePills(activeNames) {
+      return TEAM.map(m => {
+        const on = activeNames.includes(m.name);
+        const style = on
+          ? 'background:' + m.color + '29;border-color:' + m.color + '99;color:#fff;'
+          : '';
+        return '<span class="avatar-pill' + (on ? '' : ' off') + '" style="' + style + '">' +
+          '<span class="p-dot" style="background:' + m.color + ';"></span>' + m.name + '</span>';
+      }).join("");
+    }
+
+    function renderLive() {
+      const wrap = document.getElementById("view-live");
+      const list = getFlatSteps(currentDay, currentMember);
+      if (!list.length) {
+        wrap.innerHTML = '<div class="now-card"><div class="now-title">這一天沒有符合篩選的時段</div></div>';
+        return;
+      }
+      if (liveCursor >= list.length) liveCursor = list.length - 1;
+      if (liveCursor < 0) liveCursor = 0;
+
+      const cur = list[liveCursor];
+      const next = list[liveCursor + 1] || null;
+      const pct = Math.round(((liveCursor + 1) / list.length) * 100);
+
+      // Build block jump options
+      const seenBlocks = new Map();
+      list.forEach((item, idx) => {
+        if (!seenBlocks.has(item.block.id)) seenBlocks.set(item.block.id, { idx, block: item.block });
+      });
+      let opts = "";
+      seenBlocks.forEach(({ idx, block }) => {
+        const sel = cur.block.id === block.id ? " selected" : "";
+        opts += '<option value="' + idx + '"' + sel + '>' + block.time + '｜' + block.title + '</option>';
+      });
+
+      const safetyTag = cur.step.safety ? '<span class="tag tag-safety">安全紅線</span>' : '';
+      const propTag = cur.step.status === "proposed" ? '<span class="tag tag-proposed">待確認</span>' : '';
+      const linksHtml = (cur.step.links || []).map(lk =>
+        '<a href="' + lk.href + '" class="btn-primary">' + lk.label + '</a>'
+      ).join("");
+
+      wrap.innerHTML =
+        '<div class="live-topbar">' +
+          '<div class="live-progress-wrap">' +
+            '<div class="live-progress-meta">' +
+              '<span>' + (currentMember ? currentMember + ' 專屬路線' : '全流程進度') + '</span>' +
+              '<span class="tabular">第 ' + (liveCursor + 1) + ' / ' + list.length + ' 站</span>' +
+            '</div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+          '</div>' +
+          '<div class="live-tools">' +
+            '<select class="jump-select" id="live-jump" aria-label="跳至大時段">' + opts + '</select>' +
+            '<button type="button" class="now-btn" id="btn-clock-now">⚡ 對準現在</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<article class="now-card">' +
+          '<div class="now-kicker">' +
+            '<span class="now-badge"><span class="live-pulse"></span>現在焦點</span>' +
+            '<span class="now-block-name">' + cur.block.time + '｜' + cur.block.title + '</span>' +
+          '</div>' +
+          '<div class="now-time tabular">' + cur.step.time + '</div>' +
+          '<h2 class="now-title">' + cur.step.title + ' ' + safetyTag + ' ' + propTag + '</h2>' +
+          '<div class="now-people-row">' + renderPeoplePills(cur.mp.taipei) + '</div>' +
+          '<div class="now-duty-card">' +
+            '<div><div class="duty-col-label">台北值星要做什麼</div><div class="duty-col-text">' + cur.mp.taipeiTask + '</div></div>' +
+            '<div><div class="duty-col-label">五隊／工作組配合</div><div class="duty-col-muted">' + cur.mp.groups + '</div></div>' +
+          '</div>' +
+          '<div class="now-script"><span class="now-script-label">現場口令／串場詞</span>' + cur.step.script + '</div>' +
+          '<details class="now-extra">' +
+            '<summary>展開控場提醒' + (cur.step.planB ? '與雨備 B 計畫' : '') + ' ▾</summary>' +
+            '<div class="now-extra-body">' +
+              '<div class="tip-box">' + cur.step.tip + '</div>' +
+              (cur.step.planB ? '<div class="planb-box">' + cur.step.planB + '</div>' : '') +
+            '</div>' +
+          '</details>' +
+          (linksHtml ? '<div class="modal-links">' + linksHtml + '</div>' : '') +
+        '</article>' +
+
+        (next ? (
+          '<button type="button" class="next-card" id="btn-next-preview">' +
+            '<div>' +
+              '<div class="next-kicker">即將開始（下一站）・' + next.step.time + '</div>' +
+              '<div class="next-title">' + next.step.title + '</div>' +
+              '<div class="next-who">請提前準備：' + next.mp.taipei.join("・") + '（配合：' + next.mp.groups + '）</div>' +
+            '</div>' +
+            '<span style="font-size:20px;color:var(--amber);">→</span>' +
+          '</button>'
+        ) : '<div class="next-card" style="justify-content:center;color:#86efac;font-weight:700;">🎉 已到本日最後一站！</div>') +
+
+        '<div class="live-nav">' +
+          '<button type="button" class="nav-big-btn" id="btn-prev"' + (liveCursor === 0 ? ' disabled' : '') + '>◀ 上一站</button>' +
+          '<button type="button" class="nav-big-btn next" id="btn-next"' + (!next ? ' disabled' : '') + '>下一站 ▶</button>' +
+        '</div>';
+
+      document.getElementById("live-jump").addEventListener("change", e => {
+        liveCursor = parseInt(e.target.value, 10) || 0;
+        renderLive();
+      });
+      document.getElementById("btn-clock-now").addEventListener("click", jumpToCurrentClock);
+      document.getElementById("btn-prev").addEventListener("click", () => { if (liveCursor > 0) { liveCursor--; renderLive(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+      document.getElementById("btn-next").addEventListener("click", () => { if (next) { liveCursor++; renderLive(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+      const np = document.getElementById("btn-next-preview");
+      if (np) np.addEventListener("click", () => { liveCursor++; renderLive(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    }
+
+    function renderSwim() {
+      const wrap = document.getElementById("view-swim");
       const blocks = FLOW_BLOCKS[currentDay];
-      ["暐雲", "景翔", "湘婷", "建成", "宗仁", "泓任"].forEach(name => {
-        let count = 0;
-        blocks.forEach(b => b.steps.forEach(s => {
-          if (getManpower(s).taipei.includes(name)) count++;
-        }));
-        const el = document.querySelector('[data-count="' + name + '"]');
-        if (el) el.textContent = count + " 段";
+      const allSteps = getFlatSteps(currentDay, null);
+      const maxSteps = Math.max(1, ...TEAM.map(m => allSteps.filter(x => x.mp.taipei.includes(m.name)).length));
+
+      // Workload bar chart
+      const barsHtml = TEAM.map(m => {
+        const cnt = allSteps.filter(x => x.mp.taipei.includes(m.name)).length;
+        const w = Math.round((cnt / maxSteps) * 100);
+        const dim = currentMember && currentMember !== m.name ? " col-dim" : "";
+        return '<div class="load-row' + dim + '">' +
+          '<span class="load-name" style="color:' + m.color + ';">' + m.name + '</span>' +
+          '<div class="load-track"><div class="load-fill" style="width:' + w + '%;background:' + m.color + ';"></div></div>' +
+          '<span class="load-num tabular">' + cnt + ' 段</span>' +
+        '</div>';
+      }).join("");
+
+      // Matrix header
+      const ths = TEAM.map(m => {
+        const dim = currentMember && currentMember !== m.name ? " col-dim" : "";
+        return '<th class="' + dim + '" style="color:' + m.color + ';">' + m.name + '<div style="font-size:10px;color:var(--muted);font-weight:500;">' + m.role.split("・")[0] + '</div></th>';
+      }).join("");
+
+      // Matrix rows
+      const rowsHtml = blocks.map(block => {
+        const activeSet = new Set();
+        block.steps.forEach(s => getManpower(s).taipei.forEach(n => activeSet.add(n)));
+        const nActive = activeSet.size;
+        const heatCls = nActive >= 5 ? "heat-high" : (nActive >= 3 ? "heat-mid" : "heat-low");
+        const heatLbl = nActive >= 5 ? "🔥 全員高峰 (" + nActive + "人)" : (nActive >= 3 ? "中度協作 (" + nActive + "人)" : "輕量值守 (" + nActive + "人)");
+
+        const tds = TEAM.map(m => {
+          const mySteps = block.steps.filter(s => getManpower(s).taipei.includes(m.name));
+          const dim = currentMember && currentMember !== m.name ? " col-dim" : "";
+          if (!mySteps.length) return '<td class="' + dim + '"><span class="cell-rest">—</span></td>';
+          const kw = shortKeyword(m.name, mySteps);
+          return '<td class="' + dim + '">' +
+            '<button type="button" class="cell-pill" data-jump-block="' + block.id + '" data-jump-member="' + m.name + '" style="background:' + m.color + '2b;border:1px solid ' + m.color + '88;color:#fff;">' +
+              '<span>' + kw + '</span><span class="cell-sub">' + mySteps.length + '條</span>' +
+            '</button>' +
+          '</td>';
+        }).join("");
+
+        return '<tr class="' + (block.peak ? "peak-row" : "") + '">' +
+          '<td class="col-time">' +
+            '<div class="m-time tabular">' + block.time + '</div>' +
+            '<div class="m-btitle">' + block.title + '</div>' +
+            '<span class="m-heat ' + heatCls + '">' + heatLbl + '</span>' +
+          '</td>' + tds +
+        '</tr>';
+      }).join("");
+
+      wrap.innerHTML =
+        '<div class="load-card">' +
+          '<div class="load-title">本日 6 人任務量分布（— 表示該時段可輪休／喘口氣）</div>' +
+          '<div class="load-bars">' + barsHtml + '</div>' +
+        '</div>' +
+        '<div class="matrix-card">' +
+          '<div class="matrix-head-note">' +
+            '<span>時間 × 台北 6 人泳道熱力圖（橫向可滑動）</span>' +
+            '<span>點任一色塊直接跳到該段現場提詞 →</span>' +
+          '</div>' +
+          '<div class="matrix-scroll">' +
+            '<table class="matrix-table">' +
+              '<thead><tr><th class="col-time">時段與大項</th>' + ths + '</tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>';
+
+      wrap.querySelectorAll("[data-jump-block]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const bid = btn.dataset.jumpBlock;
+          const mem = btn.dataset.jumpMember;
+          currentMember = mem;
+          currentView = "live";
+          const list = getFlatSteps(currentDay, currentMember);
+          const idx = list.findIndex(x => x.block.id === bid);
+          liveCursor = idx >= 0 ? idx : 0;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
       });
     }
 
-    function openStep(block, step) {
-      const mp = getManpower(step);
-      document.getElementById("m-block").textContent = block.time + "｜" + block.title;
-      document.getElementById("m-time").textContent = step.time;
-      document.getElementById("m-title").textContent = step.title;
-
-      const metaEl = document.getElementById("m-meta");
-      metaEl.innerHTML = "";
-      if (mp.taipei.length) {
-        const tpSpan = document.createElement("span");
-        tpSpan.className = "tag tag-taipei";
-        tpSpan.textContent = "台北值星：" + mp.taipei.join("・");
-        metaEl.appendChild(tpSpan);
-      }
-      const gpSpan = document.createElement("span");
-      gpSpan.className = "tag tag-groups";
-      gpSpan.textContent = "配合組別：" + mp.groups;
-      metaEl.appendChild(gpSpan);
-
-      const stSpan = document.createElement("span");
-      stSpan.className = "tag " + (step.status === "confirmed" ? "tag-confirmed" : "tag-proposed");
-      stSpan.textContent = step.status === "confirmed" ? "已定案" : "建議細流（可調整）";
-      metaEl.appendChild(stSpan);
-
-      if (step.safety) {
-        const sf = document.createElement("span");
-        sf.className = "tag tag-safety";
-        sf.textContent = "安全／紅線／回報";
-        metaEl.appendChild(sf);
-      }
-
-      document.getElementById("m-duty").innerHTML =
-        '<div class="duty-row"><span class="duty-label">台北值星（' + (mp.taipei.join("・") || "機動") + '）</span>' + mp.taipeiTask + '</div>' +
-        '<div class="duty-row"><span class="duty-label">五隊／工作組</span>' + mp.groups + '</div>';
-
-      document.getElementById("m-script").textContent = step.script;
-      document.getElementById("m-tip").textContent = step.tip;
-
-      const pbWrap = document.getElementById("m-planb-wrap");
-      if (step.planB) {
-        document.getElementById("m-planb").textContent = step.planB;
-        pbWrap.classList.remove("hidden");
-      } else {
-        pbWrap.classList.add("hidden");
-      }
-
-      const linksEl = document.getElementById("m-links");
-      linksEl.innerHTML = "";
-      (step.links || []).forEach(lk => {
-        const a = document.createElement("a");
-        a.href = lk.href;
-        a.className = "btn-primary";
-        a.textContent = lk.label;
-        linksEl.appendChild(a);
-      });
-
-      modal.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      modal.classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    function matchesFilter(step) {
-      if (currentMember) {
-        if (!getManpower(step).taipei.includes(currentMember)) return false;
-      }
+    function matchesListFilter(step) {
+      if (currentMember && !getManpower(step).taipei.includes(currentMember)) return false;
       if (currentFilter === "safety") return !!step.safety;
       if (currentFilter === "proposed") return step.status === "proposed";
       return true;
     }
 
-    function render() {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.day === currentDay));
+    function renderList() {
+      const wrapEl = document.getElementById("blocks-wrap");
       document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === currentFilter));
-      document.querySelectorAll(".member-btn").forEach(b => b.classList.toggle("active", b.dataset.member === currentMember));
-      updateMemberCounts();
-
       wrapEl.innerHTML = "";
-      const blocks = FLOW_BLOCKS[currentDay];
-      blocks.forEach(block => {
-        const visibleSteps = block.steps.filter(matchesFilter);
-        if (visibleSteps.length === 0) return;
+
+      FLOW_BLOCKS[currentDay].forEach(block => {
+        const visibleSteps = block.steps.filter(matchesListFilter);
+        if (!visibleSteps.length) return;
 
         const isOpen = currentFilter !== "all" || !!currentMember || openBlocks.has(block.id);
         const sec = document.createElement("section");
@@ -739,26 +1091,25 @@
           const row = document.createElement("button");
           row.type = "button";
           row.className = "step-row";
-          const stTag = step.status === "proposed"
-            ? '<span class="tag tag-proposed">待確認</span>'
-            : '';
           const sfTag = step.safety ? '<span class="tag tag-safety">安全</span>' : '';
-          const tpChip = mp.taipei.length
-            ? '<span class="tp-chip">台北｜' + mp.taipei.join("・") + '</span>'
-            : '';
-          const gpText = '<span class="gp-text">配合：' + mp.groups + '</span>';
+          const stTag = step.status === "proposed" ? '<span class="tag tag-proposed">待確認</span>' : '';
+          const dotsHtml = '<span class="dots-bar">' + TEAM.map(m => {
+            const on = mp.taipei.includes(m.name);
+            return '<span class="mini-dot' + (on ? '' : ' off') + '"' + (on ? ' style="background:' + m.color + ';"' : '') + ' title="' + m.name + '">' + m.short + '</span>';
+          }).join("") + '</span>';
           const descHtml = currentMember
             ? '<div class="step-desc member-focus"><strong>' + currentMember + '：</strong>' + mp.taipeiTask + '</div>'
             : '<div class="step-desc">' + step.desc + '</div>';
+
           row.innerHTML =
             '<div class="step-time tabular">' + step.time + '</div>' +
             '<div class="step-main">' +
               '<div class="step-title-line"><span class="step-title">' + step.title + '</span>' + sfTag + stTag + '</div>' +
               descHtml +
-              '<div class="step-footer">' + tpChip + gpText + '</div>' +
+              '<div class="step-footer">' + dotsHtml + '<span class="gp-text">配合：' + mp.groups + '</span></div>' +
             '</div>' +
             '<div class="step-arrow" aria-hidden="true">›</div>';
-          row.addEventListener("click", () => openStep(block, step));
+          row.addEventListener("click", () => openStepModal(block, step));
           body.appendChild(row);
         });
 
@@ -768,55 +1119,138 @@
       });
     }
 
-    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
+    function openStepModal(block, step) {
+      const mp = getManpower(step);
+      document.getElementById("m-block").textContent = block.time + "｜" + block.title;
+      document.getElementById("m-time").textContent = step.time;
+      document.getElementById("m-title").textContent = step.title;
+      document.getElementById("m-people").innerHTML = renderPeoplePills(mp.taipei);
+      document.getElementById("m-duty").innerHTML =
+        '<div><div class="duty-col-label">台北值星要做什麼</div><div class="duty-col-text">' + mp.taipeiTask + '</div></div>' +
+        '<div><div class="duty-col-label">五隊／工作組配合</div><div class="duty-col-muted">' + mp.groups + '</div></div>';
+      document.getElementById("m-script").textContent = step.script;
+      document.getElementById("m-tip").textContent = step.tip;
+
+      const pbWrap = document.getElementById("m-planb-wrap");
+      if (step.planB) {
+        document.getElementById("m-planb").textContent = step.planB;
+        pbWrap.classList.remove("hidden");
+      } else {
+        pbWrap.classList.add("hidden");
+      }
+
+      const linksEl = document.getElementById("m-links");
+      linksEl.innerHTML = "";
+      const jumpLiveBtn = document.createElement("button");
+      jumpLiveBtn.type = "button";
+      jumpLiveBtn.className = "btn-secondary";
+      jumpLiveBtn.textContent = "🎯 切到此站現場提詞";
+      jumpLiveBtn.addEventListener("click", () => {
+        closeModal("step-modal");
+        currentView = "live";
+        const list = getFlatSteps(currentDay, currentMember);
+        const idx = list.findIndex(x => x.step.title === step.title && x.step.time === step.time);
+        liveCursor = idx >= 0 ? idx : 0;
+        renderAll();
+      });
+      linksEl.appendChild(jumpLiveBtn);
+
+      (step.links || []).forEach(lk => {
+        const a = document.createElement("a");
+        a.href = lk.href;
+        a.className = "btn-primary";
+        a.textContent = lk.label;
+        linksEl.appendChild(a);
+      });
+
+      document.getElementById("step-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function renderAll() {
+      document.querySelectorAll("[data-day]").forEach(b => b.classList.toggle("active", b.dataset.day === currentDay));
+      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === currentView));
+      document.getElementById("view-live").classList.toggle("hidden", currentView !== "live");
+      document.getElementById("view-swim").classList.toggle("hidden", currentView !== "swim");
+      document.getElementById("view-list").classList.toggle("hidden", currentView !== "list");
+
+      renderPersonStrip();
+      if (currentView === "live") renderLive();
+      else if (currentView === "swim") renderSwim();
+      else renderList();
+    }
+
+    // Stats & event listeners
+    const d1Total = FLOW_BLOCKS.day1.reduce((n, b) => n + b.steps.length, 0);
+    const d2Total = FLOW_BLOCKS.day2.reduce((n, b) => n + b.steps.length, 0);
+    document.getElementById("total-stats").textContent = (FLOW_BLOCKS.day1.length + FLOW_BLOCKS.day2.length) + " 大段 / " + (d1Total + d2Total) + " 站";
+
+    document.querySelectorAll("[data-day]").forEach(b => b.addEventListener("click", () => {
       currentDay = b.dataset.day;
-      render();
+      liveCursor = 0;
+      renderAll();
+    }));
+    document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+      currentView = b.dataset.view;
+      renderAll();
     }));
     document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
       currentFilter = b.dataset.filter;
-      render();
-    }));
-    document.querySelectorAll(".member-btn").forEach(b => b.addEventListener("click", () => {
-      currentMember = (currentMember === b.dataset.member) ? null : b.dataset.member;
-      render();
+      renderList();
     }));
     document.getElementById("btn-expand-all").addEventListener("click", () => {
       FLOW_BLOCKS[currentDay].forEach(b => openBlocks.add(b.id));
-      render();
+      renderList();
     });
     document.getElementById("btn-collapse-all").addEventListener("click", () => {
       FLOW_BLOCKS[currentDay].forEach(b => openBlocks.delete(b.id));
-      render();
+      renderList();
     });
-    document.getElementById("m-close").addEventListener("click", closeModal);
-    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
-    calcStats();
-    render();
+    document.getElementById("btn-open-routing").addEventListener("click", () => {
+      document.getElementById("routing-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    });
+    document.getElementById("m-close").addEventListener("click", () => closeModal("step-modal"));
+    document.getElementById("r-close").addEventListener("click", () => closeModal("routing-modal"));
+    ["step-modal", "routing-modal"].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("click", e => { if (e.target === el) closeModal(id); });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeModal("step-modal"); closeModal("routing-modal"); }
+    });
+
+    renderAll();
+
+    // Offline PWA registration
     (function initOfflinePWA() {
       const badge = document.getElementById("offline-badge");
       const isLine = /Line\//i.test(navigator.userAgent || "");
       if (isLine) {
-        if (badge) { badge.textContent = "請改用 Safari/Chrome 以支援離線"; badge.style.color = "#f2b866"; }
+        if (badge) { badge.textContent = "請改用 Safari/Chrome 支援離線"; badge.style.color = "#f2b866"; }
         return;
       }
       if (!("serviceWorker" in navigator)) {
-        if (badge) badge.textContent = "此瀏覽器不支援離線快取";
+        if (badge) badge.textContent = "不支援離線快取";
         return;
       }
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js")
           .then(() => navigator.serviceWorker.ready)
           .then(() => {
-            if (badge) { badge.textContent = "● 離線已就緒"; badge.style.color = "#9ce0b5"; }
+            if (badge) { badge.textContent = "● 離線已就緒"; badge.style.color = "#86efac"; }
           })
           .catch(() => {
             if (badge) badge.textContent = "離線快取暫不可用";
           });
       });
     })();
-
   </script>
 </body>
 </html>
