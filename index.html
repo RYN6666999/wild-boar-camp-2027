@@ -604,7 +604,7 @@
               { id: "g3_1", label: "防蚊液" },
               { id: "g3_2", label: "個人常備藥品" },
               { id: "g3_3", label: "暖暖包" },
-              { id: "g3_4", label: "手電筒／頭燈（每隊配發 10 個公用，需歸還）" },
+              { id: "g3_4", label: "手電筒／頭燈（每隊配發 12 個公用，簽到領取簽名＋押金 $3,000，歸還簽名）" },
               { id: "g3_5", label: "身分證、健保卡" },
               { id: "g3_6", label: "手機" },
               { id: "g3_7", label: "行動電源" },
@@ -621,7 +621,7 @@
 
     const SCHEDULE_DATA = {
       day1: [
-        { time: "10:00", title: "五隊報到・領識別手環", desc: "報到組核對名單並發放兩天憑證手環。第一天無午餐，建議吃飽再上山或自備輕食。", tag: "已定案", confirmed: true },
+        { time: "10:00", title: "五隊報到・領手環＆頭燈", desc: "報到組核對名單，每隊領取 30 個手環＋12 個公用頭燈（領取與歸還皆須簽名，並繳交押金 $3,000；頭燈歸還並完成場地復歸確認後退還）。第一天無午餐，建議吃飽再上山或自備輕食。", tag: "已定案", confirmed: true },
         { time: "11:00", title: "開村大會・隊呼計分", desc: "主舞台集合開場，認識 5 大分區夥伴與營區四大紅線，現場比拚隊呼氣勢並列入計分！", tag: "已定案", confirmed: true },
         { time: "12:00", title: "小隊長安全回報（第 1 次）", desc: "各小隊長清點人數並回報安全狀態；午餐自理與自由交流時間。", tag: "安全回報", confirmed: true },
         { time: "13:00", title: "紮營佈置・橫向拍隊呼", desc: "掛上團隊布條、三角旗與串燈；攝影組統一用橫向（16:9）幫全隊在帳篷前合照打卡。", tag: "已定案", confirmed: true },
@@ -1201,7 +1201,7 @@
               <div class="text-xs text-[#6C5846] space-y-2 leading-relaxed">
                 <div class="p-2.5 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
                   <div class="font-extrabold text-[#6E3D1C]">🔥 12/31 晚餐｜烤肉餐食（16:30 起）</div>
-                  <div>肉片、小雞腿、甜不辣、香腸、牛、蝦子、五花肉、水果。現場備 3 個卡式爐＋3 個韓式烤盤＋瓦斯罐；升級食材與醬料自備。宵夜泡麵點心自理。</div>
+                  <div>肉片、小雞腿、甜不辣、香腸、牛、蝦子、五花肉、水果。現場備 3 個卡式爐＋3 個韓式烤盤＋瓦斯罐＋<strong>3 張寬 1.5 米桌子</strong>（每隊用餐／料理共用）；升級食材與醬料自備。宵夜泡麵點心自理。</div>
                 </div>
                 <div class="p-2.5 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
                   <div class="font-extrabold text-[#6E3D1C]">☕ 1/1 早餐＆午餐＆飲水</div>
@@ -1277,7 +1277,7 @@
               <ul class="text-sm text-[#2C1E14] space-y-1.5 pl-4 list-disc font-medium">
                 <li>公用睡袋<strong>每隊配發 12 個（全場共 60 個）</strong>；有衛生或習慣考量請務必自備睡袋、軟墊、充氣床。</li>
                 <li>帳篷隔音有限，請務必自備<strong>耳罩、耳塞</strong>，搭配保暖外套、毛帽與備用襪。</li>
-                <li>公用頭燈<strong>每隊配發 10 個（活動結束須全數歸還）</strong>；夜間外出上廁所請攜帶頭燈／手電筒與保暖外套、暖暖包。</li>
+                <li>公用頭燈<strong>每隊配發 12 個（與 30 個手環一併於簽到領取；領／還皆須簽名，並預繳押金 $3,000）</strong>；夜間外出上廁所請攜帶頭燈／手電筒與保暖外套、暖暖包。</li>
               </ul>
               <button type="button" data-action="go-gear-p2" class="mt-3 w-full py-2.5 rounded-xl bg-[#EFE3C8] text-[#6E3D1C] text-xs font-extrabold active:scale-95">
                 前往勾選「02 禦寒與冬眠裝備」→
@@ -1496,7 +1496,7 @@
               </div>
               <div class="p-3 rounded-xl bg-[#FAF1DB] border border-[#E6D5B3]">
                 <div class="text-sm font-black text-[#6E3D1C]">✅ 離場驗收硬規定</div>
-                <p class="text-xs text-[#5B4736] mt-1 leading-relaxed">各單位<strong>環保組長、活動組長及場佈組長</strong>，結束時須找值星官確認場地復歸與物資點交（含每隊 10 個公用頭燈等，須全數歸還），方可離開。</p>
+                <p class="text-xs text-[#5B4736] mt-1 leading-relaxed">各單位<strong>環保組長、活動組長及場佈組長</strong>，結束時須找值星官確認場地復歸與物資點交（含每隊 12 個公用頭燈歸還簽名）；<strong>頭燈歸還且場地確認復歸完畢後，始退還押金 $3,000</strong>。</p>
               </div>
             </div>
 
