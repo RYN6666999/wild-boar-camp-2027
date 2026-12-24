@@ -1043,6 +1043,23 @@
               `).join("")}
             </div>
 
+            <!-- Featured Competition Prep Card -->
+            <button type="button" data-nav="competition" class="mt-3 w-full menu-card p-3.5 flex items-center justify-between gap-3 text-left border-2 border-[#D96B1B]/60 bg-gradient-to-r from-[#FFF6E5] to-[#FFFBF0] active:scale-[0.99] transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-[#D96B1B] text-[#FFFBF0] flex items-center justify-center text-2xl shrink-0 shadow-sm">
+                  🔥
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-base font-black text-[#214223] leading-tight">競賽準備</span>
+                    <span class="bg-[#D96B1B] text-[#FFFBF0] text-[10px] font-extrabold px-2 py-0.5 rounded-full">動起來</span>
+                  </div>
+                  <div class="text-[11px] font-semibold text-[#7A6450] mt-0.5 truncate">帳篷布置・食神活動・山豬時裝秀・山豬運動會</div>
+                </div>
+              </div>
+              <span class="text-[#8C5128] font-black text-lg shrink-0">›</span>
+            </button>
+
             <!-- Offline & Cloud Sync Status Strip -->
             <div class="mt-3 flex flex-col items-center gap-1.5">
               <span data-offline-badge class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#E8F3E9] text-[#214223] border border-[#B9D8BC]">
@@ -1510,6 +1527,94 @@
       });
     }
 
+    function renderCompetitionView() {
+      const items = [
+        {
+          emoji: "⛺",
+          badge: "Day 1 13:00",
+          title: "帳篷布置｜原住民 ＆ 山豬風",
+          color: "border-[#D96B1B]",
+          tagBg: "bg-[#FFF1DF] text-[#A84E0E]",
+          what: [
+            "原住民圖騰布條、羽毛、編織掛飾或營燈串燈（建議用電池／行動電源）",
+            "山豬主題擺飾、手作招牌或各隊專屬橫幅／隊旗",
+            "營區內五頂帳篷環繞中央草地，布置完成記得橫向拍隊呼！"
+          ],
+          note: "營區嚴禁私自生火與個人煙火，布置以安全好收為原則。"
+        },
+        {
+          emoji: "🍖",
+          badge: "Day 1 16:30",
+          title: "食神活動｜我是大食神 ＆ 烤肉時光",
+          color: "border-[#B45309]",
+          tagBg: "bg-[#FEF3C7] text-[#92400E]",
+          what: [
+            "各隊拿手烤肉／秘密武器食材與獨門調味醬",
+            "自備環保餐具（碗、筷、杯）與耐高溫烤肉夾",
+            "濕紙巾／簡易清潔用品，以及空出你的胃！"
+          ],
+          note: "請於統一指定區域開烤，餐後記得做好垃圾分類與空罐回收。"
+        },
+        {
+          emoji: "💃",
+          badge: "Day 1 22:30 主秀",
+          title: "山豬時裝秀｜原住民 ＆ 山豬主題走秀",
+          color: "border-[#C2410C]",
+          tagBg: "bg-[#FFEDD5] text-[#9A3412]",
+          what: [
+            "每間店派出 2 位模特（共 10 位單人輪流登場）",
+            "原住民＆山豬風浮誇戰袍：披風、頭飾、臉部彩繪、山豬耳或吸睛道具",
+            "全員手機充飽電，準備退後三步開手電筒當星光燈、用力尖叫！"
+          ],
+          note: "現場平鋪粗童軍繩 U 型走秀舞台、定點 3 連拍，全場尖叫分貝決戰選出唯一「山豬超模獎」，冠軍掛背帶站 C 位領隊點燃 23:00 真營火！",
+          link: { href: "boar-runway.html", label: "前往山豬時裝秀專頁 →" }
+        },
+        {
+          emoji: "🏃",
+          badge: "Day 2 10:00–12:00",
+          title: "山豬運動會｜深山部落運動會",
+          color: "border-[#214223]",
+          tagBg: "bg-[#E8F3E9] text-[#214223]",
+          what: [
+            "務必穿運動鞋（草地抓地力好，避免拖鞋或硬底靴）",
+            "好活動、不怕髒的運動衣著，建議多帶一件替換上衣與毛巾",
+            "個人水壺隨時補水，一起拚出「誰是最強壯的豬」！"
+          ],
+          note: "運動前先暖身，保護自己也保護隊友，安全完賽最高分。"
+        }
+      ];
+
+      return `
+        ${renderSubHeader("競賽準備", "動起來！四關必備清單")}
+        <div class="flex-1 px-4 py-4 space-y-3.5 fade-in pb-6">
+          <div class="paper-card p-3.5 bg-gradient-to-r from-[#FFF6E5] to-[#FFFBF0] border border-[#E8C58E] text-xs leading-relaxed text-[#5C4634]">
+            <div class="font-black text-[#214223] text-sm mb-1">🔥 上山不只放空，還要一起動起來！</div>
+            這次兩天一夜有四大競賽與活動亮點，出發前先把下面的裝備跟戰袍準備好，現場直接帥翻全場、拚出最強放山豬！
+          </div>
+
+          ${items.map(item => `
+            <div class="paper-card p-4 border-l-4 ${item.color} space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xl shrink-0">${item.emoji}</span>
+                  <h2 class="font-black text-base text-[#214223] leading-snug">${item.title}</h2>
+                </div>
+                <span class="shrink-0 text-[10px] font-extrabold px-2 py-0.5 rounded-full ${item.tagBg}">${item.badge}</span>
+              </div>
+              <div class="text-xs font-extrabold text-[#6E3D1C]">要準備什麼：</div>
+              <ul class="space-y-1.5 text-xs text-[#3F2E21] leading-relaxed list-disc pl-4">
+                ${item.what.map(w => `<li>${w}</li>`).join("")}
+              </ul>
+              <div class="rounded-xl bg-[#FAF1DB] px-3 py-2 text-[11px] font-semibold text-[#6C5846] leading-relaxed">
+                💡 ${item.note}
+              </div>
+              ${item.link ? `<a href="${item.link.href}" class="inline-flex items-center gap-1 mt-1 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#D96B1B] text-[#FFFBF0] active:scale-95">${item.link.label}</a>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
     function render() {
       const container = document.getElementById("app-view");
       let html = "";
@@ -1523,6 +1628,7 @@
         case "sleep": html = renderSleepView(); break;
         case "schedule": html = renderScheduleView(); break;
         case "map": html = renderMapView(); break;
+        case "competition": html = renderCompetitionView(); break;
         case "rules": html = renderRulesView(); break;
         default: html = renderHomeView();
       }
