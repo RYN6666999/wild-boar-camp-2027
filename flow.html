@@ -227,6 +227,30 @@
     }
     .duty-row + .duty-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
     .duty-label { font-weight: 800; color: var(--amber); margin-right: 6px; }
+    .routing-details {
+      margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 9px;
+    }
+    .routing-summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; font-weight: 700; color: #86efac; padding: 3px 2px;
+    }
+    .routing-summary::-webkit-details-marker { display: none; }
+    .routing-summary .r-chev { font-size: 14px; color: var(--muted); transition: transform 150ms ease; }
+    .routing-details[open] .routing-summary .r-chev { transform: rotate(180deg); }
+    .routing-list {
+      margin-top: 8px; display: grid; grid-template-columns: 1fr; gap: 6px;
+    }
+    @media (min-width: 720px) { .routing-list { grid-template-columns: 1fr 1fr; } }
+    .routing-item {
+      border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.22);
+      padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--muted);
+    }
+    .routing-item strong { color: var(--amber); font-size: 12.5px; }
+    .routing-who {
+      display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; color: #fed7aa;
+      border: 1px solid rgba(232,111,52,0.6); background: rgba(232,111,52,0.18);
+    }
   </style>
 </head>
 <body>
@@ -302,6 +326,34 @@
           <div class="member-role">畫面簡報（如有）／計時助理＋主裁判（合併）／模特檢錄／空拍記分</div>
         </button>
       </div>
+      <details class="routing-details">
+        <summary class="routing-summary">
+          <span>其他團隊有事找誰？台北值星對外窗口速查（點此展開）</span>
+          <span class="r-chev">▾</span>
+        </summary>
+        <div class="routing-list">
+          <div class="routing-item">
+            <strong>人員回報・雨備・仙女棒・離營驗收</strong><span class="routing-who">找 暐雲（值星）</span><br>
+            4 次安全回報（12/15/18/21）、隊員失聯或請假異動、天氣雨備決策、領／還仙女棒、Day 2 標記 4 離營簽核、營主協調。
+          </div>
+          <div class="routing-item">
+            <strong>受傷不適・用電／火源安全・停車・裝備異常</strong><span class="routing-who">找 建成（店長）</span><br>
+            標記 2 醫護站處理、延長線／營釘／烤肉爐具／營火安全、車輛淨空問題、頭燈／睡袋／對講機短少或損壞。
+          </div>
+          <div class="routing-item">
+            <strong>臨時廣播・上台名單異動・流程規則詢問</strong><span class="routing-who">找 美恩（活動）</span><br>
+            全場廣播尋人或宣導、隊呼／分享／走秀臨時換人或調順序、現場活動玩法確認。
+          </div>
+          <div class="routing-item">
+            <strong>麥克風異常・音樂檔案・音量調整</strong><span class="routing-who">找 宗仁（音控 DJ）</span><br>
+            麥克風沒電／無聲／爆音、各隊表演要播指定音檔、現場音樂太大或太小聲。
+          </div>
+          <div class="routing-item">
+            <strong>簡報畫面・走秀模特報到・計分與裁判爭議</strong><span class="routing-who">找 泓任（畫面／主裁判）</span><br>
+            現場畫面／簡報切換（如有）、時裝秀 10 位模特後台檢錄、大食神與 Day 2 運動會分數查詢／犯規與加賽判定、空拍對位。
+          </div>
+        </div>
+      </details>
     </section>
 
     <div class="note-strip">
