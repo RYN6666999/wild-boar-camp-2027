@@ -1,7 +1,9 @@
-const CACHE_NAME = "wild-boar-camp-2027-v13";
+const CACHE_NAME = "wild-boar-camp-2027-v16";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./flow.html",
+  "./flow-gallery.html",
   "./stage1.html",
   "./boar-runway.html",
   "./manifest.json",
@@ -15,7 +17,16 @@ const PRECACHE_URLS = [
   "./assets/boar-runway/02-aerial-layout.jpg",
   "./assets/boar-runway/03-conga-drone.jpg",
   "./assets/boar-runway/04-runway-pose.jpg",
-  "./assets/boar-runway/05-supermodel-award.jpg"
+  "./assets/boar-runway/05-supermodel-award.jpg",
+  "./assets/flow/01-checkin-arch.jpg",
+  "./assets/flow/02-opening-ceremony.jpg",
+  "./assets/flow/03-camp-setup.jpg",
+  "./assets/flow/04-mountain-dj.jpg",
+  "./assets/flow/05-bbq-chef.jpg",
+  "./assets/flow/06-campfire-sparklers.jpg",
+  "./assets/flow/07-morning-breakfast.jpg",
+  "./assets/flow/08-tribal-sports.jpg",
+  "./assets/flow/09-awards-farewell.jpg"
 ];
 
 self.addEventListener("install", (event) => {

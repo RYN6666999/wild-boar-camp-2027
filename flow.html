@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>放山豬跨年祭｜兩天一夜完整細流・主持串場總控台</title>
+  <style>
+    :root {
+      --bg: #14110f;
+      --surface: #1e1815;
+      --surface-2: #27201c;
+      --surface-3: #302722;
+      --text: #f6efe6;
+      --muted: #c4b5a5;
+      --amber: #f2b35d;
+      --ember: #e86f34;
+      --pine: #4f9a6e;
+      --sky: #38bdf8;
+      --rose: #fb7185;
+      --border: rgba(246, 239, 230, 0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      overflow-x: clip;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 72px; }
+    @media (min-width: 640px) { .container { padding: 32px 24px 72px; } }
+
+    .header { border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      padding: 4px 11px; border-radius: 999px; font-size: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    }
+    .badge-amber { color: var(--amber); font-weight: 700; }
+    .badge-pine { color: #86efac; }
+    .header-row { display: flex; flex-direction: column; gap: 14px; }
+    @media (min-width: 760px) {
+      .header-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+    }
+    h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { h1 { font-size: 32px; } }
+    .lead { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); max-width: 690px; }
+    .nav-group { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+    .btn-primary {
+      display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; background: var(--ember); color: #14110f; border: 0;
+    }
+    .btn-secondary {
+      display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 10px;
+      font-size: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    }
+    .btn-secondary:hover { color: var(--text); border-color: var(--amber); }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; margin-top: 18px; }
+    .tab-btn {
+      flex: 1; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 800;
+      text-align: center;
+    }
+    .tab-btn.active {
+      border-color: var(--ember); background: rgba(232,111,52,0.16); color: var(--amber);
+    }
+    .tab-sub { display: block; font-size: 11px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+
+    /* Controls strip */
+    .controls {
+      margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    .pill-btn.active {
+      border-color: var(--amber); background: rgba(242,179,93,0.16); color: var(--amber);
+    }
+    .note-strip {
+      margin-top: 12px; border-radius: 12px; border: 1px solid rgba(242,179,93,0.3);
+      background: rgba(242,179,93,0.07); padding: 10px 14px; font-size: 12px; color: var(--text);
+    }
+    .note-strip strong { color: var(--amber); }
+
+    /* Block Accordion */
+    .blocks-wrap { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .block {
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden;
+    }
+    .block.peak-block { border-color: rgba(232,111,52,0.55); }
+    .block-head {
+      width: 100%; border: 0; background: transparent; color: var(--text);
+      padding: 15px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; text-align: left;
+    }
+    .block-head:hover { background: rgba(255,255,255,0.02); }
+    .block-head-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .block-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .b-time {
+      font-size: 12px; font-weight: 800; color: var(--amber); background: var(--surface-2);
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .b-count { font-size: 11px; color: var(--muted); }
+    .b-title { margin: 0; font-size: 18px; font-weight: 800; }
+    .b-sub { font-size: 12.5px; color: var(--muted); }
+    .chev { font-size: 18px; color: var(--amber); flex-shrink: 0; transition: transform 150ms ease; }
+    .block.open .chev { transform: rotate(180deg); }
+
+    .block-body {
+      display: none; border-top: 1px solid var(--border); padding: 10px 12px 14px;
+      background: rgba(0,0,0,0.16);
+    }
+    .block.open .block-body { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Micro-step Row */
+    .step-row {
+      width: 100%; border: 1px solid var(--border); background: var(--surface-2);
+      border-radius: 12px; padding: 11px 13px; text-align: left; color: var(--text);
+      display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    @media (max-width: 560px) {
+      .step-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    .step-row:hover { border-color: var(--amber); background: var(--surface-3); }
+    .step-time { font-size: 12px; font-weight: 800; color: var(--amber); }
+    .step-main { min-width: 0; }
+    .step-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .step-title { font-size: 14px; font-weight: 700; }
+    .step-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .tag {
+      font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .tag-confirmed { color: #86efac; border-color: rgba(79,154,110,0.5); background: rgba(79,154,110,0.12); }
+    .tag-proposed { color: #fde68a; border-color: rgba(242,179,93,0.45); background: rgba(242,179,93,0.1); }
+    .tag-safety { color: #7dd3fc; border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.12); }
+    .tag-role { color: #f6efe6; background: rgba(255,255,255,0.06); }
+    .step-arrow { font-size: 12px; color: var(--amber); white-space: nowrap; font-weight: 700; }
+
+    /* Modal */
+    .hidden { display: none !important; }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.82);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-panel {
+      width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+      border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+      padding: 20px 22px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal-close {
+      width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #fff; font-size: 18px; flex-shrink: 0;
+    }
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .sec-label {
+      margin: 14px 0 6px; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.08em;
+    }
+    .script-box {
+      font-size: 14.5px; line-height: 1.72; color: var(--text); white-space: pre-line;
+      border-left: 3px solid var(--ember); padding-left: 14px;
+    }
+    .tip-box {
+      border-radius: 12px; background: var(--surface-2); padding: 11px 14px;
+      font-size: 13px; color: var(--muted); line-height: 1.6;
+    }
+    .planb-box {
+      border-radius: 12px; background: rgba(79,154,110,0.12);
+      border: 1px solid rgba(79,154,110,0.45); padding: 11px 14px;
+      font-size: 13px; color: #dcfce7; line-height: 1.6; white-space: pre-line;
+    }
+    .block-hero {
+      width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px;
+      display: block; margin-bottom: 10px; border: 1px solid var(--border); background: #0c0907;
+    }
+    .modal-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="badges">
+        <span class="badge badge-amber">2026.12.31 – 2027.01.01</span>
+        <span class="badge">牛鬥一角宜蘭露營區</span>
+        <span class="badge badge-pine" id="total-stats">載入中...</span>
+      </div>
+      <div class="header-row">
+        <div>
+          <h1>兩天一夜完整細流・主持串場總控台</h1>
+          <p class="lead">每個大時段都已往下展開成<strong>分鐘級細流</strong>（集合 → 規則說明 → 分段執行 → 安全/計分 → 轉場收尾）。點任一條細流就能看串場口令、負責幹部與出包 B 計畫。</p>
+        </div>
+        <nav class="nav-group">
+          <a href="index.html" class="btn-secondary">← 總手冊</a>
+          <a href="flow-gallery.html" class="btn-secondary">圖庫 9 張</a>
+          <a href="stage1.html" class="btn-secondary">晚會 90m</a>
+          <a href="boar-runway.html" class="btn-primary">時裝秀計時器 →</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-day="day1">
+        Day 1（12/31 四）
+        <span class="tab-sub">報到 → 開村 → 紮營 → DJ → 大食神烤肉 → 晚會 → 營火 → 倒數</span>
+      </button>
+      <button type="button" class="tab-btn" data-day="day2">
+        Day 2（1/1 五）
+        <span class="tab-sub">早餐收帳 → 深山部落運動會（8 段細流） → 頒獎小米酒＆驗收</span>
+      </button>
+    </div>
+
+    <div class="controls">
+      <div class="filter-group">
+        <button type="button" class="pill-btn active" data-filter="all">全部細流</button>
+        <button type="button" class="pill-btn" data-filter="safety">只看安全／紅線／回報</button>
+        <button type="button" class="pill-btn" data-filter="proposed">只看建議細流（待確認）</button>
+      </div>
+      <div class="filter-group">
+        <button type="button" class="pill-btn" id="btn-expand-all">全部展開</button>
+        <button type="button" class="pill-btn" id="btn-collapse-all">全部收合</button>
+      </div>
+    </div>
+
+    <div class="note-strip">
+      <strong>誠實標註說明：</strong>標記 <span class="tag tag-confirmed">已定案</span> 為手冊／網站既有確認規格；標記 <span class="tag tag-proposed">建議細流</span> 為補齊現場空白推演出的執行版本，可隨時依實際人數、關卡道具與天氣調整。
+    </div>
+
+    <main id="blocks-wrap" class="blocks-wrap"></main>
+  </div>
+
+  <div id="step-modal" class="hidden modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div id="m-block" style="font-size:11.5px;color:var(--muted);font-weight:700;"></div>
+          <div id="m-time" class="tabular" style="font-size:13px;font-weight:800;color:var(--amber);margin-top:2px;"></div>
+          <h2 id="m-title" style="margin:3px 0 0;font-size:21px;font-weight:800;"></h2>
+        </div>
+        <button type="button" id="m-close" class="modal-close" aria-label="關閉">×</button>
+      </div>
+      <div id="m-meta" class="modal-meta"></div>
+      <div class="sec-label">主持人串場／現場口令</div>
+      <div id="m-script" class="script-box"></div>
+      <div class="sec-label">執行細節與控場提醒</div>
+      <div id="m-tip" class="tip-box"></div>
+      <div id="m-planb-wrap" class="hidden">
+        <div class="sec-label" style="color:#86efac;">異常／雨備 B 計畫</div>
+        <div id="m-planb" class="planb-box"></div>
+      </div>
+      <div id="m-links" class="modal-links"></div>
+    </div>
+  </div>
+
+  <script>
+    const FLOW_BLOCKS = {
+      day1: [
+        {
+          id: "d1-b1", time: "10:00–11:00", title: "五隊報到・領識別手環・集合暖場", sub: "迎賓開台、分流報到、放行李移車與開村前集合",
+          steps: [
+            { time: "10:00–10:10", title: "報到台開台・迎賓暖場", role: "報到組／DJ", status: "proposed", desc: "確認五隊名冊、識別手環數量、桌椅與輕音樂音量 30%。", script: "「各位放山豬早安，歡迎來到牛鬥一角！報到台已經準備好了，先停好車、過來領手環！」", tip: "確認報到區與車輛卸貨動線分開，避免塞車。" },
+            { time: "10:10–10:40", title: "五隊核名單・領識別手環", role: "報到組／小隊長", status: "confirmed", desc: "發放兩天憑證手環；提醒第一天無午餐，建議吃飽再上山或自備輕食。", script: "「拿到手環就代表正式入山囉！今天中午沒有供餐，還沒吃東西的夥伴可以先吃點輕食，順便把裝備放到各隊營區。」", tip: "LED 發光手環建議留到 21:00 再發（防白天誤觸耗電）；若人力吃緊 10:00 一起發，務必提醒 21:30 才開燈。" },
+            { time: "10:40–10:50", title: "卸裝備・車輛移至停車場", role: "場佈組／小隊長", status: "proposed", safety: true, desc: "提醒卸完裝備即刻移車，讓中央草地保持淨空安全。", script: "「裝備卸完的夥伴麻煩順手把車開到停車場，把最美的中央草地留給我們今天跟明天的活動！」", tip: "草地禁停車輛，避免影響紮營與夜間動線。" },
+            { time: "10:50–11:00", title: "開村集合倒數 10 分鐘廣播", role: "主持人", status: "proposed", desc: "喊話五隊往主舞台中央靠攏、試音確認兩支麥克風。", script: "「各位放山豬，再過 10 分鐘 11:00 準時開村！不管你正在喝水還是拍照，現在慢慢往主舞台集中囉！」", tip: "提前確認 5 位小隊長都已就位。" }
+          ]
+        },
+        {
+          id: "d1-b2", time: "11:00–12:00", title: "開村大會・隊呼計分", sub: "正式開場、四大安全紅線、五隊隊呼亮相與破冰",
+          steps: [
+            { time: "11:00–11:08", title: "開場點火氣氛・五隊點名", role: "主持人", status: "confirmed", desc: "正式開啟兩天一夜放山豬跨年祭，依序點名不分區／新竹／宜蘭／台中／台北。", script: "「各位放山豬！2026 最後一天，歡迎來到牛鬥一角！喊到哪一隊就用最大聲回應我——不分區！新竹！宜蘭！台中！台北！」", tip: "此時間點已統一為 11:00 開村（切勿沿用舊版 PDF 的 10:00）。" },
+            { time: "11:08–11:18", title: "營區導覽・四大安全紅線公約", role: "主持人／總召", status: "confirmed", safety: true, desc: "口播禁菸禁酒（小米酒明天當伴手禮禁現場開）、禁私火煙火、官方群組聯繫不加私 LINE、每隊 10 支公用頭燈歸還。", script: "「玩得開心前，四條紅線一起守住：第一、全面禁菸禁酒，明天領的小米酒是伴手禮，帶回家再開；第二、禁止私自生火與放煙火；第三、活動期間專心當下，統一用官方群組聯繫、不私下加 LINE；第四、每隊配發 10 支公用頭燈，結束須全數歸還！」", tip: "同步指出地圖標記：1 飲水機、2 醫護站、3 垃圾集中點、4 驗收點、5 電源總點。" },
+            { time: "11:18–11:38", title: "五隊隊呼亮相＋現場計分", role: "主持人／記分組", status: "confirmed", desc: "五隊輪流上台喊隊呼與展現氣勢（每隊約 3 分鐘），現場評分列入總積分。", script: "「接下來是今年第一場氣勢對決——五隊隊呼輪番上陣！聲音、整齊度、創意全部算分，預備——第一隊出發！」", tip: "若有人數較少分隊，鼓勵合體加氣勢或依創意加分，避免冷場。" },
+            { time: "11:38–11:50", title: "宣布兩天行程重點＋大合照", role: "主持人／攝影組", status: "proposed", desc: "快速預告 13:00 紮營拍隊呼、15:00 DJ 派對、16:30 大食神、21:30 晚會、22:30 時裝秀、23:00 真營火。", script: "「先幫我們兩天一夜的第一刻留張全體大合照！拍完就是自由午餐時間，13:00 記得回各隊營區開始築巢紮營！」", tip: "攝影組先用橫向 16:9 拍一張開村大合照。" }
+          ]
+        },
+        {
+          id: "d1-b3", time: "12:00–13:00", title: "安全回報（第 1 次）＆ 午餐自理", sub: "午餐休息與失聯升級機制啟動",
+          steps: [
+            { time: "12:00–12:05", title: "第 1 次安全回報發送", role: "小隊長／總控", status: "confirmed", safety: true, desc: "群組通知五位小隊長回報：『【隊名】實到 XX 人／異常狀況』。", script: "（群組文字）「【第 1 次安全回報｜12:00】請五位小隊長 5 分鐘內回覆：『【隊名】實到 XX 人／異常：無（或狀況）』。」", tip: "同步提醒下午紮營時要注意保暖與補水。" },
+            { time: "12:10–12:15", title: "未回報隊伍電話追蹤／異常尋人", role: "總控／工作人員", status: "proposed", safety: true, desc: "T+10 未回報直接電話催問；T+15 仍失聯或少人，派 2 人戴頭燈至營區、衛浴與停車場尋人並通報營主。", script: "（電話聯繫小隊長）「不好意思打擾，確認一下你們這隊 12:00 的人數跟狀況都 OK 嗎？」", tip: "此 SOP 同步適用於 15:00、18:00、21:00 四次固定回報。" },
+            { time: "12:45–13:00", title: "紮營開工前 15 分鐘提醒", role: "小隊長／場佈組", status: "proposed", desc: "發放各隊 3m×3m 宮廷帳物資、三角旗、布條、串燈與確認拉線需求。", script: "「吃飽喝足準備開工！13:00 準時回到各隊紮營區位，現場工作人員會協助把電源線拉好。」", tip: "確認每隊都拿到公用頭燈 10 支並記在點交表上。" }
+          ]
+        },
+        {
+          id: "d1-b4", time: "13:00–15:00", title: "紮營佈置・橫向拍隊呼", sub: "搭建五帳、拉電固定與攝影組逐帳巡拍",
+          steps: [
+            { time: "13:00–13:20", title: "五隊就位（A–E 輪動區）＋拉電", role: "場佈組／小隊長", status: "confirmed", safety: true, desc: "依現場配置進入 A–E 區；工作人員協助由標記 5 電源總點統一拉線。", script: "「現在開始築巢時間！各位先確認營位範圍，電源線會由工作人員幫每一隊拉好，請不要自己隨便串接高耗電電器喔！」", tip: "提醒布條下緣 ≥170cm，三角旗與暖白串燈建議高 1.8–2.2m。" },
+            { time: "13:20–14:00", title: "搭帳・掛布條・佈置串燈", role: "各隊夥伴", status: "confirmed", desc: "各隊分工搭宮廷帳與裝飾；DJ 放輕鬆午後歌單（音量 40%）。", script: "「記得留一點創意跟團隊特色，等一下攝影師會來幫大家拍橫向打卡照，晚上 22:25 的帳篷大合照也會在你們帳篷前面拍！」", tip: "注意營釘打深並避開主要走道，避免晚上踢到絆倒。" },
+            { time: "14:00–14:40", title: "攝影組逐帳橫向（16:9）巡拍", role: "攝影組／主持人", status: "confirmed", desc: "統一由攝影組逐一前往五隊帳篷前拍攝橫向合照與隊呼畫面。", script: "「攝影組現在開始繞五頂帳篷幫大家拍照囉！聽到我們喊隊名就整隊站出來，記得把隊呼喊爆！」", tip: "已對齊總手冊：由攝影組統一拍攝，避免各隊自拍畫質與比例不一。" },
+            { time: "14:40–14:55", title: "營區安全巡檢＋DJ 派對集結預告", role: "場佈組／主持人", status: "proposed", safety: true, desc: "快速確認五帳拉繩、延長線接頭離地與無積水；預告 15:00 山林 DJ 派對。", script: "「紮營差不多收尾囉！確認一下延長線跟營釘位置安全，5 分鐘後把手上的鎚子放下，中央草地 DJ 派對開跳！」", tip: "把各隊多餘紙箱與膠帶先收到標記 3 垃圾集中點。" }
+          ]
+        },
+        {
+          id: "d1-b5", time: "15:00–16:30", title: "山林 DJ 派對 ＋ 安全回報（第 2 次）", sub: "午後草地釋放能量＋提前鎖定晚會 Plan B 講者",
+          steps: [
+            { time: "15:00–15:10", title: "第 2 次安全回報＋派對開場", role: "主持人／小隊長", status: "confirmed", safety: true, desc: "五位小隊長同步回報人數；主持人把現場從工作模式切到嗨歌模式。", script: "「營釘鎚子放下來！請五位小隊長現在完成第 2 次安全回報！回報完畢，DJ 把音樂催下去，先把下午的草地踩熱！」", tip: "15:10 檢查群組是否五隊到齊，少報立刻電話確認。" },
+            { time: "15:10–15:55", title: "自由 DJ 音樂野放＆團隊互動", role: "DJ／活動組", status: "proposed", desc: "105–120 BPM 午後律動歌單；可穿插輕鬆小互動（拍限動感照片、各隊拉圈圈）。", script: "「喜歡這首歌的舉手！不用管動作標不標準，今天這裡只有放山豬，沒有包袱！」", tip: "注意補水與防風保暖，下午山上太陽下山前氣溫會開始降。" },
+            { time: "15:55–16:10", title: "私下確認 21:50 Plan B 講者", role: "總召／主持人", status: "proposed", desc: "若琦琦／茉莉老師仍未確認出席，趁此時段先通知 5 隊店長／代表備妥 3 分鐘年度高光故事。", script: "（私下對五隊代表）「先跟你打個預防針，如果晚上老師有變動，21:50 會請你上台講 3 分鐘『今年最感謝夥伴的一件小事』，不用緊張！」", tip: "提早 6 小時通知，就算臨時啟動 Plan B 也不會當場冷場。" },
+            { time: "16:10–16:30", title: "音樂降溫＋大食神備料轉場", role: "DJ／餐飲組", status: "proposed", desc: "歌曲轉溫和，廣播提醒各隊派餐飲組長清點卡式爐、韓式烤盤與食材。", script: "「下午跳得過癮嗎？現在給大家 20 分鐘喘口氣、上廁所、準備圍裙，16:30『我是大食神 ＆ 烤肉時光』準時開火！」", tip: "確認 3 個卡式爐＋3 個韓式烤盤＋瓦斯罐皆就位，周邊備水桶。" }
+          ]
+        },
+        {
+          id: "d1-b6", time: "16:30–21:00", title: "我是大食神 ＆ 烤肉時光 ＋ 安全回報（3）", sub: "三道料理計分競賽、晚餐自由烤肉、滅火收尾與換裝預告",
+          steps: [
+            { time: "16:30–16:40", title: "宣讀賽制與三道料理題目", role: "主持人／餐飲組", status: "confirmed", desc: "公布三題：① 感動的料理 ② 會發財的料理 ③ 代表團隊精神的料理；提醒每道完成即橫向 16:9 拍照評分。", script: "「16:30『我是大食神』正式開煮！今天三道題目：① 令人感動 ② 吃了發財 ③ 團隊精神。每煮完一道立刻橫向拍照留存評分！現場備 3 個卡式爐＋3 個韓式烤盤，請只在指定區開火，安全第一！」", tip: "提醒嚴禁使用個人非安全明火設備；竹籤與垃圾要分類。" },
+            { time: "16:40–17:15", title: "開火烹調・第一道「感動」拍照評分", role: "餐飲組長／攝影組", status: "proposed", desc: "各隊開烤，17:15 主持人喊第一道截稿拍照。", script: "「倒數 5 分鐘！第一道『令人感動的料理』準備擺盤，拍完橫向照片立刻就能先開吃！」", tip: "避免所有隊伍擠在同一爐口，可輪流交錯使用 3 個韓式烤盤。" },
+            { time: "17:15–17:45", title: "第二道「發財」烹調與拍照評分", role: "餐飲組長／攝影組", status: "proposed", desc: "鼓勵菜名創意與擺盤，17:45 截稿拍照。", script: "「第二道『吃了會發財的料理』快出爐囉！記得想一個超吉祥的菜名，拍完照大家邊吃邊喊發財！」", tip: "天色開始變暗，提醒確認營燈與頭燈準備好。" },
+            { time: "18:00–18:10", title: "第 3 次安全回報＋低溫照明提醒", role: "小隊長／總控", status: "confirmed", safety: true, desc: "群組回報人數；提醒入夜氣溫驟降與夜間衛浴照明。", script: "「吃烤肉的夥伴停一下下，請五位小隊長完成 18:00 第 3 次安全回報！山上天黑很快，外套穿好、去廁所記得帶頭燈結伴！」", tip: "18:10 未回報由總控電話追蹤。" },
+            { time: "18:10–18:45", title: "第三道「團隊精神」拍照＋評分彙整", role: "攝影組／記分組", status: "proposed", desc: "最後一道截稿拍照，記分組整理五隊三道題評分，結果留待隔天頒獎一起揭曉。", script: "「最後一道『團隊精神』完成拍照！辛苦各位大廚，接下來就是自由烤肉聊天時間，記得多吃點補充晚上的體力！」", tip: "提醒可錯峰先去盥洗（全區 6 間浴室＋6 間廁所），避開深夜尖峰。" },
+            { time: "19:45–20:15", title: "爐具熄火冷卻＋垃圾竹籤分類", role: "環保組／場佈組", status: "proposed", safety: true, desc: "確認瓦斯罐拆卸與爐具退場，避免晚會黑燈後有人踢到或燙傷。", script: "「烤得差不多囉！請各隊餐飲組長幫忙確認卡式爐關火、瓦斯收好，竹籤與廚餘送到標記 3 垃圾集中點，草地清乾淨等一下才好走秀！」", tip: "這個緩衝非常關鍵：沒有先清場，22:30 搭火車繞圈一定會有人踩到垃圾。" },
+            { time: "20:15–20:55", title: "換裝準備（原民／山豬戰袍）", role: "全體夥伴", status: "proposed", desc: "回帳篷換裝、補保暖衣物、拿 LED 手環與頭燈。", script: "「還有 45 分鐘晚會就要開始了！現在快去換上你最狂的原民＆山豬戰袍，記得裡面多塞一件發熱衣、帶好你的頭燈！」", tip: "晚會開始後草地會暗燈，務必穿保暖且好走動的鞋子。" }
+          ]
+        },
+        {
+          id: "d1-b7", time: "21:00–21:30", title: "原民／山豬風進場 ＋ 安全回報（4）＋ 雨備拍板", sub: "發 LED 手環、天氣 Go/No-Go、走秀 10 人檢錄",
+          steps: [
+            { time: "21:00–21:10", title: "入口進場・發 LED 手環・第 4 次回報", role: "小隊長／報到組", status: "confirmed", safety: true, desc: "小隊長於進場口發放 LED 發光手環並完成晚會前最後一次安全回報。", script: "「歡迎各位原民＆山豬戰士進場！手上的 LED 手環先拿著不要開燈，等一下 21:30 全場一起點亮！請五位小隊長完成第 4 次安全回報！」", tip: "確認 21:15 前五隊人員皆已到齊。" },
+            { time: "21:05–21:15", title: "總召 × 場地方｜雨備 Go/No-Go 拍板", role: "總召／場地方", status: "proposed", safety: true, desc: "確認是否降雨或陣風 > 5 級，決定空拍、童軍繩鋪設與真營火是否照常。", script: "（內部對講機確認）「雨勢與風速確認：照原案（或啟動雨備大棚動線）。」", tip: "一定要在 21:15 前決定好，讓 DJ、營火組與工作人員有時間切換。", planB: "若持續降雨或強陣風：取消空拍與戶外童軍繩，時裝秀改至主舞台大棚一字型走秀；真營火改為中央安全燈海圍舞。" },
+            { time: "21:15–21:25", title: "10 位走秀模特檢錄確認", role: "活動組／主持助理", status: "proposed", desc: "確認 5 店各 2 位模特（01–10 號）本人在場、服裝OK、知道左側上場→底端 3 連拍→右側退場動線。", script: "（後台叮嚀 10 位模特）「待會按 01 到 10 號依序出場，每人 50 秒，走到 U 型底端停下來看左、中、右各擺一個超帥動作就好！」", tip: "同步指派 4 名戴頭燈工作人員待命負責鋪童軍繩四角。" },
+            { time: "21:25–21:30", title: "暗燈試音・主持與 DJ 就位", role: "主持人／DJ", status: "proposed", desc: "確認雙麥克風電池滿格、檢查 stage1.html 與 boar-runway.html 離線開得起來。", script: "（低聲試音）「1、2，音量 OK，倒數 3 分鐘暗燈！」", tip: "確認所有手機手電筒先關掉，把第一次亮燈留給 21:30 開場。" }
+          ]
+        },
+        {
+          id: "d1-b8", time: "21:30–23:00", title: "第一階段跨年晚會（含山豬時裝秀）", sub: "先走心、後炸場、零斷層接 23:00 真營火（同步連動 stage1.html 與計時器）", peak: true,
+          steps: [
+            { time: "21:30–21:50", title: "01｜音樂開場・齊開 LED 手環（20m）", role: "主持人／DJ", status: "confirmed", desc: "創辦人歌曲＋321 齊開燈＋宣讀輕鬆守則。", script: "「好，手上的 LED 手環準備好了嗎？3、2、1——開燈！今晚不講大道理，先聊心裡話、22:30 還有超鬧的山豬時裝秀！」", tip: "歌播完切低音量暖色墊樂，不留空白冷場。", links: [{ label: "開晚會圖文專頁 →", href: "stage1.html" }] },
+            { time: "21:50–22:15", title: "02｜分享＆回顧（Plan A / Plan B）", role: "主持人／老師或五隊", status: "confirmed", desc: "Plan A：琦琦／茉莉老師分享。Plan B：五隊高光故事接力（零成本備案）。", script: "【Plan A】「把麥克風交給一路陪著我們的琦琦老師與茉莉老師！」\n【Plan B】「把麥克風交給最了解彼此的五隊夥伴，每隊 3 分鐘，講一件 2026 年最感謝身邊人的小事！」", tip: "25 分鐘內保持緊湊。", planB: "兩位老師婉拒：主持開場 3m ＋ 五隊代表各 3m（15m）＋ 收尾回顧 7m。\n僅 1 位出席：老師 10m ＋ 五隊快閃 15m。", links: [{ label: "開晚會圖文專頁 →", href: "stage1.html" }] },
+            { time: "22:15–22:25", title: "03｜2027 展望＋靜心寫感恩（10m）", role: "主持人／DJ", status: "confirmed", desc: "手機靜心寫 2 分鐘 → 轉身對左右夥伴擊掌說加油。", script: "「打開手機備忘錄寫兩件事：2026 最感謝的人或自己，2027 最想實現的願望。寫完轉身給身邊的人一個擊掌！」", tip: "留足 60–90 秒讓大家看著眼睛說話。" },
+            { time: "22:25–22:30", title: "04｜五帳大合照＋空拍就位（5m）", role: "主持人／空拍手", status: "confirmed", desc: "小隊長 22:20 先整隊；站回帳篷前拍完立刻往中央草地靠攏。", script: "「站回你們自己的帳篷前面——空拍機看這裡！3、2、1，房多多讚！拍完立刻往中央草地靠攏！」", tip: "5 分鐘很緊湊，靠小隊長提前整隊省時間。" },
+            { time: "22:30–22:34", title: "05a｜搭火車暖場＋空拍（4m）", role: "主持人／DJ", status: "confirmed", desc: "120–132 BPM 嗨歌繞中央草地兩圈，空拍機抓最嗨瞬間。", script: "「雙手搭在前面夥伴肩膀上，『放山豬跨年號』出發！」", tip: "繞場速度控制平穩，防草地濕滑跌倒。", links: [{ label: "開 10 人計時器 →", href: "boar-runway.html" }] },
+            { time: "22:34–22:35", title: "05b｜退三大步＋4 人頭燈鋪童軍繩（1.5m）", role: "場佈組／主持人", status: "confirmed", safety: true, desc: "人群往外讓開，4 位戴頭燈工作人員拉平 U 型粗童軍繩。", script: "「火車進站！所有人往後退三大步，打開手機手電筒當星光燈！」", tip: "音樂 Duck 50%；確認繩子平整無人踩在上面再開始走秀。" },
+            { time: "22:35–22:45", title: "05c｜10 位單人輪流走秀・3 連拍（10m）", role: "主持人／計時手", status: "confirmed", desc: "五店兩輪交錯出場（每人 50 秒），U 型底端左、中、右各擺 1 個動作。", script: "「歡迎第 XX 位超模！走到 U 型底端——左邊！中間！右邊！」", tip: "用 boar-runway.html 的 10 人單人計時器控場，剩 10 秒轉黃提醒返台。", links: [{ label: "開 10 人計時器 →", href: "boar-runway.html" }] },
+            { time: "22:45–22:55", title: "05d｜Mute 3s 尖叫決戰＋神秘大獎（10m 含緩衝）", role: "主持人／DJ", status: "confirmed", desc: "10 位返台一字排開，尖叫分貝決戰選出唯一「山豬超模」。", script: "「10 位全部返台！DJ 靜音 3 秒，尖叫聲最大的一位就是今晚唯一『山豬超模』，帶走神秘大獎！」", tip: "主持人旁備 1 支手機開分貝計輔助；若太接近直接加賽 15 秒 freestyle 尬舞。" },
+            { time: "22:55–23:00", title: "06｜超模領隊拉安全圈 → 準備點火（5m）", role: "山豬超模／店長／主持人", status: "confirmed", safety: true, desc: "冠軍掛背帶站 C 位帶隊圍營火，全員站水桶外側，宣讀用火紅線，店長點火。", script: "「全員站到安全線與水桶外側！今晚只有中央這一座真營火！5、4、3、2、1——店長點火！」（閉嘴 5–10 秒留給火苗與歡呼）", tip: "點火後務必安靜 5–10 秒把畫面交給火苗與歡呼。", planB: "大雨無法點真營火：改中央 LED 燈海＋大合唱。" }
+          ]
+        },
+        {
+          id: "d1-b9", time: "23:00–23:55", title: "真營火舞 ＆ 仙女棒 ＆ 暖場", sub: "圍舞帶動、仙女棒集中領取與插水回收點清",
+          steps: [
+            { time: "23:00–23:10", title: "部落營火舞大圈帶動", role: "主持人／DJ", status: "confirmed", desc: "火起來後順勢把大家帶成大圈跳舞，保持與火堆安全距離。", script: "「火起來了！不管老夥伴還是新朋友，牽起身邊的手圍成大圈跟著節奏一起跳！」", tip: "工作人員在外圈留意是否有人離火源太近。" },
+            { time: "23:10–23:15", title: "各隊活動組長統一領仙女棒＋清點", role: "活動組長", status: "confirmed", safety: true, desc: "發放前登記每隊領取支數，環保組不經手。", script: "「仙女棒統一由各隊『活動組長』過來領取清點，拿幾支等一下就要收幾支喔！」", tip: "確認營火區外側至少有 2 處裝滿水的回收鐵桶。" },
+            { time: "23:15–23:30", title: "仙女棒安全點放・拍照留念", role: "活動組長／攝影組", status: "confirmed", safety: true, desc: "點放時保持手臂距離、勿朝人群揮舞。", script: "「記得不要甩到旁邊夥伴，亮完立刻往水桶插！」", tip: "提醒嚴禁個人私帶鞭炮或高空煙火。" },
+            { time: "23:30–23:35", title: "仙女棒「插水收回」點數確認", role: "活動組長", status: "confirmed", safety: true, desc: "逐隊確認支數插水熄滅回收，草地零遺留鐵絲。", script: "「玩完的仙女棒請全部『插水收回』給活動組長點數，絕不丟草地！」", tip: "防隔天運動會踩到燙傷或鐵絲刺傷。" },
+            { time: "23:35–23:55", title: "自由圍爐暖身・衛浴錯峰・錄影準備", role: "主持人／DJ", status: "proposed", desc: "讓大家喝熱水、拍照、上廁所，音樂漸漸拉回期待感。", script: "「再過 20 分鐘就要邁入 2027 了！要先去上廁所或拿外套的趕快去，23:55 我們準時一起倒數！」", tip: "提前確認泡麵熱水區（飲水機，地圖標記 1）已備妥。" }
+          ]
+        },
+        {
+          id: "d1-b10", time: "23:55–00:30", title: "跨年倒數迎 2027 ＆ 宵夜收尾", sub: "最後 5 分鐘聚氣、倒數、泡麵熱水動線與入睡降音",
+          steps: [
+            { time: "23:55–23:59", title: "跨年倒數前 5 分鐘聚氣暖場", role: "主持人／DJ", status: "proposed", desc: "全員舉高 LED 手環靠攏、手機錄影就位。", script: "「2026 只剩最後 5 分鐘！把你身邊的人叫靠近一點，手環舉高、手機錄影打開！」", tip: "DJ 倒數音樂提前對拍，留出最後 10 秒靜音喊數。" },
+            { time: "23:59:50–00:02", title: "10 秒倒數 → 2027 新年快樂！", role: "全體", status: "confirmed", desc: "齊喊 10→1，迎接 2027，互道新年快樂與大合照。", script: "「10、9、8、7、6、5、4、3、2、1——2027 新年快樂！」", tip: "留 2 分鐘讓大家盡情擁抱歡呼拍照。" },
+            { time: "00:02–00:25", title: "宵夜泡麵熱水動線＆垃圾分類", role: "主持人／環保組", status: "confirmed", desc: "提醒宵夜自備泡麵、熱水在標記 1 飲水區，湯汁與紙碗分類。", script: "「想吃泡麵的夥伴，熱水在飲水區（地圖 1 號），吃完湯汁跟碗一樣分類丟標記 3！要回帳篷休息的記得開頭燈結伴！」", tip: "防止深夜湯汁直接倒草地。" },
+            { time: "00:25–00:30", title: "營火安全降溫＆放輕音量休息", role: "值星官／場佈組", status: "proposed", safety: true, desc: "確認營火餘燼安全控管、留值夜照明，想聊天夥伴放輕音量。", script: "「辛苦大家了，想繼續圍爐聊天的請放輕音量，我們明天 08:30 早餐見！」", tip: "確認無人留宿在危險區域或未熄滅火源旁。" }
+          ]
+        }
+      ],
+      day2: [
+        {
+          id: "d2-b1", time: "08:30–10:00", title: "晨間早餐・整理行李・收帳點交", sub: "起床廣播、分流用餐、收帳與回收 10 支公用頭燈",
+          steps: [
+            { time: "08:30–08:40", title: "晨間起床廣播・開放早餐", role: "主持人／餐飲組", status: "confirmed", desc: "菜單：煎餃、小饅頭、稀飯、青菜、炒蛋、麵筋、豆漿。", script: "「各位放山豬早安！2027 第一個早晨，早餐已經準備好囉！有煎餃、小饅頭、稀飯、青菜、炒蛋、麵筋跟熱豆漿，快出來吃熱的！」", tip: "放輕快早晨民謠（音量 35%）自然喚醒大家。" },
+            { time: "08:40–09:15", title: "分流用餐＆個人裝備收拾", role: "各隊夥伴", status: "proposed", desc: "建議吃飽一輪就回帳篷收個人行李與睡袋。", script: "「吃飽的夥伴可以先回帳篷整理行李，晚點運動會開始就可以輕鬆專心比賽！」", tip: "提醒檢查帳篷角落的充電線、耳塞與眼鏡。" },
+            { time: "09:15–09:40", title: "開始收帳＆回收公用頭燈/睡袋", role: "小隊長／場佈組", status: "proposed", safety: true, desc: "各隊集中清點 10 支公用頭燈與 12 個公用睡袋，先放至隊上集中箱。", script: "「大家開始收帳囉！特別提醒各隊小隊長，把每隊 10 支公用頭燈跟睡袋先集中清點，中午驗收超快！」", tip: "若有裝備短少，趁大家都在營區趕快協尋。" },
+            { time: "09:40–09:55", title: "草地營釘遺留檢查＋運動會集合廣播", role: "場佈組／活動組", status: "proposed", safety: true, desc: "確保中央競賽區無營釘、鐵絲、垃圾與碎石。", script: "「運動會前最後 10 分鐘！請先確認草地上沒有遺留營釘或鐵絲，09:55 中央大草坪集合！」", tip: "醫護站（標記 2）備好急救箱、防蚊液與礦泉水。" }
+          ]
+        },
+        {
+          id: "d2-b2", time: "10:00–12:00", title: "深山部落運動會（完整 8 段細流）", sub: "集合安全檢查 → 動態暖身 → 規則與抽籤 → 三回合對抗 → 中場補水 → 總積分結算", peak: true,
+          steps: [
+            { time: "10:00–10:05", title: "01｜集合點名＋競賽區安全確認", role: "主持人／活動組長", status: "confirmed", safety: true, desc: "五隊於中央競賽區就位，活動組長回報可上場人數。", script: "「歡迎來到 2027 第一場熱血對決——『深山部落運動會』！五隊隊長站出來點名，順便確認每個人都穿好布鞋！」", tip: "若有人身體不適或腳傷，改安排擔任加油團或攝影記錄，不硬上場。" },
+            { time: "10:05–10:12", title: "02｜帶動動態暖身操（7m）", role: "主持人／帶操員", status: "proposed", safety: true, desc: "拉開肩頸、腰部、膝蓋與腳踝，防止一早氣溫低拉傷。", script: "「山上早上氣溫低，沒暖身絕對不准下場！跟我一起轉手腕、扭腰、高抬腿——把身體叫醒！」", tip: "特別多做 30 秒腳踝與大腿後側伸展。" },
+            { time: "10:12–10:20", title: "03｜宣讀賽制、計分與安全紅線", role: "主持人／主裁判", status: "proposed", desc: "公布今日 3 個關卡計分方式（第 1 名 5 分→第 5 名 1 分，平手加賽）、出場順序與裁判哨音規則。", script: "「今天一共三回合對抗！每一回合贏了拿積分，等一下會加上昨天的隊呼跟大食神成績，一起爭奪年度總冠軍！記住：安全第一、友誼第二、裁判吹哨立刻停！」", tip: "建議將各回合賽果直接寫在白板或記分板上即時公開，全場更有張力。" },
+            { time: "10:20–10:50", title: "04｜第一回合｜團隊暖身破冰賽（30m）", role: "關主／活動組長", status: "proposed", desc: "建議採多人同時參與、低受傷風險的合力／傳遞類遊戲（如合力運送或部落接力），5 隊輪戰或分組 PK。", script: "「第一回合開戰！各隊活動組長確認出戰名單，哨聲一響就衝！加油團聲音越大、隊友跑越快！」", tip: "具體關卡道具可依現場實際採購清單套入，維持每輪 5–6 分鐘快節奏，避免有人等太久吹冷風。" },
+            { time: "10:50–11:00", title: "05｜中場補水 10m ＋ 公布即時積分", role: "餐飲組／記分組", status: "proposed", desc: "全場補水、上廁所、調整道具並拉開第二回合場線。", script: "「先休息 10 分鐘補水！來看一下目前總積分——領先的別驕傲，後面兩回合分數加倍還有機會大逆轉！」", tip: "確認標記 1 飲水區水量充足，醫護站巡視有無扭傷或擦傷。" },
+            { time: "11:00–11:30", title: "06｜第二回合｜協作策略賽（30m）", role: "關主／活動組長", status: "proposed", desc: "建議採動腦＋默契配合類遊戲（男女老少都能玩，拉近五隊差異），讓剛落後的隊伍有逆轉機會。", script: "「第二回合考驗的是默契不是蠻力！給每隊 2 分鐘討論戰術——預備，開戰！」", tip: "注意預留 2 分鐘讓各隊講暗號或試玩一次，避免規則誤會吵架。" },
+            { time: "11:30–11:50", title: "07｜壓軸大對決＋平手加賽緩衝（20m）", role: "主持人／主裁判", status: "proposed", desc: "全場高潮總決賽（如團隊拔河／全隊大接力）＋預留 5 分鐘平手加賽緩衝。", script: "「來到今天最燃的壓軸一戰！全場站起來幫你們的隊伍喊破喉嚨！預備——」", tip: "若遇雨天場地泥濘，立刻改為大棚內靜態默契賽或比手畫腳接力。" },
+            { time: "11:50–12:00", title: "08｜計分結算＋喘口氣大合照", role: "記分組／攝影組", status: "proposed", desc: "彙整兩天總積分（隊呼＋大食神＋運動會），讓大家擦汗整理儀容準備頒獎。", script: "「裁判正在算最後的總分！大家先拍張熱血大汗合照，12:00 準時頒獎＋發部落伴手禮『小米酒』！」", tip: "趁這 10 分鐘把小米酒、獎項與大會便當擺到頒獎台旁。" }
+          ]
+        },
+        {
+          id: "d2-b3", time: "12:00–13:00", title: "頒獎・領小米酒・便當・場地復原驗收", sub: "總冠軍揭曉、小米酒宣導、大會便當、LNT 巡場與值星官點交",
+          steps: [
+            { time: "12:00–12:15", title: "兩天一夜總積分揭曉＆頒獎", role: "主持人／店長", status: "confirmed", desc: "揭曉名次與大食神優勝，頒發榮譽與獎項。", script: "「兩天一夜的戰績出來了！恭喜所有上台的戰隊與放山豬，不管名次怎麼樣，這兩天你們都超棒！」", tip: "攝影組務必幫每組得獎代表拍橫向 16:9 清晰照。" },
+            { time: "12:15–12:25", title: "發放小米酒伴手禮＋禁開宣導", role: "主持人／報到組", status: "confirmed", safety: true, desc: "每隊領取部落伴手禮小米酒；再次強調「營區禁酒、帶回家開、開車不喝酒」。", script: "「特別提醒大家：活動公約是營區內全面禁酒，小米酒是帶回家的伴手禮，千萬不要現場開、開車不喝酒、喝酒不開車！」", tip: "務必跟 Day 1 開村公約口徑完全一致。" },
+            { time: "12:25–12:40", title: "發放大會便當＆午餐交流", role: "餐飲組長", status: "confirmed", desc: "依各隊人數發放便當，提醒垃圾與廚餘分類。", script: "「現在開始領取大會便當！大家坐下來好好吃一頓，吃飽我們最後一起把營區恢復得比來之前更乾淨！」", tip: "餐盒紙類／廚餘／一般垃圾分別送至標記 3 垃圾集中點。" },
+            { time: "12:40–12:50", title: "五隊 LNT 淨空巡場（無痕山林）", role: "環保組長／全隊", status: "proposed", safety: true, desc: "五隊排成一列地毯式檢查自己營區：無垃圾、無煙蒂、無營釘、無個人遺失物。", script: "「最後 10 分鐘，五隊各派夥伴掃一遍自己營區！『除了腳印什麼都不留，除了回憶什麼都不帶走』！」", tip: "所有打包垃圾統一放至總手冊地圖標記 3 垃圾集中點。" },
+            { time: "12:50–13:00", title: "三組長至「標記 4」找值星官驗收離營", role: "環保／活動／場佈組長／值星官", status: "confirmed", safety: true, desc: "逐隊點交每隊 10 支公用頭燈、12 個公用睡袋與場地復原，值星官簽核才放行離場。", script: "「請五隊的環保組長、活動組長與場佈組長，帶著 10 支公用頭燈到標記 4『離營驗收點』找值星官確認完畢，就可以平安返家囉！謝謝大家，我們 2027 見！」", tip: "提醒開車駕駛先確認精神狀況良好再上路，山路慢行。" }
+          ]
+        }
+      ]
+    };
+
+    let currentDay = "day1";
+    let currentFilter = "all";
+    const BLOCK_IMAGES = {
+      "d1-b1": "./assets/flow/01-checkin-arch.jpg",
+      "d1-b2": "./assets/flow/02-opening-ceremony.jpg",
+      "d1-b4": "./assets/flow/03-camp-setup.jpg",
+      "d1-b5": "./assets/flow/04-mountain-dj.jpg",
+      "d1-b6": "./assets/flow/05-bbq-chef.jpg",
+      "d1-b9": "./assets/flow/06-campfire-sparklers.jpg",
+      "d2-b1": "./assets/flow/07-morning-breakfast.jpg",
+      "d2-b2": "./assets/flow/08-tribal-sports.jpg",
+      "d2-b3": "./assets/flow/09-awards-farewell.jpg"
+    };
+
+    const openBlocks = new Set(["d1-b8", "d2-b2"]);
+
+    const wrapEl = document.getElementById("blocks-wrap");
+    const modal = document.getElementById("step-modal");
+    const statsEl = document.getElementById("total-stats");
+
+    function calcStats() {
+      const d1 = FLOW_BLOCKS.day1.reduce((n, b) => n + b.steps.length, 0);
+      const d2 = FLOW_BLOCKS.day2.reduce((n, b) => n + b.steps.length, 0);
+      statsEl.textContent = "共 " + (FLOW_BLOCKS.day1.length + FLOW_BLOCKS.day2.length) + " 大段 / " + (d1 + d2) + " 條細流・離線可用";
+    }
+
+    function openStep(block, step) {
+      document.getElementById("m-block").textContent = block.time + "｜" + block.title;
+      document.getElementById("m-time").textContent = step.time;
+      document.getElementById("m-title").textContent = step.title;
+
+      const metaEl = document.getElementById("m-meta");
+      metaEl.innerHTML = "";
+      const roleSpan = document.createElement("span");
+      roleSpan.className = "tag tag-role";
+      roleSpan.textContent = "負責：" + step.role;
+      metaEl.appendChild(roleSpan);
+
+      const stSpan = document.createElement("span");
+      stSpan.className = "tag " + (step.status === "confirmed" ? "tag-confirmed" : "tag-proposed");
+      stSpan.textContent = step.status === "confirmed" ? "已定案" : "建議細流（可調整）";
+      metaEl.appendChild(stSpan);
+
+      if (step.safety) {
+        const sf = document.createElement("span");
+        sf.className = "tag tag-safety";
+        sf.textContent = "安全／紅線／回報";
+        metaEl.appendChild(sf);
+      }
+
+      document.getElementById("m-script").textContent = step.script;
+      document.getElementById("m-tip").textContent = step.tip;
+
+      const pbWrap = document.getElementById("m-planb-wrap");
+      if (step.planB) {
+        document.getElementById("m-planb").textContent = step.planB;
+        pbWrap.classList.remove("hidden");
+      } else {
+        pbWrap.classList.add("hidden");
+      }
+
+      const linksEl = document.getElementById("m-links");
+      linksEl.innerHTML = "";
+      (step.links || []).forEach(lk => {
+        const a = document.createElement("a");
+        a.href = lk.href;
+        a.className = "btn-primary";
+        a.textContent = lk.label;
+        linksEl.appendChild(a);
+      });
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function matchesFilter(step) {
+      if (currentFilter === "safety") return !!step.safety;
+      if (currentFilter === "proposed") return step.status === "proposed";
+      return true;
+    }
+
+    function render() {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.day === currentDay));
+      document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b.dataset.filter === currentFilter));
+
+      wrapEl.innerHTML = "";
+      const blocks = FLOW_BLOCKS[currentDay];
+      blocks.forEach(block => {
+        const visibleSteps = block.steps.filter(matchesFilter);
+        if (visibleSteps.length === 0) return;
+
+        const isOpen = currentFilter !== "all" || openBlocks.has(block.id);
+        const sec = document.createElement("section");
+        sec.className = "block" + (block.peak ? " peak-block" : "") + (isOpen ? " open" : "");
+
+        const head = document.createElement("button");
+        head.type = "button";
+        head.className = "block-head";
+        head.innerHTML =
+          '<div class="block-head-left">' +
+            '<div class="block-meta"><span class="b-time tabular">' + block.time + '</span><span class="b-count">' + visibleSteps.length + ' 條細流</span></div>' +
+            '<h2 class="b-title">' + block.title + '</h2>' +
+            '<div class="b-sub">' + block.sub + '</div>' +
+          '</div>' +
+          '<span class="chev">▾</span>';
+        head.addEventListener("click", () => {
+          if (openBlocks.has(block.id)) openBlocks.delete(block.id);
+          else openBlocks.add(block.id);
+          sec.classList.toggle("open");
+        });
+
+        const body = document.createElement("div");
+        body.className = "block-body";
+
+        if (BLOCK_IMAGES[block.id]) {
+          const hero = document.createElement("img");
+          hero.className = "block-hero";
+          hero.src = BLOCK_IMAGES[block.id];
+          hero.alt = block.title;
+          hero.loading = "lazy";
+          hero.decoding = "async";
+          body.appendChild(hero);
+        }
+
+        visibleSteps.forEach(step => {
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "step-row";
+          const stTag = step.status === "confirmed"
+            ? '<span class="tag tag-confirmed">已定案</span>'
+            : '<span class="tag tag-proposed">建議細流</span>';
+          const sfTag = step.safety ? '<span class="tag tag-safety">安全</span>' : '';
+          row.innerHTML =
+            '<div class="step-time tabular">' + step.time + '</div>' +
+            '<div class="step-main">' +
+              '<div class="step-title-line"><span class="step-title">' + step.title + '</span>' + stTag + sfTag + '<span class="tag tag-role">' + step.role + '</span></div>' +
+              '<div class="step-desc">' + step.desc + '</div>' +
+            '</div>' +
+            '<div class="step-arrow">口令 ↗</div>';
+          row.addEventListener("click", () => openStep(block, step));
+          body.appendChild(row);
+        });
+
+        sec.appendChild(head);
+        sec.appendChild(body);
+        wrapEl.appendChild(sec);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
+      currentDay = b.dataset.day;
+      render();
+    }));
+    document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
+      currentFilter = b.dataset.filter;
+      render();
+    }));
+    document.getElementById("btn-expand-all").addEventListener("click", () => {
+      FLOW_BLOCKS[currentDay].forEach(b => openBlocks.add(b.id));
+      render();
+    });
+    document.getElementById("btn-collapse-all").addEventListener("click", () => {
+      FLOW_BLOCKS[currentDay].forEach(b => openBlocks.delete(b.id));
+      render();
+    });
+    document.getElementById("m-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    calcStats();
+    render();
+  </script>
+</body>
+</html>
