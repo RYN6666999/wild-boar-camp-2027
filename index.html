@@ -1541,7 +1541,11 @@
             "山豬主題擺飾、手作招牌或各隊專屬橫幅／隊旗",
             "營區內五頂帳篷環繞中央草地，布置完成記得橫向拍隊呼！"
           ],
-          note: "營區嚴禁私自生火與個人煙火，布置以安全好收為原則。"
+          note: "營區嚴禁私自生火與個人煙火，布置以安全好收為原則。",
+          navLinks: [
+            { nav: "sleep", label: "前往睡覺篇 →" },
+            { nav: "map", label: "營區地圖 →" }
+          ]
         },
         {
           emoji: "🍖",
@@ -1551,11 +1555,15 @@
           color: "border-[#B45309]",
           tagBg: "bg-[#FEF3C7] text-[#92400E]",
           what: [
-            "各隊拿手烤肉／秘密武器食材與獨門調味醬",
+            "各隊準備三道菜，並替每道菜想好菜名與背後的小故事（評分重點之一！）",
             "自備環保餐具（碗、筷、杯）與耐高溫烤肉夾",
             "濕紙巾／簡易清潔用品，以及空出你的胃！"
           ],
-          note: "請於統一指定區域開烤，餐後記得做好垃圾分類與空罐回收。"
+          note: "請於統一指定區域開烤，餐後記得做好垃圾分類與空罐回收。",
+          navLinks: [
+            { nav: "food", label: "前往吃喝篇 →" },
+            { nav: "restroom", label: "垃圾分類提醒 →" }
+          ]
         },
         {
           emoji: "💃",
@@ -1584,7 +1592,11 @@
             "好活動、不怕髒的運動衣著，建議多帶一件替換上衣與毛巾",
             "個人水壺隨時補水，一起拚出「誰是最強壯的豬」！"
           ],
-          note: "運動前先暖身，保護自己也保護隊友，安全完賽最高分。"
+          note: "運動前先暖身，保護自己也保護隊友，安全完賽最高分。",
+          navLinks: [
+            { nav: "schedule", label: "前往活動流程 →" },
+            { nav: "gear", label: "出發裝備清單 →" }
+          ]
         }
       ];
 
@@ -1603,12 +1615,12 @@
                   <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent p-3.5 flex flex-col justify-between">
                     <div class="flex items-center justify-between">
-                      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${item.tagBg} shadow-sm">${item.badge}</span>
+                      <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-black/65 text-[#FFE8B6] border border-white/20 backdrop-blur-sm shadow-sm">${item.badge}</span>
                       <span class="w-8 h-8 rounded-full bg-[#FFFBF0]/90 text-[#6E3D1C] flex items-center justify-center font-black text-sm shadow transition-transform duration-200 group-open:rotate-180">▾</span>
                     </div>
                     <div>
                       <h2 class="font-black text-lg sm:text-xl text-white drop-shadow leading-snug">${item.emoji} ${item.title}</h2>
-                      <div class="text-[11px] font-bold text-[#F6EFE6]/90 mt-0.5">點圖展開準備清單</div>
+                      <div class="text-[11px] font-bold text-white/90 drop-shadow mt-0.5">點圖展開／收合準備清單</div>
                     </div>
                   </div>
                 </div>
@@ -1621,7 +1633,7 @@
                 <div class="rounded-xl bg-[#FAF1DB] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#6C5846] leading-relaxed">
                   💡 ${item.note}
                 </div>
-                ${item.link ? `<a href="${item.link.href}" class="inline-flex items-center gap-1.5 mt-1 px-4 py-2 rounded-xl text-sm font-extrabold bg-[#D96B1B] text-[#FFFBF0] active:scale-95">${item.link.label}</a>` : ""}
+                ${(item.link || item.navLinks) ? `<div class="flex flex-wrap gap-2 pt-1">${item.link ? `<a href="${item.link.href}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-extrabold bg-[#D96B1B] text-[#FFFBF0] active:scale-95">${item.link.label}</a>` : ""}${item.navLinks ? item.navLinks.map(n => `<button type="button" data-nav="${n.nav}" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#EFE3C8] text-[#6E3D1C] border border-[#DFC99E] active:scale-95">${n.label}</button>`).join("") : ""}</div>` : ""}
               </div>
             </details>
           `).join("")}
