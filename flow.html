@@ -6,18 +6,19 @@
   <title>放山豬跨年祭｜兩天一夜完整細流・主持串場總控台</title>
   <style>
     :root {
-      --bg: #14110f;
-      --surface: #1e1815;
-      --surface-2: #27201c;
-      --surface-3: #302722;
-      --text: #f6efe6;
-      --muted: #c4b5a5;
-      --amber: #f2b35d;
-      --ember: #e86f34;
-      --pine: #4f9a6e;
-      --sky: #38bdf8;
-      --rose: #fb7185;
-      --border: rgba(246, 239, 230, 0.12);
+      --bg: #120f0d;
+      --surface: #1b1613;
+      --surface-2: #231d19;
+      --surface-3: #2c241f;
+      --text: #f7f1e9;
+      --text-soft: #d6c8ba;
+      --muted: #a99a8c;
+      --amber: #f2b866;
+      --ember: #e8743b;
+      --pine: #68b887;
+      --sky: #5cc4f5;
+      --border: rgba(247, 241, 233, 0.09);
+      --border-strong: rgba(247, 241, 233, 0.16);
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -26,231 +27,267 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       overflow-x: clip;
-      line-height: 1.5;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 24px 16px 72px; }
-    @media (min-width: 640px) { .container { padding: 32px 24px 72px; } }
+    .container { max-width: 920px; margin: 0 auto; padding: 28px 18px 88px; }
+    @media (min-width: 640px) { .container { padding: 40px 28px 96px; } }
 
-    .header { border-bottom: 1px solid var(--border); padding-bottom: 18px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    /* Header */
+    .header { padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .badge {
-      padding: 4px 11px; border-radius: 999px; font-size: 12px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      padding: 4px 12px; border-radius: 999px; font-size: 12px;
+      background: var(--surface-2); color: var(--muted);
     }
     .badge-amber { color: var(--amber); font-weight: 700; }
-    .badge-pine { color: #86efac; }
-    .header-row { display: flex; flex-direction: column; gap: 14px; }
+    .badge-pine { color: #9ce0b5; }
+    .header-row { display: flex; flex-direction: column; gap: 16px; }
     @media (min-width: 760px) {
       .header-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
     }
-    h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; }
-    @media (min-width: 640px) { h1 { font-size: 32px; } }
-    .lead { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); max-width: 690px; }
+    h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
+    @media (min-width: 640px) { h1 { font-size: 30px; } }
+    .lead { margin: 8px 0 0; font-size: 14px; color: var(--muted); max-width: 560px; line-height: 1.65; }
     .nav-group { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
     .btn-primary {
-      display: inline-flex; align-items: center; padding: 8px 13px; border-radius: 10px;
-      font-size: 12px; font-weight: 700; background: var(--ember); color: #14110f; border: 0;
+      display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700; background: var(--ember); color: #120f0d; border: 0;
     }
     .btn-secondary {
-      display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 10px;
-      font-size: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      display: inline-flex; align-items: center; padding: 9px 13px; border-radius: 10px;
+      font-size: 12.5px; border: 1px solid var(--border); background: var(--surface); color: var(--text-soft);
     }
     .btn-secondary:hover { color: var(--text); border-color: var(--amber); }
 
-    /* Tabs */
-    .tabs { display: flex; gap: 8px; margin-top: 18px; }
+    /* Day Tabs */
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px;
+    }
     .tab-btn {
-      flex: 1; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 14px; font-weight: 800;
-      text-align: center;
+      padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 15px; font-weight: 800;
+      text-align: center; transition: all 150ms ease;
     }
+    .tab-btn:hover { border-color: var(--border-strong); color: var(--text); }
     .tab-btn.active {
-      border-color: var(--ember); background: rgba(232,111,52,0.16); color: var(--amber);
+      border-color: rgba(232,116,59,0.65); background: rgba(232,116,59,0.14); color: var(--amber);
     }
-    .tab-sub { display: block; font-size: 11px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+    .tab-sub { display: block; font-size: 12px; font-weight: 500; opacity: 0.8; margin-top: 3px; }
+
+    /* Taipei 6-person Roster Bar */
+    .roster-card {
+      margin-top: 18px; border-radius: 16px; border: 1px solid var(--border);
+      background: var(--surface); padding: 16px 18px;
+    }
+    .roster-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 6px 12px; margin-bottom: 12px;
+    }
+    .roster-title { font-size: 13.5px; font-weight: 800; color: var(--amber); letter-spacing: 0.02em; }
+    .roster-hint { font-size: 12px; color: var(--muted); }
+    .roster-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    @media (min-width: 640px) { .roster-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+    @media (min-width: 860px) { .roster-grid { grid-template-columns: repeat(6, 1fr); } }
+    .member-btn {
+      text-align: left; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      transition: all 140ms ease;
+    }
+    .member-btn:hover { border-color: rgba(242,184,102,0.55); background: var(--surface-3); transform: translateY(-1px); }
+    .member-btn.active {
+      border-color: var(--ember); background: rgba(232,116,59,0.2);
+      box-shadow: 0 0 0 1px rgba(232,116,59,0.35);
+    }
+    .member-name { font-size: 14px; font-weight: 800; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .member-count { font-size: 11px; font-weight: 700; color: var(--amber); opacity: 0.9; }
+    .member-role { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    /* External Routing Collapsible */
+    .routing-details {
+      margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;
+    }
+    .routing-summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 700; color: #9ce0b5; padding: 2px 0;
+    }
+    .routing-summary::-webkit-details-marker { display: none; }
+    .routing-summary .r-chev { font-size: 15px; color: var(--muted); transition: transform 150ms ease; }
+    .routing-details[open] .routing-summary .r-chev { transform: rotate(180deg); }
+    .routing-list {
+      margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 10px;
+    }
+    @media (min-width: 680px) { .routing-list { grid-template-columns: 1fr 1fr; } }
+    .routing-item {
+      border-radius: 12px; background: var(--surface-2);
+      padding: 12px 14px; font-size: 12.5px; line-height: 1.65; color: var(--text-soft);
+    }
+    .routing-item strong { color: var(--text); font-size: 13px; display: inline; }
+    .routing-who {
+      display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; color: #fed7aa;
+      background: rgba(232,116,59,0.22);
+    }
 
     /* Controls strip */
     .controls {
-      margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center;
+      margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 10px;
     }
-    .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill-btn {
-      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      transition: all 140ms ease;
     }
+    .pill-btn:hover { color: var(--text); border-color: var(--border-strong); }
     .pill-btn.active {
-      border-color: var(--amber); background: rgba(242,179,93,0.16); color: var(--amber);
+      border-color: rgba(242,184,102,0.65); background: rgba(242,184,102,0.14); color: var(--amber);
     }
-    .note-strip {
-      margin-top: 12px; border-radius: 12px; border: 1px solid rgba(242,179,93,0.3);
-      background: rgba(242,179,93,0.07); padding: 10px 14px; font-size: 12px; color: var(--text);
+    .legend-line {
+      margin-top: 10px; font-size: 12px; color: var(--muted);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
     }
-    .note-strip strong { color: var(--amber); }
+    .legend-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 999px; margin-right: 5px; vertical-align: middle;
+    }
 
     /* Block Accordion */
-    .blocks-wrap { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .blocks-wrap { margin-top: 20px; display: flex; flex-direction: column; gap: 18px; }
     .block {
-      border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden;
+      border-radius: 18px; border: 1px solid var(--border); background: var(--surface); overflow: hidden;
     }
-    .block.peak-block { border-color: rgba(232,111,52,0.55); }
+    .block.peak-block {
+      border-color: rgba(232,116,59,0.45);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+    }
     .block-head {
       width: 100%; border: 0; background: transparent; color: var(--text);
-      padding: 15px 16px; display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; text-align: left;
+      padding: 20px 22px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; text-align: left; transition: background 140ms ease;
     }
-    .block-head:hover { background: rgba(255,255,255,0.02); }
-    .block-head-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .block-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .block-head:hover { background: rgba(255,255,255,0.025); }
+    .block-head-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .block-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .b-time {
-      font-size: 12px; font-weight: 800; color: var(--amber); background: var(--surface-2);
-      padding: 2px 9px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; color: var(--amber); background: rgba(242,184,102,0.12);
+      padding: 3px 10px; border-radius: 999px; letter-spacing: 0.02em;
     }
-    .b-count { font-size: 11px; color: var(--muted); }
-    .b-title { margin: 0; font-size: 18px; font-weight: 800; }
-    .b-sub { font-size: 12.5px; color: var(--muted); }
-    .chev { font-size: 18px; color: var(--amber); flex-shrink: 0; transition: transform 150ms ease; }
-    .block.open .chev { transform: rotate(180deg); }
+    .b-count { font-size: 12px; color: var(--muted); }
+    .b-title { margin: 0; font-size: 18.5px; font-weight: 800; line-height: 1.35; }
+    .b-sub { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .chev { font-size: 18px; color: var(--muted); flex-shrink: 0; transition: transform 150ms ease, color 150ms ease; }
+    .block.open .chev { transform: rotate(180deg); color: var(--amber); }
 
     .block-body {
-      display: none; border-top: 1px solid var(--border); padding: 10px 12px 14px;
-      background: rgba(0,0,0,0.16);
+      display: none; border-top: 1px solid var(--border); padding: 16px 18px 20px;
+      background: rgba(0,0,0,0.18);
     }
-    .block.open .block-body { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 640px) { .block-body { padding: 18px 22px 24px; } }
+    .block.open .block-body { display: flex; flex-direction: column; gap: 11px; }
 
-    /* Micro-step Row */
+    .block-hero {
+      width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 14px;
+      display: block; margin-bottom: 6px; background: #0c0907;
+    }
+
+    /* Micro-step Row (Clean, Spacious, Low-Noise) */
     .step-row {
-      width: 100%; border: 1px solid var(--border); background: var(--surface-2);
-      border-radius: 12px; padding: 11px 13px; text-align: left; color: var(--text);
-      display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center;
-      transition: border-color 140ms ease, background 140ms ease;
+      width: 100%; border: 1px solid rgba(247,241,233,0.06); background: var(--surface-2);
+      border-radius: 14px; padding: 15px 18px; text-align: left; color: var(--text);
+      display: grid; grid-template-columns: 94px 1fr 20px; gap: 14px; align-items: start;
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
     }
-    @media (max-width: 560px) {
-      .step-row { grid-template-columns: 1fr; gap: 6px; }
+    @media (max-width: 580px) {
+      .step-row { grid-template-columns: 1fr 18px; gap: 6px 10px; padding: 14px 15px; }
+      .step-time { grid-column: 1 / -1; }
+      .step-arrow { align-self: center; }
     }
-    .step-row:hover { border-color: var(--amber); background: var(--surface-3); }
-    .step-time { font-size: 12px; font-weight: 800; color: var(--amber); }
+    .step-row:hover { border-color: rgba(242,184,102,0.5); background: var(--surface-3); }
+    .step-time {
+      font-size: 12.5px; font-weight: 800; color: var(--amber);
+      padding-top: 2px; letter-spacing: 0.01em;
+    }
     .step-main { min-width: 0; }
-    .step-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .step-title { font-size: 14px; font-weight: 700; }
-    .step-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .tag {
-      font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
-      border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    .step-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .step-title { font-size: 15.5px; font-weight: 700; line-height: 1.45; color: var(--text); }
+    .step-desc {
+      font-size: 13.5px; color: var(--text-soft); margin-top: 5px; line-height: 1.65;
     }
-    .tag-confirmed { color: #86efac; border-color: rgba(79,154,110,0.5); background: rgba(79,154,110,0.12); }
-    .tag-proposed { color: #fde68a; border-color: rgba(242,179,93,0.45); background: rgba(242,179,93,0.1); }
-    .tag-safety { color: #7dd3fc; border-color: rgba(56,189,248,0.5); background: rgba(56,189,248,0.12); }
-    .tag-role { color: #f6efe6; background: rgba(255,255,255,0.06); }
-    .step-arrow { font-size: 12px; color: var(--amber); white-space: nowrap; font-weight: 700; }
+    .step-desc.member-focus {
+      color: #fde68a; background: rgba(232,116,59,0.1);
+      border-left: 3px solid var(--ember); padding: 6px 10px; border-radius: 0 8px 8px 0;
+      margin-top: 8px;
+    }
+    .step-footer {
+      margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+      font-size: 12px; color: var(--muted);
+    }
+    .tp-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      color: #fed7aa; background: rgba(232,116,59,0.16);
+    }
+    .gp-text { color: var(--muted); font-size: 12px; }
+    .tag {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .tag-confirmed { color: #9ce0b5; background: rgba(104,184,135,0.14); }
+    .tag-proposed { color: #fde68a; background: rgba(242,184,102,0.14); }
+    .tag-safety { color: #7dd3fc; background: rgba(92,196,245,0.15); }
+    .tag-taipei { color: #fed7aa; background: rgba(232,116,59,0.2); }
+    .tag-groups { color: var(--text-soft); background: rgba(255,255,255,0.07); }
+    .step-arrow { font-size: 18px; color: var(--muted); padding-top: 1px; text-align: right; }
+    .step-row:hover .step-arrow { color: var(--amber); }
 
     /* Modal */
     .hidden { display: none !important; }
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.82);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
     }
     .modal-panel {
-      width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
-      border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
-      padding: 20px 22px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      width: 100%; max-width: 660px; max-height: 88vh; overflow-y: auto;
+      border-radius: 20px; border: 1px solid var(--border-strong); background: var(--surface);
+      padding: 26px 26px 28px; box-shadow: 0 28px 70px rgba(0,0,0,0.6);
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
     .modal-close {
-      width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface-2); color: #fff; font-size: 18px; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 18px; flex-shrink: 0;
     }
-    .modal-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .modal-close:hover { border-color: var(--amber); }
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .sec-label {
-      margin: 14px 0 6px; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.08em;
-    }
-    .script-box {
-      font-size: 14.5px; line-height: 1.72; color: var(--text); white-space: pre-line;
-      border-left: 3px solid var(--ember); padding-left: 14px;
-    }
-    .tip-box {
-      border-radius: 12px; background: var(--surface-2); padding: 11px 14px;
-      font-size: 13px; color: var(--muted); line-height: 1.6;
-    }
-    .planb-box {
-      border-radius: 12px; background: rgba(79,154,110,0.12);
-      border: 1px solid rgba(79,154,110,0.45); padding: 11px 14px;
-      font-size: 13px; color: #dcfce7; line-height: 1.6; white-space: pre-line;
-    }
-    .block-hero {
-      width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px;
-      display: block; margin-bottom: 10px; border: 1px solid var(--border); background: #0c0907;
-    }
-    .modal-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-
-    /* Taipei 5-person Duty Team Roster Bar */
-    .roster-card {
-      margin-top: 12px; border-radius: 14px; border: 1px solid rgba(232,111,52,0.38);
-      background: linear-gradient(180deg, rgba(232,111,52,0.10), rgba(30,24,21,0.92));
-      padding: 12px 14px;
-    }
-    .roster-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 9px;
-    }
-    .roster-title { font-size: 13px; font-weight: 800; color: var(--amber); }
-    .roster-hint { font-size: 11.5px; color: var(--muted); }
-    .roster-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 7px;
-    }
-    .member-btn {
-      text-align: left; padding: 8px 10px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      transition: border-color 140ms ease, background 140ms ease;
-    }
-    .member-btn:hover { border-color: var(--amber); background: var(--surface-3); }
-    .member-btn.active {
-      border-color: var(--ember); background: rgba(232,111,52,0.22);
-      box-shadow: 0 0 0 1px rgba(232,111,52,0.45);
-    }
-    .member-name { font-size: 13px; font-weight: 800; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
-    .member-count { font-size: 10.5px; font-weight: 700; color: var(--amber); }
-    .member-role { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
-    .tag-taipei {
-      color: #fed7aa; border-color: rgba(232,111,52,0.65); background: rgba(232,111,52,0.18);
-    }
-    .tag-groups {
-      color: #cbd5e1; border-color: rgba(246,239,230,0.18); background: rgba(255,255,255,0.05);
+      margin: 20px 0 8px; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em;
     }
     .duty-box {
-      border-radius: 12px; border: 1px solid rgba(232,111,52,0.35);
-      background: rgba(232,111,52,0.08); padding: 11px 14px;
-      font-size: 13px; color: var(--text); line-height: 1.65;
+      border-radius: 14px; background: rgba(232,116,59,0.09); padding: 14px 16px;
+      font-size: 13.5px; color: var(--text); line-height: 1.7;
     }
-    .duty-row + .duty-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
-    .duty-label { font-weight: 800; color: var(--amber); margin-right: 6px; }
-    .routing-details {
-      margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 9px;
+    .duty-row + .duty-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .duty-label { font-weight: 800; color: var(--amber); margin-right: 8px; }
+    .script-box {
+      font-size: 15.5px; line-height: 1.82; color: var(--text); white-space: pre-line;
+      border-left: 3px solid var(--ember); background: rgba(255,255,255,0.025);
+      padding: 12px 16px; border-radius: 0 12px 12px 0;
     }
-    .routing-summary {
-      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
-      font-size: 12.5px; font-weight: 700; color: #86efac; padding: 3px 2px;
+    .tip-box {
+      border-radius: 14px; background: var(--surface-2); padding: 14px 16px;
+      font-size: 13.5px; color: var(--text-soft); line-height: 1.75;
     }
-    .routing-summary::-webkit-details-marker { display: none; }
-    .routing-summary .r-chev { font-size: 14px; color: var(--muted); transition: transform 150ms ease; }
-    .routing-details[open] .routing-summary .r-chev { transform: rotate(180deg); }
-    .routing-list {
-      margin-top: 8px; display: grid; grid-template-columns: 1fr; gap: 6px;
+    .planb-box {
+      border-radius: 14px; background: rgba(104,184,135,0.12);
+      border: 1px solid rgba(104,184,135,0.35); padding: 14px 16px;
+      font-size: 13.5px; color: #dcfce7; line-height: 1.75; white-space: pre-line;
     }
-    @media (min-width: 720px) { .routing-list { grid-template-columns: 1fr 1fr; } }
-    .routing-item {
-      border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.22);
-      padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--muted);
-    }
-    .routing-item strong { color: var(--amber); font-size: 12.5px; }
-    .routing-who {
-      display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; color: #fed7aa;
-      border: 1px solid rgba(232,111,52,0.6); background: rgba(232,111,52,0.18);
-    }
+    .modal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
   </style>
 </head>
 <body>
@@ -264,7 +301,7 @@
       <div class="header-row">
         <div>
           <h1>兩天一夜完整細流・主持串場總控台</h1>
-          <p class="lead">每個大時段都已往下展開成<strong>分鐘級細流</strong>（集合 → 規則說明 → 分段執行 → 安全/計分 → 轉場收尾）。點任一條細流就能看串場口令、負責幹部與出包 B 計畫。</p>
+          <p class="lead">按時段展開的分鐘級執行細流。點任一條可查看<strong>主持口令、台北值星分工與雨備 B 計畫</strong>。</p>
         </div>
         <nav class="nav-group">
           <a href="index.html" class="btn-secondary">← 總手冊</a>
@@ -278,56 +315,43 @@
     <div class="tabs" role="tablist">
       <button type="button" class="tab-btn active" data-day="day1">
         Day 1（12/31 四）
-        <span class="tab-sub">報到 → 開村 → 紮營 → DJ/電影院 → 大食神烤肉 → 晚會 → 營火 → 倒數</span>
+        <span class="tab-sub">10 大段｜報到・紮營・大食神・晚會時裝秀・營火倒數</span>
       </button>
       <button type="button" class="tab-btn" data-day="day2">
         Day 2（1/1 五）
-        <span class="tab-sub">早餐收帳 → 深山部落運動會（8 段細流） → 頒獎小米酒＆驗收</span>
+        <span class="tab-sub">3 大段｜早餐收帳・深山部落運動會・頒獎驗收</span>
       </button>
     </div>
-
-    <div class="controls">
-      <div class="filter-group">
-        <button type="button" class="pill-btn active" data-filter="all">全部細流</button>
-        <button type="button" class="pill-btn" data-filter="safety">只看安全／紅線／回報</button>
-        <button type="button" class="pill-btn" data-filter="proposed">只看建議細流（待確認）</button>
-      </div>
-      <div class="filter-group">
-        <button type="button" class="pill-btn" id="btn-expand-all">全部展開</button>
-        <button type="button" class="pill-btn" id="btn-collapse-all">全部收合</button>
-      </div>
-    </div>
-
 
     <section class="roster-card" aria-label="台北值星團隊 6 人分工篩選">
       <div class="roster-head">
         <div class="roster-title">台北值星團隊 6 人分工（點名字只看自己上場時段）</div>
-        <div class="roster-hint">景翔・湘婷雙主控主持｜泓任負責畫面簡報・主持稿潤飾與協助＋合併「計時助理＋主裁判」｜宗仁為音控 DJ｜點同一個人可取消篩選</div>
+        <div class="roster-hint">點名字只看自己負責時段，再點一次恢復全部</div>
       </div>
       <div class="roster-grid" id="roster-grid">
         <button type="button" class="member-btn" data-member="暐雲">
-          <div class="member-name"><span>暐雲・值星</span><span class="member-count" data-count="暐雲"></span></div>
-          <div class="member-role">總控／4次回報／雨備／仙女棒點清／離營簽核</div>
+          <div class="member-name"><span>暐雲</span><span class="member-count" data-count="暐雲"></span></div>
+          <div class="member-role">值星總控・回報驗收</div>
         </button>
         <button type="button" class="member-btn" data-member="景翔">
-          <div class="member-name"><span>景翔・主持</span><span class="member-count" data-count="景翔"></span></div>
-          <div class="member-role">雙主控主持（搭湘婷）／開村晚會時裝秀／倒數／運動會頒獎</div>
+          <div class="member-name"><span>景翔</span><span class="member-count" data-count="景翔"></span></div>
+          <div class="member-role">雙主控主持（搭湘婷）</div>
         </button>
         <button type="button" class="member-btn" data-member="湘婷">
-          <div class="member-name"><span>湘婷・主持</span><span class="member-count" data-count="湘婷"></span></div>
-          <div class="member-role">雙主控主持（搭景翔）／開村晚會時裝秀／倒數／運動會頒獎</div>
+          <div class="member-name"><span>湘婷</span><span class="member-count" data-count="湘婷"></span></div>
+          <div class="member-role">雙主控主持（搭景翔）</div>
         </button>
         <button type="button" class="member-btn" data-member="建成">
-          <div class="member-name"><span>建成・店長</span><span class="member-count" data-count="建成"></span></div>
-          <div class="member-role">安全醫護／23:00點火／12:00頒獎／驗收協點</div>
+          <div class="member-name"><span>建成</span><span class="member-count" data-count="建成"></span></div>
+          <div class="member-role">店長・醫護點火頒獎</div>
         </button>
         <button type="button" class="member-btn" data-member="宗仁">
-          <div class="member-name"><span>宗仁・資訊</span><span class="member-count" data-count="宗仁"></span></div>
-          <div class="member-role">音控DJ／雙麥電池／10段歌單與Mute・倒數對拍</div>
+          <div class="member-name"><span>宗仁</span><span class="member-count" data-count="宗仁"></span></div>
+          <div class="member-role">資訊・音控 DJ</div>
         </button>
         <button type="button" class="member-btn" data-member="泓任">
-          <div class="member-name"><span>泓任・資訊</span><span class="member-count" data-count="泓任"></span></div>
-          <div class="member-role">畫面簡報・主持稿語言潤飾與協助／計時助理＋主裁判（合併）／模特檢錄</div>
+          <div class="member-name"><span>泓任</span><span class="member-count" data-count="泓任"></span></div>
+          <div class="member-role">資訊・畫面主持協助・主裁判</div>
         </button>
       </div>
       <details class="routing-details">
@@ -360,9 +384,19 @@
       </details>
     </section>
 
-    <div class="note-strip">
-      <strong>誠實標註說明：</strong>標記 <span class="tag tag-confirmed">已定案</span> 為手冊／網站既有確認規格；標記 <span class="tag tag-proposed">建議細流</span> 為補齊現場空白推演出的執行版本，可隨時依實際人數、關卡道具與天氣調整。
+    <div class="controls">
+      <div class="filter-group">
+        <button type="button" class="pill-btn active" data-filter="all">全部細流</button>
+        <button type="button" class="pill-btn" data-filter="safety">只看安全／紅線／回報</button>
+        <button type="button" class="pill-btn" data-filter="proposed">只看建議細流（待確認）</button>
+      </div>
+      <div class="filter-group">
+        <button type="button" class="pill-btn" id="btn-expand-all">全部展開</button>
+        <button type="button" class="pill-btn" id="btn-collapse-all">全部收合</button>
+      </div>
     </div>
+
+    <div class="legend-line"><span><span class="legend-dot" style="background:var(--sky);"></span>安全紅線／定時回報</span><span><span class="legend-dot" style="background:var(--amber);"></span>待確認建議細流（其餘皆已定案）</span><span>點任一條細流展開口令與細節</span></div>
 
     <main id="blocks-wrap" class="blocks-wrap"></main>
   </div>
@@ -702,21 +736,25 @@
           const row = document.createElement("button");
           row.type = "button";
           row.className = "step-row";
-          const stTag = step.status === "confirmed"
-            ? '<span class="tag tag-confirmed">已定案</span>'
-            : '<span class="tag tag-proposed">建議細流</span>';
-          const sfTag = step.safety ? '<span class="tag tag-safety">安全</span>' : '';
-          const tpTag = mp.taipei.length
-            ? '<span class="tag tag-taipei">台北：' + mp.taipei.join("・") + '</span>'
+          const stTag = step.status === "proposed"
+            ? '<span class="tag tag-proposed">待確認</span>'
             : '';
-          const gpTag = '<span class="tag tag-groups">組別：' + mp.groups + '</span>';
+          const sfTag = step.safety ? '<span class="tag tag-safety">安全</span>' : '';
+          const tpChip = mp.taipei.length
+            ? '<span class="tp-chip">台北｜' + mp.taipei.join("・") + '</span>'
+            : '';
+          const gpText = '<span class="gp-text">配合：' + mp.groups + '</span>';
+          const descHtml = currentMember
+            ? '<div class="step-desc member-focus"><strong>' + currentMember + '：</strong>' + mp.taipeiTask + '</div>'
+            : '<div class="step-desc">' + step.desc + '</div>';
           row.innerHTML =
             '<div class="step-time tabular">' + step.time + '</div>' +
             '<div class="step-main">' +
-              '<div class="step-title-line"><span class="step-title">' + step.title + '</span>' + stTag + sfTag + tpTag + gpTag + '</div>' +
-              '<div class="step-desc">' + (currentMember ? '【' + currentMember + '】' + mp.taipeiTask : step.desc) + '</div>' +
+              '<div class="step-title-line"><span class="step-title">' + step.title + '</span>' + sfTag + stTag + '</div>' +
+              descHtml +
+              '<div class="step-footer">' + tpChip + gpText + '</div>' +
             '</div>' +
-            '<div class="step-arrow">分工/口令 ↗</div>';
+            '<div class="step-arrow" aria-hidden="true">›</div>';
           row.addEventListener("click", () => openStep(block, step));
           body.appendChild(row);
         });
