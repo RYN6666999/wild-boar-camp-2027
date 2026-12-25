@@ -431,6 +431,50 @@
       color: #110e0c; background: var(--rc, var(--amber));
     }
     .route-desc { font-size: 12.5px; color: var(--text-soft); margin-top: 4px; line-height: 1.6; }
+
+    /* Workgroup Tasks View */
+    .wg-wrap { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+    .wg-strip { display: flex; align-items: center; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .wg-strip::-webkit-scrollbar { display: none; }
+    .wg-chip {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-soft); font-size: 12.5px; font-weight: 700;
+      transition: all 140ms ease;
+    }
+    .wg-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .wg-chip.active {
+      border-color: var(--wg-color, var(--amber));
+      background: color-mix(in srgb, var(--wg-color, var(--amber)) 18%, var(--surface));
+      color: #fff;
+    }
+    .wg-count { font-size: 11px; opacity: 0.78; font-variant-numeric: tabular-nums; }
+    .wg-hero {
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--wg-color, var(--amber));
+      border-radius: 14px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .wg-hero-title { font-size: 16px; font-weight: 800; color: var(--text); }
+    .wg-hero-desc { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
+    .wg-timeline { display: flex; flex-direction: column; gap: 10px; }
+    .wg-block { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .wg-block-head {
+      padding: 11px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+    }
+    .wg-block-time { font-size: 12.5px; font-weight: 800; color: var(--amber); }
+    .wg-block-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .wg-step {
+      width: 100%; text-align: left; border: 0; background: transparent; color: inherit;
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 88px 1fr auto; gap: 10px; align-items: start;
+      transition: background 120ms ease;
+    }
+    .wg-step:last-child { border-bottom: 0; }
+    .wg-step:hover { background: var(--surface-2); }
+    .wg-step-time { font-size: 12px; font-weight: 800; color: var(--wg-color, var(--amber)); padding-top: 2px; }
+    .wg-step-title { font-size: 13.5px; font-weight: 800; color: var(--text); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .wg-step-desc { font-size: 12.5px; color: var(--text-soft); margin-top: 3px; line-height: 1.55; }
+    .wg-step-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -463,6 +507,7 @@
         <div class="seg-group" role="tablist" aria-label="切換視圖模式">
           <button type="button" class="seg-btn view-btn active" data-view="live">🎯 現在／下一步</button>
           <button type="button" class="seg-btn view-btn" data-view="swim">📊 6人泳道圖</button>
+          <button type="button" class="seg-btn view-btn" data-view="groups">🧩 工作組任務</button>
           <button type="button" class="seg-btn view-btn" data-view="list">📋 完整細流</button>
         </div>
       </div>
@@ -476,7 +521,10 @@
     <!-- VIEW 2: 6-PERSON SWIMLANE HEATMAP -->
     <section id="view-swim" class="swim-wrap hidden"></section>
 
-    <!-- VIEW 3: CLEAN TIMELINE LIST -->
+    <!-- VIEW 3: WORKGROUP BY TIME NODE -->
+    <section id="view-groups" class="wg-wrap hidden"></section>
+
+    <!-- VIEW 4: CLEAN TIMELINE LIST -->
     <section id="view-list" class="hidden">
       <div class="list-tools">
         <div class="filter-group">
@@ -730,10 +778,22 @@
       "d2-b3": "./assets/flow/09-awards-farewell.jpg"
     };
 
+    const WORKGROUPS = [
+      { key: "checkin", label: "報到組", icon: "🪪", color: "#f59e0b", desc: "門口雙人核名冊・五隊迎賓・LED 手環・小米酒發放", match: /報到|迎賓|門口/ },
+      { key: "leader", label: "小隊長", icon: "🚩", color: "#fb7185", desc: "4 次定時安全回報・移車整隊・頭燈睡袋清點", match: /小隊長/ },
+      { key: "stage", label: "場佈組", icon: "🛠️", color: "#34d399", desc: "營位拉電・延長線與營釘巡檢・4 人頭燈鋪童軍繩・撤崗", match: /場佈|控場燈/ },
+      { key: "activity", label: "活動組", icon: "🎯", color: "#38bdf8", desc: "隊呼・模特檢錄・仙女棒領取插水・運動會關主", match: /活動組|關主/ },
+      { key: "food", label: "餐飲組", icon: "🍳", color: "#fb923c", desc: "大食神備料・爐具卡式爐・熱水・早餐與大會便當", match: /餐飲|主廚/ },
+      { key: "eco", label: "環保組", icon: "♻️", color: "#4ade80", desc: "垃圾竹籤分類・宵夜湯汁・LNT 淨空巡場", match: /環保/ },
+      { key: "photo", label: "攝影組", icon: "📸", color: "#a78bfa", desc: "16:9 大合照・逐帳隊呼巡拍・大食神・走秀與頒獎", match: /攝影|空拍/ },
+      { key: "score", label: "記分組", icon: "🧮", color: "#f472b6", desc: "隊呼與大食神評分彙整・運動會裁判與總積分", match: /記分|主裁判/ }
+    ];
+
     let currentDay = "day1";
-    let currentView = "live"; // "live" | "swim" | "list"
+    let currentView = "live"; // "live" | "swim" | "groups" | "list"
     let currentFilter = "all";
     let currentMember = null;
+    let currentGroup = null; // null = matrix overview, or WORKGROUPS key
     let liveCursor = 0;
     const openBlocks = new Set(["d1-b8", "d2-b2"]);
 
@@ -1172,16 +1232,153 @@
       document.body.style.overflow = "";
     }
 
+    function stepMatchesGroup(step, group) {
+      const mp = getManpower(step);
+      const hay = (mp.groups || "") + " " + (step.role || "");
+      return group.match.test(hay);
+    }
+
+    function renderGroups() {
+      const wrap = document.getElementById("view-groups");
+      const blocks = FLOW_BLOCKS[currentDay];
+      const allSteps = getFlatSteps(currentDay, null);
+
+      const chipItems = [{ key: null, label: "全部總表", icon: "🗂️", color: "#f2b866", count: allSteps.length }]
+        .concat(WORKGROUPS.map(g => ({
+          key: g.key,
+          label: g.label,
+          icon: g.icon,
+          color: g.color,
+          count: allSteps.filter(x => stepMatchesGroup(x.step, g)).length
+        })));
+
+      const stripHtml = '<div class="wg-strip" role="tablist" aria-label="篩選工作組">' +
+        chipItems.map(item => {
+          const active = currentGroup === item.key ? " active" : "";
+          return '<button type="button" class="wg-chip' + active + '" data-wg-key="' + (item.key || "") + '" style="--wg-color:' + item.color + ';">' +
+            '<span>' + item.icon + ' ' + item.label + '</span>' +
+            '<span class="wg-count">' + item.count + '</span>' +
+          '</button>';
+        }).join("") +
+      '</div>';
+
+      let bodyHtml = "";
+      if (!currentGroup) {
+        const ths = WORKGROUPS.map(g =>
+          '<th style="color:' + g.color + ';min-width:92px;">' + g.icon + ' ' + g.label + '</th>'
+        ).join("");
+        const rowsHtml = blocks.map(block => {
+          const tds = WORKGROUPS.map(g => {
+            const matched = block.steps.filter(s => stepMatchesGroup(s, g));
+            if (!matched.length) return '<td><span class="cell-rest">—</span></td>';
+            const firstTitle = matched[0].title.replace(/^0\d[a-d]?｜/, "");
+            const shortTxt = firstTitle.length > 7 ? firstTitle.slice(0, 7) + "…" : firstTitle;
+            return '<td>' +
+              '<button type="button" class="cell-pill" data-wg-jump="' + g.key + '" style="background:' + g.color + '26;border:1px solid ' + g.color + '88;color:#fff;">' +
+                '<span>' + shortTxt + '</span>' +
+                '<span class="cell-sub">' + matched.length + ' 項</span>' +
+              '</button>' +
+            '</td>';
+          }).join("");
+          return '<tr class="' + (block.peak ? "peak-row" : "") + '">' +
+            '<td class="col-time">' +
+              '<div class="m-time tabular">' + block.time + '</div>' +
+              '<div class="m-btitle">' + block.title + '</div>' +
+            '</td>' + tds +
+          '</tr>';
+        }).join("");
+
+        bodyHtml =
+          '<div class="matrix-card">' +
+            '<div class="matrix-head-note">' +
+              '<span>時間節點 × 8 大工作組任務總表（可左右滑動）</span>' +
+              '<span>點任一色塊看該組完整時間軸 →</span>' +
+            '</div>' +
+            '<div class="matrix-scroll">' +
+              '<table class="matrix-table">' +
+                '<thead><tr><th class="col-time">時段與大項</th>' + ths + '</tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</div>';
+      } else {
+        const g = WORKGROUPS.find(x => x.key === currentGroup);
+        const total = allSteps.filter(x => stepMatchesGroup(x.step, g)).length;
+        const heroHtml =
+          '<div class="wg-hero" style="--wg-color:' + g.color + ';">' +
+            '<div>' +
+              '<div class="wg-hero-title">' + g.icon + ' ' + g.label + '｜' + (currentDay === "day1" ? "Day 1（12/31）" : "Day 2（1/1）") + ' 任務時間軸</div>' +
+              '<div class="wg-hero-desc">' + g.desc + '</div>' +
+            '</div>' +
+            '<span class="badge" style="color:' + g.color + ';font-weight:800;">共 ' + total + ' 個節點</span>' +
+          '</div>';
+
+        const blockSections = blocks.map(block => {
+          const matched = block.steps.filter(s => stepMatchesGroup(s, g));
+          if (!matched.length) return "";
+          const itemsHtml = matched.map((step, idx) => {
+            const mp = getManpower(step);
+            const sfTag = step.safety ? '<span class="tag tag-safety">安全</span>' : "";
+            return '<button type="button" class="wg-step" data-wg-block="' + block.id + '" data-wg-step="' + step.title.replace(/"/g, "&quot;") + '" data-wg-time="' + step.time + '" style="--wg-color:' + g.color + ';">' +
+              '<div class="wg-step-time tabular">' + step.time + '</div>' +
+              '<div>' +
+                '<div class="wg-step-title">' + step.title + ' ' + sfTag + '</div>' +
+                '<div class="wg-step-desc">' + step.desc + '</div>' +
+                '<div class="wg-step-meta">配合：' + mp.groups + ' ｜ 對接值星：' + (mp.taipei.join("・") || "總控") + '</div>' +
+              '</div>' +
+              '<div class="step-arrow" aria-hidden="true">›</div>' +
+            '</button>';
+          }).join("");
+          return '<div class="wg-block">' +
+            '<div class="wg-block-head">' +
+              '<span class="wg-block-time tabular">' + block.time + '</span>' +
+              '<span class="wg-block-title">' + block.title + '</span>' +
+            '</div>' +
+            itemsHtml +
+          '</div>';
+        }).join("");
+
+        bodyHtml = heroHtml + '<div class="wg-timeline">' + (blockSections || '<div class="matrix-card" style="padding:18px;text-align:center;color:var(--muted);">本日無該組獨立指派節點</div>') + '</div>';
+      }
+
+      wrap.innerHTML = stripHtml + bodyHtml;
+
+      wrap.querySelectorAll("[data-wg-key]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentGroup = btn.dataset.wgKey || null;
+          renderGroups();
+        });
+      });
+      wrap.querySelectorAll("[data-wg-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentGroup = btn.dataset.wgJump;
+          renderGroups();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+      wrap.querySelectorAll("[data-wg-block]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const block = FLOW_BLOCKS[currentDay].find(b => b.id === btn.dataset.wgBlock);
+          if (!block) return;
+          const step = block.steps.find(s => s.title === btn.dataset.wgStep && s.time === btn.dataset.wgTime);
+          if (step) openStepModal(block, step);
+        });
+      });
+    }
+
     function renderAll() {
       document.querySelectorAll("[data-day]").forEach(b => b.classList.toggle("active", b.dataset.day === currentDay));
       document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === currentView));
+      document.getElementById("person-strip").classList.toggle("hidden", currentView === "groups");
       document.getElementById("view-live").classList.toggle("hidden", currentView !== "live");
       document.getElementById("view-swim").classList.toggle("hidden", currentView !== "swim");
+      document.getElementById("view-groups").classList.toggle("hidden", currentView !== "groups");
       document.getElementById("view-list").classList.toggle("hidden", currentView !== "list");
 
       renderPersonStrip();
       if (currentView === "live") renderLive();
       else if (currentView === "swim") renderSwim();
+      else if (currentView === "groups") renderGroups();
       else renderList();
     }
 
