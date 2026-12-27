@@ -1911,5 +1911,504 @@
     render();
     pingOpenIfDue();
   </script>
+
+  <!-- 🛡️ 店長安全回報模組（整合既有 Google Apps Script TRACKING_ENDPOINT） -->
+  <style>
+    #mgr-fab {
+      position: fixed;
+      right: 14px;
+      bottom: 84px;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 2px solid #FFFBF0;
+      background: #1B5E20;
+      color: #FFFBF0;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+      cursor: pointer;
+    }
+    #mgr-fab.alert {
+      background: #D96B1B;
+      animation: mgrPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes mgrPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    #mgr-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.62);
+      padding: 16px;
+    }
+    #mgr-modal.open { display: flex; }
+    .mgr-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #FFFBF0;
+      color: #232A1F;
+      border-radius: 18px;
+      border: 2px solid #214223;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      padding: 18px;
+      font-family: inherit;
+    }
+    .mgr-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .mgr-head h3 { margin: 0; font-size: 18px; color: #214223; }
+    .mgr-close {
+      border: none;
+      background: #EAE2CC;
+      color: #214223;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mgr-field { margin-bottom: 10px; }
+    .mgr-field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #214223; }
+    .mgr-field select, .mgr-field input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #B5AA8E;
+      background: #FFFFFF;
+      font-size: 15px;
+    }
+    .mgr-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #FFFBF0;
+      background: #214223;
+    }
+    .mgr-btn.secondary { background: #6E3D1C; margin-top: 8px; }
+    .mgr-btn.ok { background: #1B5E20; }
+    .mgr-btn.late { background: #D96B1B; }
+    .mgr-btn.ghost { background: #EAE2CC; color: #214223; padding: 6px 10px; font-size: 12px; width: auto; }
+    .mgr-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mgr-msg { font-size: 13px; margin: 8px 0; color: #B71C1C; font-weight: 700; }
+    .mgr-slot {
+      border: 1.5px solid #D9CEB2;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+    .mgr-slot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .mgr-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .mgr-badge.done { background: #E8F5E9; color: #1B5E20; }
+    .mgr-badge.late { background: #FFF3E0; color: #E65100; }
+    .mgr-badge.wait { background: #ECEFF1; color: #455A64; }
+    .mgr-badge.open { background: #E8F5E9; color: #2E7D32; border: 1px solid #2E7D32; }
+    .mgr-banner {
+      display: none;
+      background: #FFF3E0;
+      border: 1.5px solid #D96B1B;
+      color: #8E3A00;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .mgr-banner.show { display: block; }
+  </style>
+
+  <button id="mgr-fab" type="button" aria-label="店長安全回報">🛡️ 店長回報</button>
+
+  <div id="mgr-modal" role="dialog" aria-modal="true" aria-label="店長安全回報">
+    <div class="mgr-card">
+      <div class="mgr-head">
+        <h3>🛡️ 店長安全回報</h3>
+        <button class="mgr-close" type="button" id="mgr-close-btn">✕</button>
+      </div>
+      <div id="mgr-reminder-banner" class="mgr-banner"></div>
+      <div id="mgr-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MGR_SESSION_KEY = "wb_manager_session_v1";
+      const MGR_QUEUE_KEY = "wb_manager_queue_v1";
+      const MGR_TEAMS = [
+        "台北放山豬",
+        "宜蘭放山豬",
+        "新竹放山豬",
+        "台中放山豬",
+        "不分區放山豬"
+      ];
+      const MGR_SLOTS = [
+        { id: "S1", label: "S1 開村大會前", due: "2026-12-31T11:00:00+08:00", dueText: "12/31 11:00" },
+        { id: "S2", label: "S2 烤肉開火前", due: "2026-12-31T16:30:00+08:00", dueText: "12/31 16:30" },
+        { id: "S3", label: "S3 原民風進場前", due: "2026-12-31T21:00:00+08:00", dueText: "12/31 21:00" },
+        { id: "S4", label: "S4 跨年倒數後", due: "2027-01-01T00:30:00+08:00", dueText: "01/01 00:30" },
+        { id: "S5", label: "S5 晨間早餐收帳", due: "2027-01-01T09:00:00+08:00", dueText: "01/01 09:00" },
+        { id: "S6", label: "S6 頒獎賦歸前", due: "2027-01-01T13:00:00+08:00", dueText: "01/01 13:00" }
+      ];
+      const REMIND_BEFORE_MS = 10 * 60 * 1000;
+      const GRACE_AFTER_MS = 20 * 60 * 1000;
+
+      function readJson(k, fallback) {
+        try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fallback; } catch (_) { return fallback; }
+      }
+      function writeJson(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+      }
+
+      function getSlotStatus(slot, session) {
+        const checked = (session && session.checkedSlots && session.checkedSlots[slot.id]) || null;
+        if (checked) return { code: "done", text: checked.lateFlag || "準時", detail: checked.serverTime || checked.clientTime || "" };
+        const queue = readJson(MGR_QUEUE_KEY, []);
+        if (queue.some(q => q.slotId === slot.id && session && q.team === session.team)) {
+          return { code: "queued", text: "待補傳", detail: "離線已暫存，連網自動送出" };
+        }
+        const now = Date.now();
+        const dueMs = new Date(slot.due).getTime();
+        if (now < dueMs - REMIND_BEFORE_MS) {
+          return { code: "wait", text: "尚未開放", dueMs };
+        }
+        if (now <= dueMs + GRACE_AFTER_MS) {
+          return { code: "open", text: "開放回報中", dueMs };
+        }
+        return { code: "late", text: "已逾時（可補打卡）", dueMs };
+      }
+
+      function updateFabAlert() {
+        const fab = document.getElementById("mgr-fab");
+        const banner = document.getElementById("mgr-reminder-banner");
+        const session = readJson(MGR_SESSION_KEY, null);
+        if (!fab) return;
+        let urgentMsg = "";
+        for (const s of MGR_SLOTS) {
+          const st = getSlotStatus(s, session);
+          if (st.code === "open") {
+            urgentMsg = `⏰ 現在是 ${s.label}（${s.dueText}）回報時段，請確認小組員狀況並按下安全回報！`;
+            break;
+          }
+          if (st.code === "late") {
+            urgentMsg = `⚠️ ${s.label}（${s.dueText}）尚未回報，請店長確認組員後補打卡。`;
+            break;
+          }
+        }
+        if (urgentMsg && session) {
+          fab.classList.add("alert");
+          if (banner) { banner.textContent = urgentMsg; banner.classList.add("show"); }
+        } else {
+          fab.classList.remove("alert");
+          if (banner) banner.classList.remove("show");
+        }
+      }
+
+      function downloadIcs() {
+        const pad = n => String(n).padStart(2, "0");
+        const toUtcStamp = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+        const dtStamp = toUtcStamp(new Date());
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//WildBoarCamp2027//SafetyCheckin//ZH",
+          "CALSCALE:GREGORIAN"
+        ];
+        MGR_SLOTS.forEach(s => {
+          const d = new Date(s.due);
+          const dt = toUtcStamp(d);
+          const end = new Date(d.getTime() + 10 * 60000);
+          const dtEnd = toUtcStamp(end);
+          lines.push(
+            "BEGIN:VEVENT",
+            `UID:wbc2027-${s.id}@wild-boar-camp`,
+            `DTSTAMP:${dtStamp}`,
+            `DTSTART:${dt}`,
+            `DTEND:${dtEnd}`,
+            `SUMMARY:【放山豬安全回報】${s.label}`,
+            "DESCRIPTION:請開啟營會手冊「🛡️ 店長回報」按鈕確認小組員目前安全！",
+            "BEGIN:VALARM",
+            "TRIGGER:-PT10M",
+            "ACTION:DISPLAY",
+            `DESCRIPTION:10分鐘後請進行 ${s.label} 安全回報`,
+            "END:VALARM",
+            "END:VEVENT"
+          );
+        });
+        lines.push("END:VCALENDAR");
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "wild-boar-camp-2027-safety-alarms.ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }
+
+      let isFlushingMgr = false;
+      const inFlightMgrSlots = new Set();
+
+      function enqueueMgrPayload(payload) {
+        const q = readJson(MGR_QUEUE_KEY, []);
+        if (!q.some(item => item.team === payload.team && item.slotId === payload.slotId)) {
+          q.push(payload);
+          writeJson(MGR_QUEUE_KEY, q);
+        }
+      }
+
+      async function flushMgrQueue() {
+        if (isFlushingMgr || !TRACKING_ENDPOINT || !navigator.onLine) return;
+        const queue = readJson(MGR_QUEUE_KEY, []);
+        if (!queue.length) return;
+        isFlushingMgr = true;
+        try {
+          const rest = [];
+          for (const item of queue) {
+            try {
+              const res = await fetch(TRACKING_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(item)
+              });
+              const json = await res.json();
+              if (json && json.ok) {
+                const session = readJson(MGR_SESSION_KEY, null);
+                if (session && session.team === item.team) {
+                  session.checkedSlots = session.checkedSlots || {};
+                  session.checkedSlots[item.slotId] = { serverTime: json.serverTime, lateFlag: json.lateFlag };
+                  writeJson(MGR_SESSION_KEY, session);
+                }
+              } else {
+                rest.push(item);
+              }
+            } catch (_) {
+              rest.push(item);
+            }
+          }
+          writeJson(MGR_QUEUE_KEY, rest);
+          updateFabAlert();
+        } finally {
+          isFlushingMgr = false;
+        }
+      }
+
+      async function submitSafetyCheckin(slot, isLate, btnEl) {
+        const session = readJson(MGR_SESSION_KEY, null);
+        if (!session || inFlightMgrSlots.has(slot.id)) return;
+        inFlightMgrSlots.add(slot.id);
+        const origLabel = btnEl ? btnEl.textContent : "";
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = "⏳ 傳送中...";
+        }
+        const noteEl = document.getElementById("mgr-note");
+        const payload = {
+          action: "safety_checkin",
+          team: session.team,
+          pinHash: session.pinHash,
+          slotId: slot.id,
+          isLate: Boolean(isLate),
+          clientTime: new Date().toISOString(),
+          note: noteEl ? noteEl.value.trim() : "",
+          deviceId: (typeof state !== "undefined" && state.deviceId) ? state.deviceId : "mgr",
+          source: (typeof detectSourceEnv === "function") ? detectSourceEnv() : "Browser"
+        };
+        try {
+          if (!navigator.onLine) {
+            enqueueMgrPayload(payload);
+            renderMgrModal();
+            return;
+          }
+          const res = await fetch(TRACKING_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json();
+          if (!json || !json.ok) {
+            alert((json && json.error) || "回報失敗，請稍後再試");
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = origLabel;
+            }
+            return;
+          }
+          session.checkedSlots = session.checkedSlots || {};
+          session.checkedSlots[slot.id] = { serverTime: json.serverTime, lateFlag: json.lateFlag };
+          writeJson(MGR_SESSION_KEY, session);
+          if (noteEl) noteEl.value = "";
+          renderMgrModal();
+        } catch (_) {
+          enqueueMgrPayload(payload);
+          renderMgrModal();
+        } finally {
+          inFlightMgrSlots.delete(slot.id);
+        }
+      }
+
+      function renderMgrModal() {
+        const body = document.getElementById("mgr-body");
+        if (!body) return;
+        const session = readJson(MGR_SESSION_KEY, null);
+        updateFabAlert();
+
+        if (!session) {
+          body.innerHTML = `
+            <p style="font-size:13px;color:#4E5848;margin:0 0 12px;">僅限各隊店長／小組長登入回報。請選擇所屬分區並輸入專屬 PIN 碼：</p>
+            <div class="mgr-field">
+              <label for="mgr-team">所屬團隊／分店</label>
+              <select id="mgr-team">${MGR_TEAMS.map(t => `<option value="${t}">${t}</option>`).join("")}</select>
+            </div>
+            <div class="mgr-field">
+              <label for="mgr-pin">店長 PIN 碼（4–6 碼）</label>
+              <input id="mgr-pin" type="password" inputmode="numeric" maxlength="10" placeholder="請輸入 PIN 碼" />
+            </div>
+            <div id="mgr-login-err" class="mgr-msg"></div>
+            <button id="mgr-login-btn" class="mgr-btn" type="button">驗證並進入安全回報</button>
+          `;
+          document.getElementById("mgr-login-btn").addEventListener("click", async () => {
+            const team = document.getElementById("mgr-team").value;
+            const pin = document.getElementById("mgr-pin").value.trim();
+            const errEl = document.getElementById("mgr-login-err");
+            if (!pin) { errEl.textContent = "請輸入 PIN 碼"; return; }
+            errEl.textContent = "驗證中...";
+            try {
+              const res = await fetch(TRACKING_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "manager_login", team, pin })
+              });
+              const json = await res.json();
+              if (!json || !json.ok) {
+                errEl.textContent = (json && json.error) || "PIN 碼錯誤";
+                return;
+              }
+              writeJson(MGR_SESSION_KEY, {
+                team: json.team,
+                managerName: json.managerName,
+                pinHash: json.pinHash,
+                checkedSlots: json.checkedSlots || {}
+              });
+              renderMgrModal();
+            } catch (_) {
+              errEl.textContent = "連線失敗，請確認網路後再試";
+            }
+          });
+          return;
+        }
+
+        const slotsHtml = MGR_SLOTS.map(s => {
+          const st = getSlotStatus(s, session);
+          let badgeClass = "wait";
+          let actionHtml = "";
+          if (st.code === "done") {
+            badgeClass = st.text === "補打卡" ? "late" : "done";
+            actionHtml = `<div style="font-size:12px;color:#1B5E20;">✅ 已回報安全（${st.detail.slice(5, 16)}）</div>`;
+          } else if (st.code === "queued") {
+            badgeClass = "late";
+            actionHtml = `<div style="font-size:12px;color:#8E3A00;">⏳ ${st.detail}</div>`;
+          } else if (st.code === "open") {
+            badgeClass = "open";
+            actionHtml = `<button class="mgr-btn ok" type="button" data-checkin="${s.id}" data-late="0">✅ 回報：${s.label} 全員安全</button>`;
+          } else if (st.code === "late") {
+            badgeClass = "late";
+            actionHtml = `<button class="mgr-btn late" type="button" data-checkin="${s.id}" data-late="1">🟡 補打卡：確認目前全員安全</button>`;
+          } else {
+            actionHtml = `<button class="mgr-btn" type="button" disabled>尚未到開放時間（${s.dueText} 前 10 分鐘開放）</button>`;
+          }
+          return `
+            <div class="mgr-slot">
+              <div class="mgr-slot-top">
+                <span>${s.label}（${s.dueText}）</span>
+                <span class="mgr-badge ${badgeClass}">${st.text}</span>
+              </div>
+              ${actionHtml}
+            </div>
+          `;
+        }).join("");
+
+        body.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;">
+            <span>目前身份：<b>${session.team}</b>（${session.managerName}）</span>
+            <button id="mgr-logout-btn" class="mgr-btn ghost" type="button">登出切換</button>
+          </div>
+          <div class="mgr-field">
+            <label for="mgr-note">選填備註（例如：有 1 位去洗手間已確認）</label>
+            <input id="mgr-note" type="text" maxlength="100" placeholder="全員狀況良好可留白" />
+          </div>
+          ${slotsHtml}
+          <button id="mgr-ics-btn" class="mgr-btn secondary" type="button">📅 一鍵加入 6 次前 10 分鐘提醒到手機行事曆</button>
+        `;
+
+        document.getElementById("mgr-logout-btn").addEventListener("click", () => {
+          localStorage.removeItem(MGR_SESSION_KEY);
+          renderMgrModal();
+        });
+        document.getElementById("mgr-ics-btn").addEventListener("click", downloadIcs);
+        body.querySelectorAll("[data-checkin]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const slot = MGR_SLOTS.find(x => x.id === btn.getAttribute("data-checkin"));
+            const isLate = btn.getAttribute("data-late") === "1";
+            if (slot) submitSafetyCheckin(slot, isLate, btn);
+          });
+        });
+      }
+
+      const fab = document.getElementById("mgr-fab");
+      const modal = document.getElementById("mgr-modal");
+      const closeBtn = document.getElementById("mgr-close-btn");
+      if (fab && modal) {
+        fab.addEventListener("click", () => {
+          modal.classList.add("open");
+          renderMgrModal();
+        });
+      }
+      if (closeBtn && modal) {
+        closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+      }
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("open");
+        });
+      }
+      window.addEventListener("online", flushMgrQueue);
+      setInterval(updateFabAlert, 30000);
+      updateFabAlert();
+      flushMgrQueue();
+    })();
+  </script>
 </body>
 </html>
