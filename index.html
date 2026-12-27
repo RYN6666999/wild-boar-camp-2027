@@ -2170,49 +2170,6 @@
         }
       }
 
-      function downloadIcs() {
-        const pad = n => String(n).padStart(2, "0");
-        const toUtcStamp = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
-        const dtStamp = toUtcStamp(new Date());
-        const lines = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//WildBoarCamp2027//SafetyCheckin//ZH",
-          "CALSCALE:GREGORIAN"
-        ];
-        MGR_SLOTS.forEach(s => {
-          const d = new Date(s.due);
-          const dt = toUtcStamp(d);
-          const end = new Date(d.getTime() + 10 * 60000);
-          const dtEnd = toUtcStamp(end);
-          lines.push(
-            "BEGIN:VEVENT",
-            `UID:wbc2027-${s.id}@wild-boar-camp`,
-            `DTSTAMP:${dtStamp}`,
-            `DTSTART:${dt}`,
-            `DTEND:${dtEnd}`,
-            `SUMMARY:【放山豬安全回報】${s.label}`,
-            "DESCRIPTION:請開啟營會手冊「🛡️ 店長回報」按鈕確認小組員目前安全！",
-            "BEGIN:VALARM",
-            "TRIGGER:-PT10M",
-            "ACTION:DISPLAY",
-            `DESCRIPTION:10分鐘後請進行 ${s.label} 安全回報`,
-            "END:VALARM",
-            "END:VEVENT"
-          );
-        });
-        lines.push("END:VCALENDAR");
-        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "wild-boar-camp-2027-safety-alarms.ics";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-      }
-
       let isFlushingMgr = false;
       const inFlightMgrSlots = new Set();
 
