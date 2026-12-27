@@ -40,6 +40,18 @@ function sha256Hex_(input) {
   return digest.map(b => ((b < 0 ? b + 256 : b).toString(16)).padStart(2, "0")).join("");
 }
 
+function writeSafetyDashFormulas_(safetyDash) {
+  TEAMS.forEach((team, idx) => {
+    const r = idx + 2;
+    safetyDash.getRange(r, 1).setValue(team).setFontWeight("bold");
+    SAFETY_SLOTS.forEach((slot, sIdx) => {
+      const c = sIdx + 2;
+      const cell = safetyDash.getRange(r, c);
+      cell.setFormula(`=IFERROR(INDEX(FILTER(IF('${SHEET_SAFETY_LOG}'!$F$2:$F="需協助","🚨 需協助"&IF('${SHEET_SAFETY_LOG}'!$I$2:$I="","","（"&'${SHEET_SAFETY_LOG}'!$I$2:$I&"）"),IF('${SHEET_SAFETY_LOG}'!$G$2:$G="補打卡","🟡 補打卡","🟢 準時")),'${SHEET_SAFETY_LOG}'!$B$2:$B="${slot.id}",'${SHEET_SAFETY_LOG}'!$D$2:$D=A${r}),COUNTA(FILTER('${SHEET_SAFETY_LOG}'!$B$2:$B,'${SHEET_SAFETY_LOG}'!$B$2:$B="${slot.id}",'${SHEET_SAFETY_LOG}'!$D$2:$D=A${r}))),"🔴 未回報")`);
+    });
+  });
+}
+
 function initSheets_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
@@ -143,17 +155,11 @@ function initSheets_() {
     const header = ["團隊/分店", ...SAFETY_SLOTS.map(s => `${s.label}\n(${s.due.slice(5)})`)];
     safetyDash.getRange(1, 1, 1, header.length).setValues([header]);
     safetyDash.getRange(1, 1, 1, header.length).setFontWeight("bold").setBackground("#B71C1C").setFontColor("#FFFBF0").setWrap(true);
-    TEAMS.forEach((team, idx) => {
-      const r = idx + 2;
-      safetyDash.getRange(r, 1).setValue(team).setFontWeight("bold");
-      SAFETY_SLOTS.forEach((slot, sIdx) => {
-        const c = sIdx + 2;
-        const cell = safetyDash.getRange(r, c);
-        cell.setFormula(`=IF(COUNTIFS('${SHEET_SAFETY_LOG}'!B:B,"${slot.id}",'${SHEET_SAFETY_LOG}'!D:D,A${r},'${SHEET_SAFETY_LOG}'!G:G,"準時")>0,"🟢 準時",IF(COUNTIFS('${SHEET_SAFETY_LOG}'!B:B,"${slot.id}",'${SHEET_SAFETY_LOG}'!D:D,A${r},'${SHEET_SAFETY_LOG}'!G:G,"補打卡")>0,"🟡 補打卡","🔴 未回報"))`);
-      });
-    });
+    writeSafetyDashFormulas_(safetyDash);
     safetyDash.setFrozenRows(1);
     safetyDash.autoResizeColumns(1, header.length);
+  } else if (String(safetyDash.getRange(2, 2).getFormula() || "").indexOf("COUNTIFS") !== -1) {
+    writeSafetyDashFormulas_(safetyDash);
   }
 
   return { summary, log, dash, managers, safetyLog, safetyDash };
@@ -227,7 +233,7 @@ function doPost(e) {
       const checkedSlots = {};
       const sLast = safetyLog.getLastRow();
       if (sLast >= 2) {
-        const sRows = safetyLog.getRange(2, 1, sLast - 1, 7).getValues();
+        const sRows = safetyLog.getRange(2, 1, sLast - 1, 9).getValues();
         for (let i = 0; i < sRows.length; i++) {
           if (String(sRows[i][3]).trim() === mgr.team) {
             const rawTime = sRows[i][0];
@@ -236,7 +242,9 @@ function doPost(e) {
               : String(rawTime || "").trim();
             checkedSlots[String(sRows[i][1]).trim()] = {
               serverTime: formattedTime,
-              lateFlag: String(sRows[i][6])
+              status: String(sRows[i][5] || "安全").trim(),
+              lateFlag: String(sRows[i][6] || "準時").trim(),
+              note: String(sRows[i][8] || "").trim()
             };
           }
         }
@@ -256,6 +264,7 @@ function doPost(e) {
       const pinHash = String(data.pinHash || data.pin || "").trim();
       const slotId = String(data.slotId || "").trim();
       const isLate = Boolean(data.isLate);
+      const status = String(data.status || "安全").trim() === "需協助" ? "需協助" : "安全";
       const clientTime = String(data.clientTime || "").trim().slice(0, 40);
       const note = String(data.note || "").trim().slice(0, 120);
       const deviceId = String(data.deviceId || "").trim().slice(0, 64);
@@ -263,6 +272,9 @@ function doPost(e) {
       const slot = SAFETY_SLOTS.find(s => s.id === slotId);
       if (!team || !pinHash || !slot) {
         return jsonOut_({ ok: false, error: "缺少必要參數或時段無效" });
+      }
+      if (status === "需協助" && !note) {
+        return jsonOut_({ ok: false, error: "回報需協助時請填寫簡短狀況說明" });
       }
       const { managers, safetyLog } = initSheets_();
       const mgr = verifyManager_(managers, team, pinHash);
@@ -277,7 +289,7 @@ function doPost(e) {
         slot.label,
         mgr.team,
         mgr.managerName,
-        "安全",
+        status,
         lateLabel,
         clientTime,
         note,
@@ -288,7 +300,9 @@ function doPost(e) {
         ok: true,
         serverTime,
         slotId: slot.id,
-        lateFlag: lateLabel
+        status,
+        lateFlag: lateLabel,
+        note
       });
     }
 

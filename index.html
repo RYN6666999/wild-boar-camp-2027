@@ -2007,6 +2007,7 @@
     .mgr-btn.secondary { background: #6E3D1C; margin-top: 8px; }
     .mgr-btn.ok { background: #1B5E20; }
     .mgr-btn.late { background: #D96B1B; }
+    .mgr-btn.danger { background: #B71C1C; margin-top: 6px; }
     .mgr-btn.ghost { background: #EAE2CC; color: #214223; padding: 6px 10px; font-size: 12px; width: auto; }
     .mgr-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .mgr-msg { font-size: 13px; margin: 8px 0; color: #B71C1C; font-weight: 700; }
@@ -2033,6 +2034,7 @@
     }
     .mgr-badge.done { background: #E8F5E9; color: #1B5E20; }
     .mgr-badge.late { background: #FFF3E0; color: #E65100; }
+    .mgr-badge.danger { background: #FFEBEE; color: #B71C1C; border: 1px solid #B71C1C; }
     .mgr-badge.wait { background: #ECEFF1; color: #455A64; }
     .mgr-badge.open { background: #E8F5E9; color: #2E7D32; border: 1px solid #2E7D32; }
     .mgr-banner {
@@ -2091,12 +2093,26 @@
         try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
       }
 
+      function escMgrHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+      }
+
       function getSlotStatus(slot, session) {
-        const checked = (session && session.checkedSlots && session.checkedSlots[slot.id]) || null;
-        if (checked) return { code: "done", text: checked.lateFlag || "準時", detail: checked.serverTime || checked.clientTime || "" };
         const queue = readJson(MGR_QUEUE_KEY, []);
-        if (queue.some(q => q.slotId === slot.id && session && q.team === session.team)) {
-          return { code: "queued", text: "待補傳", detail: "離線已暫存，連網自動送出" };
+        const queued = queue.find(q => q.slotId === slot.id && session && q.team === session.team);
+        if (queued) {
+          return {
+            code: "queued",
+            text: queued.status === "需協助" ? "需協助（待補傳）" : "待補傳",
+            detail: queued.status === "需協助" ? "離線暫存中，請同步以對講機聯繫營本部！" : "離線已暫存，連網自動送出"
+          };
+        }
+        const checked = (session && session.checkedSlots && session.checkedSlots[slot.id]) || null;
+        if (checked) {
+          if (checked.status === "需協助") {
+            return { code: "alert", text: "🚨 需協助", detail: checked.serverTime || checked.clientTime || "", note: checked.note || "" };
+          }
+          return { code: "done", text: checked.lateFlag || "準時", detail: checked.serverTime || checked.clientTime || "" };
         }
         const now = Date.now();
         const dueMs = new Date(slot.due).getTime();
@@ -2117,6 +2133,10 @@
         let urgentMsg = "";
         for (const s of MGR_SLOTS) {
           const st = getSlotStatus(s, session);
+          if (st.code === "alert") {
+            urgentMsg = `🚨 ${s.label} 已通報「需協助」，狀況排除後請記得補報全員安全！`;
+            break;
+          }
           if (st.code === "open") {
             urgentMsg = `⏰ 現在是 ${s.label}（${s.dueText}）回報時段，請確認小組員狀況並按下安全回報！`;
             break;
@@ -2182,11 +2202,9 @@
       const inFlightMgrSlots = new Set();
 
       function enqueueMgrPayload(payload) {
-        const q = readJson(MGR_QUEUE_KEY, []);
-        if (!q.some(item => item.team === payload.team && item.slotId === payload.slotId)) {
-          q.push(payload);
-          writeJson(MGR_QUEUE_KEY, q);
-        }
+        const q = readJson(MGR_QUEUE_KEY, []).filter(item => !(item.team === payload.team && item.slotId === payload.slotId));
+        q.push(payload);
+        writeJson(MGR_QUEUE_KEY, q);
       }
 
       async function flushMgrQueue() {
@@ -2208,7 +2226,12 @@
                 const session = readJson(MGR_SESSION_KEY, null);
                 if (session && session.team === item.team) {
                   session.checkedSlots = session.checkedSlots || {};
-                  session.checkedSlots[item.slotId] = { serverTime: json.serverTime, lateFlag: json.lateFlag };
+                  session.checkedSlots[item.slotId] = {
+                    serverTime: json.serverTime,
+                    status: json.status || item.status || "安全",
+                    lateFlag: json.lateFlag,
+                    note: json.note || item.note || ""
+                  };
                   writeJson(MGR_SESSION_KEY, session);
                 }
               } else {
@@ -2225,24 +2248,32 @@
         }
       }
 
-      async function submitSafetyCheckin(slot, isLate, btnEl) {
+      async function submitSafetyCheckin(slot, isLate, btnEl, status = "安全") {
         const session = readJson(MGR_SESSION_KEY, null);
         if (!session || inFlightMgrSlots.has(slot.id)) return;
+        const noteEl = document.getElementById("mgr-note");
+        let noteVal = noteEl ? noteEl.value.trim() : "";
+        if (status === "需協助" && !noteVal) {
+          const prompted = window.prompt("請簡述現場狀況（例如：少 1 人尚未歸隊、有人不適需醫護）：", "");
+          if (!prompted || !prompted.trim()) return;
+          noteVal = prompted.trim().slice(0, 100);
+          if (noteEl) noteEl.value = noteVal;
+        }
         inFlightMgrSlots.add(slot.id);
         const origLabel = btnEl ? btnEl.textContent : "";
         if (btnEl) {
           btnEl.disabled = true;
           btnEl.textContent = "⏳ 傳送中...";
         }
-        const noteEl = document.getElementById("mgr-note");
         const payload = {
           action: "safety_checkin",
           team: session.team,
           pinHash: session.pinHash,
           slotId: slot.id,
+          status,
           isLate: Boolean(isLate),
           clientTime: new Date().toISOString(),
-          note: noteEl ? noteEl.value.trim() : "",
+          note: noteVal,
           deviceId: (typeof state !== "undefined" && state.deviceId) ? state.deviceId : "mgr",
           source: (typeof detectSourceEnv === "function") ? detectSourceEnv() : "Browser"
         };
@@ -2267,7 +2298,12 @@
             return;
           }
           session.checkedSlots = session.checkedSlots || {};
-          session.checkedSlots[slot.id] = { serverTime: json.serverTime, lateFlag: json.lateFlag };
+          session.checkedSlots[slot.id] = {
+            serverTime: json.serverTime,
+            status: json.status || status,
+            lateFlag: json.lateFlag,
+            note: json.note || noteVal
+          };
           writeJson(MGR_SESSION_KEY, session);
           if (noteEl) noteEl.value = "";
           renderMgrModal();
@@ -2334,7 +2370,15 @@
           const st = getSlotStatus(s, session);
           let badgeClass = "wait";
           let actionHtml = "";
-          if (st.code === "done") {
+          if (st.code === "alert") {
+            badgeClass = "danger";
+            const nowLate = Date.now() > new Date(s.due).getTime() + GRACE_AFTER_MS ? "1" : "0";
+            const noteLine = st.note ? `：${escMgrHtml(st.note)}` : "";
+            actionHtml = `
+              <div style="font-size:12px;color:#B71C1C;font-weight:700;margin-bottom:6px;">🚨 已通報需協助（${st.detail.slice(5, 16)}）${noteLine}</div>
+              <button class="mgr-btn ok" type="button" data-checkin="${s.id}" data-late="${nowLate}" data-status="安全">✅ 狀況已排除：改報全員安全</button>
+            `;
+          } else if (st.code === "done") {
             badgeClass = st.text === "補打卡" ? "late" : "done";
             actionHtml = `<div style="font-size:12px;color:#1B5E20;">✅ 已回報安全（${st.detail.slice(5, 16)}）</div>`;
           } else if (st.code === "queued") {
@@ -2342,10 +2386,16 @@
             actionHtml = `<div style="font-size:12px;color:#8E3A00;">⏳ ${st.detail}</div>`;
           } else if (st.code === "open") {
             badgeClass = "open";
-            actionHtml = `<button class="mgr-btn ok" type="button" data-checkin="${s.id}" data-late="0">✅ 回報：${s.label} 全員安全</button>`;
+            actionHtml = `
+              <button class="mgr-btn ok" type="button" data-checkin="${s.id}" data-late="0" data-status="安全">✅ 回報：${s.label} 全員安全</button>
+              <button class="mgr-btn danger" type="button" data-checkin="${s.id}" data-late="0" data-status="需協助">🚨 需協助／人數未齊</button>
+            `;
           } else if (st.code === "late") {
             badgeClass = "late";
-            actionHtml = `<button class="mgr-btn late" type="button" data-checkin="${s.id}" data-late="1">🟡 補打卡：確認目前全員安全</button>`;
+            actionHtml = `
+              <button class="mgr-btn late" type="button" data-checkin="${s.id}" data-late="1" data-status="安全">🟡 補打卡：確認目前全員安全</button>
+              <button class="mgr-btn danger" type="button" data-checkin="${s.id}" data-late="1" data-status="需協助">🚨 需協助／人數未齊</button>
+            `;
           } else {
             actionHtml = `<button class="mgr-btn" type="button" disabled>尚未到開放時間（${s.dueText} 前 10 分鐘開放）</button>`;
           }
@@ -2382,7 +2432,8 @@
           btn.addEventListener("click", () => {
             const slot = MGR_SLOTS.find(x => x.id === btn.getAttribute("data-checkin"));
             const isLate = btn.getAttribute("data-late") === "1";
-            if (slot) submitSafetyCheckin(slot, isLate, btn);
+            const status = btn.getAttribute("data-status") || "安全";
+            if (slot) submitSafetyCheckin(slot, isLate, btn, status);
           });
         });
       }
