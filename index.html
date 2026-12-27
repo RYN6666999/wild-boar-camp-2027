@@ -1917,7 +1917,7 @@
     #mgr-fab {
       position: fixed;
       right: 14px;
-      bottom: 84px;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       z-index: 950;
       display: flex;
       align-items: center;
@@ -1991,7 +1991,22 @@
       border-radius: 10px;
       border: 1.5px solid #B5AA8E;
       background: #FFFFFF;
-      font-size: 15px;
+      font-size: 16px;
+    }
+    .mgr-field input.err {
+      border-color: #B71C1C;
+      background: #FFF5F5;
+    }
+    .mgr-inapp-tip {
+      background: #FFF8E1;
+      border: 1.5px solid #F9A825;
+      color: #6D4C00;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.45;
     }
     .mgr-btn {
       width: 100%;
@@ -2248,16 +2263,30 @@
         }
       }
 
+      function isInAppBrowser() {
+        return /\b(Line|FBAN|FBAV|Instagram)\b/i.test(navigator.userAgent || "");
+      }
+
+      function setMgrActionMsg(msg) {
+        const el = document.getElementById("mgr-action-msg");
+        if (el) el.textContent = msg || "";
+      }
+
       async function submitSafetyCheckin(slot, isLate, btnEl, status = "安全") {
         const session = readJson(MGR_SESSION_KEY, null);
         if (!session || inFlightMgrSlots.has(slot.id)) return;
         const noteEl = document.getElementById("mgr-note");
-        let noteVal = noteEl ? noteEl.value.trim() : "";
+        const noteVal = noteEl ? noteEl.value.trim().slice(0, 100) : "";
+        if (noteEl) noteEl.classList.remove("err");
+        setMgrActionMsg("");
         if (status === "需協助" && !noteVal) {
-          const prompted = window.prompt("請簡述現場狀況（例如：少 1 人尚未歸隊、有人不適需醫護）：", "");
-          if (!prompted || !prompted.trim()) return;
-          noteVal = prompted.trim().slice(0, 100);
-          if (noteEl) noteEl.value = noteVal;
+          setMgrActionMsg("⚠️ 通報「需協助」請先在上方備註欄簡述狀況（例如：少 1 人尚未歸隊、有人不適），填完再按一次紅色按鈕。");
+          if (noteEl) {
+            noteEl.classList.add("err");
+            noteEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            noteEl.focus();
+          }
+          return;
         }
         inFlightMgrSlots.add(slot.id);
         const origLabel = btnEl ? btnEl.textContent : "";
@@ -2290,7 +2319,7 @@
           });
           const json = await res.json();
           if (!json || !json.ok) {
-            alert((json && json.error) || "回報失敗，請稍後再試");
+            setMgrActionMsg((json && json.error) || "回報失敗，請稍後再試");
             if (btnEl) {
               btnEl.disabled = false;
               btnEl.textContent = origLabel;
@@ -2321,8 +2350,13 @@
         const session = readJson(MGR_SESSION_KEY, null);
         updateFabAlert();
 
+        const inAppTipHtml = isInAppBrowser()
+          ? `<div class="mgr-inapp-tip">📱 偵測到 LINE / App 內建瀏覽器：建議點右上角改用 <b>Safari / Chrome</b> 開啟並加入主畫面，行事曆提醒與離線暫存才不會失效。</div>`
+          : "";
+
         if (!session) {
           body.innerHTML = `
+            ${inAppTipHtml}
             <p style="font-size:13px;color:#4E5848;margin:0 0 12px;">僅限各隊店長／小組長登入回報。請選擇所屬分區並輸入專屬 PIN 碼：</p>
             <div class="mgr-field">
               <label for="mgr-team">所屬團隊／分店</label>
@@ -2330,12 +2364,12 @@
             </div>
             <div class="mgr-field">
               <label for="mgr-pin">店長 PIN 碼（4–6 碼）</label>
-              <input id="mgr-pin" type="password" inputmode="numeric" maxlength="10" placeholder="請輸入 PIN 碼" />
+              <input id="mgr-pin" type="password" inputmode="numeric" enterkeyhint="done" autocomplete="one-time-code" maxlength="10" placeholder="請輸入 PIN 碼" />
             </div>
             <div id="mgr-login-err" class="mgr-msg"></div>
             <button id="mgr-login-btn" class="mgr-btn" type="button">驗證並進入安全回報</button>
           `;
-          document.getElementById("mgr-login-btn").addEventListener("click", async () => {
+          const doLogin = async () => {
             const team = document.getElementById("mgr-team").value;
             const pin = document.getElementById("mgr-pin").value.trim();
             const errEl = document.getElementById("mgr-login-err");
@@ -2362,6 +2396,10 @@
             } catch (_) {
               errEl.textContent = "連線失敗，請確認網路後再試";
             }
+          };
+          document.getElementById("mgr-login-btn").addEventListener("click", doLogin);
+          document.getElementById("mgr-pin").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); doLogin(); }
           });
           return;
         }
@@ -2411,23 +2449,24 @@
         }).join("");
 
         body.innerHTML = `
+          ${inAppTipHtml}
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;">
             <span>目前身份：<b>${session.team}</b>（${session.managerName}）</span>
             <button id="mgr-logout-btn" class="mgr-btn ghost" type="button">登出切換</button>
           </div>
           <div class="mgr-field">
-            <label for="mgr-note">選填備註（例如：有 1 位去洗手間已確認）</label>
+            <label for="mgr-note">選填備註（通報「需協助」時必填狀況）</label>
             <input id="mgr-note" type="text" maxlength="100" placeholder="全員狀況良好可留白" />
           </div>
+          <div id="mgr-action-msg" class="mgr-msg"></div>
           ${slotsHtml}
-          <button id="mgr-ics-btn" class="mgr-btn secondary" type="button">📅 一鍵加入 6 次前 10 分鐘提醒到手機行事曆</button>
+          <a id="mgr-ics-btn" class="mgr-btn secondary" href="./safety-alarms.ics" download="wild-boar-camp-2027-safety-alarms.ics" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box;">📅 一鍵加入 6 次前 10 分鐘提醒到手機行事曆</a>
         `;
 
         document.getElementById("mgr-logout-btn").addEventListener("click", () => {
           localStorage.removeItem(MGR_SESSION_KEY);
           renderMgrModal();
         });
-        document.getElementById("mgr-ics-btn").addEventListener("click", downloadIcs);
         body.querySelectorAll("[data-checkin]").forEach(btn => {
           btn.addEventListener("click", () => {
             const slot = MGR_SLOTS.find(x => x.id === btn.getAttribute("data-checkin"));
@@ -2456,6 +2495,12 @@
         });
       }
       window.addEventListener("online", flushMgrQueue);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          updateFabAlert();
+          flushMgrQueue();
+        }
+      });
       setInterval(updateFabAlert, 30000);
       updateFabAlert();
       flushMgrQueue();
