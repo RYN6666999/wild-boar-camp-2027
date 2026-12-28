@@ -1951,32 +1951,6 @@
 
   <!-- 🛡️ 店長安全回報模組（整合既有 Google Apps Script TRACKING_ENDPOINT） -->
   <style>
-    #mgr-fab {
-      position: fixed;
-      right: 14px;
-      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-      z-index: 950;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 2px solid #FFFBF0;
-      background: #1B5E20;
-      color: #FFFBF0;
-      font-size: 13px;
-      font-weight: 800;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
-      cursor: pointer;
-    }
-    #mgr-fab.alert {
-      background: #D96B1B;
-      animation: mgrPulse 1.4s ease-in-out infinite;
-    }
-    @keyframes mgrPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
     #mgr-modal {
       position: fixed;
       inset: 0;
@@ -2103,8 +2077,6 @@
     .mgr-banner.show { display: block; }
   </style>
 
-  <button id="mgr-fab" type="button" aria-label="店長安全回報">🛡️ 店長回報</button>
-
   <div id="mgr-modal" role="dialog" aria-modal="true" aria-label="店長安全回報">
     <div class="mgr-card">
       <div class="mgr-head">
@@ -2178,10 +2150,9 @@
       }
 
       function updateFabAlert() {
-        const fab = document.getElementById("mgr-fab");
         const banner = document.getElementById("mgr-reminder-banner");
         const session = readJson(MGR_SESSION_KEY, null);
-        if (!fab) return;
+        if (!banner) return;
         let urgentMsg = "";
         for (const s of MGR_SLOTS) {
           const st = getSlotStatus(s, session);
@@ -2199,11 +2170,10 @@
           }
         }
         if (urgentMsg && session) {
-          fab.classList.add("alert");
-          if (banner) { banner.textContent = urgentMsg; banner.classList.add("show"); }
+          banner.textContent = urgentMsg;
+          banner.classList.add("show");
         } else {
-          fab.classList.remove("alert");
-          if (banner) banner.classList.remove("show");
+          banner.classList.remove("show");
         }
       }
 
@@ -2471,7 +2441,6 @@
         });
       }
 
-      const fab = document.getElementById("mgr-fab");
       const modal = document.getElementById("mgr-modal");
       const closeBtn = document.getElementById("mgr-close-btn");
       function openMgrModal() {
@@ -2480,9 +2449,6 @@
         renderMgrModal();
       }
       window.openMgrModal = openMgrModal;
-      if (fab && modal) {
-        fab.addEventListener("click", openMgrModal);
-      }
       document.addEventListener("click", (e) => {
         const trigger = e.target && e.target.closest && e.target.closest('[data-action="open-mgr-modal"]');
         if (trigger) {
