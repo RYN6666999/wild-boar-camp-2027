@@ -850,21 +850,17 @@
               <a class="util-link" href="flow.html">流程</a>
             </div>
             <div class="util-actions">
-              <button type="button" class="util-btn now" id="now-btn">⚡ 現在</button>
+              <button type="button" class="util-btn" id="font-btn" aria-label="切換字體大小">字級 M</button>
               <button type="button" class="util-btn theme-btn" id="theme-btn" aria-label="切換日夜間護眼配色">🌙 夜間</button>
             </div>
           </nav>
 
           <header class="sticky-top">
             <div class="title-row">
-              <div class="brand">
-                <span class="dot-live"></span>
-                <span>放山豬・提詞機</span>
-              </div>
+              <button type="button" class="util-btn now" id="now-btn">⚡ 跳到現在</button>
               <div class="mini-tools">
                 <button type="button" class="util-btn" id="quick-add-btn">＋ 新增</button>
                 <button type="button" class="util-btn accent" id="edit-btn">編輯</button>
-                <button type="button" class="util-btn" id="font-btn">M</button>
               </div>
             </div>
             <div class="tabs" role="tablist">
@@ -1189,7 +1185,7 @@
       const f = FONT_SIZES[state.fontIdx];
       document.documentElement.style.setProperty("--script-size", f.size);
       document.documentElement.style.setProperty("--script-lh", f.lh);
-      document.getElementById("font-btn").textContent = f.label;
+      document.getElementById("font-btn").textContent = `字級 ${f.label}`;
       document.documentElement.setAttribute("data-theme", state.theme);
       document.getElementById("theme-btn").textContent = state.theme === "night" ? "☀️ 日間" : "🌙 夜間";
       const metaTheme = document.getElementById("meta-theme-color");
