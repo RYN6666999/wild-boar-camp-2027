@@ -799,6 +799,151 @@
       color: var(--tp-bar);
     }
 
+    /* Sticky Global Host Timer Panel */
+    .util-btn.timer-active {
+      background: var(--tp-bar);
+      color: #ffffff;
+      border-color: var(--tp-bar);
+      font-variant-numeric: tabular-nums;
+    }
+    .util-btn.timer-done {
+      background: var(--safe-bar);
+      color: #ffffff;
+      border-color: var(--safe-bar);
+      animation: timerPulse 0.8s ease-in-out infinite;
+    }
+    @keyframes timerPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .timer-panel {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--canvas);
+      border: 1.5px solid var(--line);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .timer-panel.open { display: flex; }
+    .timer-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .timer-mode-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .timer-mode-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .timer-mode-btn.active {
+      background: var(--tab-active-bg);
+      color: var(--tab-active-ink);
+    }
+    .timer-big {
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .timer-big.running { color: var(--tp-bar); }
+    .timer-big.done { color: var(--safe-bar); animation: timerPulse 0.8s ease-in-out infinite; }
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .timer-ctrl-btn {
+      appearance: none;
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .timer-ctrl-btn.primary {
+      background: var(--tp-bar);
+      color: #ffffff;
+      border-color: var(--tp-bar);
+    }
+    .timer-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .timer-chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .timer-chip:active {
+      background: var(--tp-bg);
+      border-color: var(--tp-bar);
+      color: var(--tp-ink);
+    }
+    .timer-custom {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .timer-custom input {
+      width: 64px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      font-family: inherit;
+    }
+    .timer-custom span {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .timer-custom button {
+      margin-left: auto;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--tp-bar);
+      background: var(--tp-bg);
+      color: var(--tp-ink);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     details.drawer {
       background: var(--card);
       border: 1px solid var(--line);
@@ -972,6 +1117,7 @@
             <div class="title-row">
               <button type="button" class="util-btn now" id="now-btn">⚡ 跳到現在</button>
               <div class="mini-tools">
+                <button type="button" class="util-btn" id="timer-toggle-btn">⏱ 計時</button>
                 <button type="button" class="util-btn" id="quick-add-btn">＋ 新增</button>
                 <button type="button" class="util-btn accent" id="edit-btn">編輯</button>
               </div>
@@ -980,6 +1126,35 @@
               <button type="button" class="tab active" data-group="d1_day">Day 1 早午</button>
               <button type="button" class="tab" data-group="d1_night">Day 1 晚會</button>
               <button type="button" class="tab" data-group="d2">Day 2 晨收</button>
+            </div>
+            <div class="timer-panel" id="timer-panel">
+              <div class="timer-panel-top">
+                <div class="timer-mode-switch">
+                  <button type="button" class="timer-mode-btn active" data-mode="countdown">倒數</button>
+                  <button type="button" class="timer-mode-btn" data-mode="stopwatch">碼表</button>
+                </div>
+                <div class="timer-big" id="global-timer-big">01:00</div>
+              </div>
+              <div class="timer-controls">
+                <button type="button" class="timer-ctrl-btn primary" id="timer-start-btn">▶ 開始</button>
+                <button type="button" class="timer-ctrl-btn" id="timer-reset-btn">↺ 重置</button>
+                <button type="button" class="timer-ctrl-btn" id="timer-hide-btn" style="flex:0 0 auto;padding:0 12px;">收起</button>
+              </div>
+              <div class="timer-presets" id="timer-presets">
+                <button type="button" class="timer-chip" data-sec="10">10秒</button>
+                <button type="button" class="timer-chip" data-sec="30">30秒</button>
+                <button type="button" class="timer-chip" data-sec="50">50秒</button>
+                <button type="button" class="timer-chip" data-sec="60">1分</button>
+                <button type="button" class="timer-chip" data-sec="180">3分</button>
+                <button type="button" class="timer-chip" data-sec="300">5分</button>
+              </div>
+              <div class="timer-custom" id="timer-custom">
+                <input type="number" id="timer-min-in" min="0" max="99" value="1" inputmode="numeric" aria-label="分鐘" />
+                <span>分</span>
+                <input type="number" id="timer-sec-in" min="0" max="59" value="0" inputmode="numeric" aria-label="秒數" />
+                <span>秒</span>
+                <button type="button" id="timer-apply-btn">設定並開始</button>
+              </div>
             </div>
           </header>
 
@@ -1261,12 +1436,117 @@
     }
     if (state.fontIdx < 0 || state.fontIdx >= FONT_SIZES.length) state.fontIdx = 1;
 
-    let timerId = null;
-    let timerLeft = 0;
-    let activeTimerSec = 0;
     let toastTimer = null;
     let deleteArmTimer = null;
     let resetArmTimer = null;
+
+    // Unified Persistent Host Timer (Countdown + Stopwatch)
+    const hostTimer = {
+      mode: "countdown", // "countdown" | "stopwatch"
+      running: false,
+      done: false,
+      initialSec: 60,
+      sec: 60,
+      intervalId: null
+    };
+
+    function playTimerChime() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        [0, 0.22].forEach(offset => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = offset === 0 ? 880 : 1174;
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.2);
+        });
+      } catch (_) {}
+    }
+
+    function stopHostTimerTick() {
+      if (hostTimer.intervalId) {
+        clearInterval(hostTimer.intervalId);
+        hostTimer.intervalId = null;
+      }
+      hostTimer.running = false;
+    }
+
+    function syncTimerUI() {
+      const toggleBtn = document.getElementById("timer-toggle-btn");
+      const bigEl = document.getElementById("global-timer-big");
+      const startBtn = document.getElementById("timer-start-btn");
+      const presetsEl = document.getElementById("timer-presets");
+      const customEl = document.getElementById("timer-custom");
+
+      const displayStr = hostTimer.done ? "時間到!" : fmtSec(hostTimer.sec);
+      if (bigEl) {
+        bigEl.textContent = displayStr;
+        bigEl.classList.toggle("running", hostTimer.running);
+        bigEl.classList.toggle("done", hostTimer.done);
+      }
+      if (startBtn) {
+        startBtn.textContent = hostTimer.running ? "⏸ 暫停" : "▶ 開始";
+      }
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("timer-active", hostTimer.running && !hostTimer.done);
+        toggleBtn.classList.toggle("timer-done", hostTimer.done);
+        if (hostTimer.done) toggleBtn.textContent = "⏱ 時間到";
+        else if (hostTimer.running) toggleBtn.textContent = `⏱ ${fmtSec(hostTimer.sec)}`;
+        else toggleBtn.textContent = "⏱ 計時";
+      }
+      document.querySelectorAll(".timer-mode-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.mode === hostTimer.mode);
+      });
+      const isCd = hostTimer.mode === "countdown";
+      if (presetsEl) presetsEl.style.display = isCd ? "flex" : "none";
+      if (customEl) customEl.style.display = isCd ? "flex" : "none";
+    }
+
+    function startHostTimer() {
+      if (hostTimer.running) return;
+      if (hostTimer.mode === "countdown" && hostTimer.sec <= 0) {
+        hostTimer.sec = hostTimer.initialSec || 60;
+      }
+      hostTimer.done = false;
+      hostTimer.running = true;
+      syncTimerUI();
+      hostTimer.intervalId = setInterval(() => {
+        if (hostTimer.mode === "countdown") {
+          hostTimer.sec -= 1;
+          if (hostTimer.sec <= 0) {
+            hostTimer.sec = 0;
+            stopHostTimerTick();
+            hostTimer.done = true;
+            playTimerChime();
+            if (navigator.vibrate) navigator.vibrate([160, 80, 160]);
+            showToast("⏱ 倒數時間到！");
+          }
+        } else {
+          hostTimer.sec += 1;
+        }
+        syncTimerUI();
+      }, 1000);
+    }
+
+    function startPresetCountdown(sec, label) {
+      stopHostTimerTick();
+      hostTimer.mode = "countdown";
+      hostTimer.initialSec = sec;
+      hostTimer.sec = sec;
+      hostTimer.done = false;
+      document.getElementById("timer-min-in").value = String(Math.floor(sec / 60));
+      document.getElementById("timer-sec-in").value = String(sec % 60);
+      document.getElementById("timer-panel").classList.add("open");
+      startHostTimer();
+      if (label) showToast(`⏱ 開始：${label}`);
+    }
 
     function updateStatusClock() {
       const el = document.getElementById("status-clock");
@@ -1283,15 +1563,6 @@
       el.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
-    }
-
-    function clearTimer() {
-      if (timerId) {
-        clearInterval(timerId);
-        timerId = null;
-      }
-      timerLeft = 0;
-      activeTimerSec = 0;
     }
 
     function applyPrefs() {
@@ -1520,7 +1791,6 @@
     }
 
     function render() {
-      clearTimer();
       const cue = CUES[state.index];
       localStorage.setItem("wb_prompter_v2_idx", String(state.index));
       applyPrefs();
@@ -1715,30 +1985,7 @@
       stage.querySelectorAll(".timer-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const sec = Number(btn.dataset.sec);
-          const disp = document.getElementById("timer-display");
-          if (timerId && activeTimerSec === sec) {
-            clearTimer();
-            btn.classList.remove("running");
-            disp.textContent = "";
-            return;
-          }
-          clearTimer();
-          stage.querySelectorAll(".timer-btn").forEach(b => b.classList.remove("running"));
-          activeTimerSec = sec;
-          timerLeft = sec;
-          btn.classList.add("running");
-          disp.textContent = fmtSec(timerLeft);
-          timerId = setInterval(() => {
-            timerLeft -= 1;
-            if (timerLeft <= 0) {
-              clearTimer();
-              btn.classList.remove("running");
-              disp.textContent = "時間到!";
-              if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
-            } else {
-              disp.textContent = fmtSec(timerLeft);
-            }
-          }, 1000);
+          startPresetCountdown(sec, btn.textContent.trim());
         });
       });
 
@@ -1774,6 +2021,64 @@
     }
 
     document.getElementById("now-btn").addEventListener("click", jumpToNow);
+
+    document.getElementById("timer-toggle-btn").addEventListener("click", () => {
+      const panel = document.getElementById("timer-panel");
+      panel.classList.toggle("open");
+      if (hostTimer.done) {
+        hostTimer.done = false;
+        syncTimerUI();
+      }
+    });
+
+    document.getElementById("timer-hide-btn").addEventListener("click", () => {
+      document.getElementById("timer-panel").classList.remove("open");
+    });
+
+    document.querySelectorAll(".timer-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopHostTimerTick();
+        hostTimer.mode = btn.dataset.mode;
+        hostTimer.done = false;
+        hostTimer.sec = hostTimer.mode === "countdown" ? (hostTimer.initialSec || 60) : 0;
+        syncTimerUI();
+      });
+    });
+
+    document.getElementById("timer-start-btn").addEventListener("click", () => {
+      if (hostTimer.running) {
+        stopHostTimerTick();
+        syncTimerUI();
+      } else {
+        startHostTimer();
+      }
+    });
+
+    document.getElementById("timer-reset-btn").addEventListener("click", () => {
+      stopHostTimerTick();
+      hostTimer.done = false;
+      hostTimer.sec = hostTimer.mode === "countdown" ? (hostTimer.initialSec || 60) : 0;
+      syncTimerUI();
+    });
+
+    document.querySelectorAll(".timer-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        startPresetCountdown(Number(chip.dataset.sec), chip.textContent.trim());
+      });
+    });
+
+    document.getElementById("timer-apply-btn").addEventListener("click", () => {
+      const m = Math.max(0, Math.min(99, parseInt(document.getElementById("timer-min-in").value, 10) || 0));
+      const s = Math.max(0, Math.min(59, parseInt(document.getElementById("timer-sec-in").value, 10) || 0));
+      const total = m * 60 + s;
+      if (total <= 0) {
+        showToast("請輸入大於 0 秒的時間");
+        return;
+      }
+      startPresetCountdown(total, `${m > 0 ? m + "分" : ""}${s > 0 ? s + "秒" : ""}`);
+    });
+
+    syncTimerUI();
 
     document.getElementById("edit-btn").addEventListener("click", () => {
       state.editing = !state.editing;
