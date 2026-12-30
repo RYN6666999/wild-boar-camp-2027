@@ -608,6 +608,119 @@
       min-height: 220px;
       resize: vertical;
     }
+
+    /* Block-based draggable script sections */
+    .blocks-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .blocks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .script-block {
+      background: var(--canvas);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+    .script-block.dragging {
+      border-color: var(--tp-bar);
+      background: var(--card);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0.96;
+      z-index: 25;
+      position: relative;
+    }
+    .block-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .drag-handle {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--pill-bg);
+      color: var(--ink-2);
+      border-radius: 10px;
+      min-width: 40px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      flex-shrink: 0;
+    }
+    .drag-handle:active {
+      cursor: grabbing;
+      background: var(--tp-bg);
+      color: var(--tp-ink);
+      border-color: var(--tp-bar);
+    }
+    .block-heading {
+      flex: 1;
+      min-width: 0;
+      background: var(--card) !important;
+      padding: 7px 10px !important;
+      height: 38px;
+      font-size: 16px !important;
+      font-weight: 700;
+    }
+    .block-del {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink-2);
+      border-radius: 10px;
+      width: 36px;
+      height: 38px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .block-del:active {
+      background: var(--safe-bg);
+      color: var(--safe-ink);
+      border-color: var(--safe-bar);
+    }
+    .block-body {
+      min-height: 92px !important;
+      background: var(--card) !important;
+      padding: 10px 11px !important;
+      font-size: 16px !important;
+      line-height: 1.6 !important;
+    }
+    .add-block-btn {
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--tp-bar);
+      background: var(--tp-bg);
+      color: var(--tp-ink);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .add-block-btn:active { transform: scale(0.98); }
     .field-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1205,6 +1318,132 @@
       return escapeHtml(text).replace(/(【[^】]+】)/g, '<span class="script-sub">$1</span>');
     }
 
+    function parseScriptToBlocks(scriptStr) {
+      const raw = String(scriptStr || "").trim();
+      if (!raw) return [{ heading: "", body: "" }];
+      const regex = /【([^】]+)】/g;
+      const matches = [];
+      let m;
+      while ((m = regex.exec(raw)) !== null) {
+        matches.push({ heading: m[1].trim(), start: m.index, end: regex.lastIndex });
+      }
+      if (matches.length === 0) {
+        return [{ heading: "", body: raw }];
+      }
+      const blocks = [];
+      const leading = raw.slice(0, matches[0].start).trim();
+      if (leading) blocks.push({ heading: "", body: leading });
+      for (let i = 0; i < matches.length; i++) {
+        const bodyStart = matches[i].end;
+        const bodyEnd = i + 1 < matches.length ? matches[i + 1].start : raw.length;
+        blocks.push({
+          heading: matches[i].heading,
+          body: raw.slice(bodyStart, bodyEnd).trim()
+        });
+      }
+      return blocks.length ? blocks : [{ heading: "", body: raw }];
+    }
+
+    function blocksToScript(blocks) {
+      return blocks
+        .map(b => {
+          const h = (b.heading || "").trim();
+          const body = (b.body || "").trim();
+          if (!h && !body) return "";
+          if (h && body) return `【${h}】\n${body}`;
+          if (h) return `【${h}】`;
+          return body;
+        })
+        .filter(Boolean)
+        .join("\n\n");
+    }
+
+    function createScriptBlockEl(block, listEl) {
+      const card = document.createElement("div");
+      card.className = "script-block";
+      card.innerHTML = `
+        <div class="block-bar">
+          <button type="button" class="drag-handle" aria-label="按住上下拖曳排序" title="按住上下拖曳">⋮⋮</button>
+          <input type="text" class="block-heading" value="${escapeHtml(block.heading || "")}" placeholder="區段小標（選填，如：切換主持人）" />
+          <button type="button" class="block-del" aria-label="刪除此區段" title="刪除此區段">✕</button>
+        </div>
+        <textarea class="block-body" placeholder="輸入這段要唸的台詞…">${escapeHtml(block.body || "")}</textarea>
+      `;
+
+      const delBtn = card.querySelector(".block-del");
+      delBtn.addEventListener("click", () => {
+        if (listEl.children.length <= 1) {
+          card.querySelector(".block-heading").value = "";
+          card.querySelector(".block-body").value = "";
+          showToast("已清空此區段");
+          return;
+        }
+        card.remove();
+        showToast("已移除此主持區段");
+      });
+
+      const handle = card.querySelector(".drag-handle");
+      handle.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        const startIdx = Array.from(listEl.children).indexOf(card);
+        let pointerId = e.pointerId;
+        try { handle.setPointerCapture(pointerId); } catch (_) {}
+        card.classList.add("dragging");
+
+        const screenEl = document.getElementById("phone-screen");
+
+        const onMove = ev => {
+          ev.preventDefault();
+          const y = ev.clientY;
+
+          // Live swap with previous / next sibling when pointer crosses midpoint
+          const prev = card.previousElementSibling;
+          if (prev) {
+            const pr = prev.getBoundingClientRect();
+            if (y < pr.top + pr.height * 0.5) {
+              listEl.insertBefore(card, prev);
+            }
+          }
+          const next = card.nextElementSibling;
+          if (next) {
+            const nr = next.getBoundingClientRect();
+            if (y > nr.top + nr.height * 0.5) {
+              listEl.insertBefore(next, card);
+            }
+          }
+
+          // Gentle auto-scroll near edges
+          if (screenEl && screenEl.scrollHeight > screenEl.clientHeight) {
+            const sr = screenEl.getBoundingClientRect();
+            if (y < sr.top + 56) screenEl.scrollTop -= 10;
+            else if (y > sr.bottom - 56) screenEl.scrollTop += 10;
+          } else {
+            if (y < 70) window.scrollBy(0, -10);
+            else if (y > window.innerHeight - 70) window.scrollBy(0, 10);
+          }
+        };
+
+        const onEnd = () => {
+          card.classList.remove("dragging");
+          try { handle.releasePointerCapture(pointerId); } catch (_) {}
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onEnd);
+          window.removeEventListener("pointercancel", onEnd);
+          const endIdx = Array.from(listEl.children).indexOf(card);
+          if (endIdx !== startIdx) {
+            if (navigator.vibrate) navigator.vibrate(15);
+            showToast("已調整區段順序");
+          }
+        };
+
+        window.addEventListener("pointermove", onMove, { passive: false });
+        window.addEventListener("pointerup", onEnd);
+        window.addEventListener("pointercancel", onEnd);
+      });
+
+      return card;
+    }
+
     function fmtSec(s) {
       const m = Math.floor(s / 60);
       const r = s % 60;
@@ -1339,8 +1578,11 @@
                 <input type="text" id="f-handover" value="${escapeHtml(cue.handover || "")}" placeholder="例：值星團隊邀請晚會主持人出場" />
               </div>
               <div class="field">
-                <label>主持人逐字稿</label>
-                <textarea id="f-script">${escapeHtml(cue.script)}</textarea>
+                <label>主持人逐字稿（按住 ⋮⋮ 上下拖曳調整順序）</label>
+                <div class="blocks-wrap">
+                  <div class="blocks-list" id="script-blocks-list"></div>
+                  <button type="button" class="add-block-btn" id="add-script-block">＋ 新增主持區段</button>
+                </div>
               </div>
               <div class="field">
                 <label>DJ Cue ／ 現場分工</label>
@@ -1359,6 +1601,19 @@
           </section>
         `;
 
+        const blocksList = document.getElementById("script-blocks-list");
+        const initialBlocks = parseScriptToBlocks(cue.script);
+        initialBlocks.forEach(b => blocksList.appendChild(createScriptBlockEl(b, blocksList)));
+
+        document.getElementById("add-script-block").addEventListener("click", () => {
+          const newEl = createScriptBlockEl({ heading: "", body: "" }, blocksList);
+          blocksList.appendChild(newEl);
+          newEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          const headingInput = newEl.querySelector(".block-heading");
+          if (headingInput) headingInput.focus();
+          showToast("已新增主持區段");
+        });
+
         document.getElementById("edit-form").addEventListener("submit", e => {
           e.preventDefault();
           cue.group = document.getElementById("f-group").value || cue.group || "d1_night";
@@ -1369,7 +1624,11 @@
           const handoverVal = document.getElementById("f-handover").value.trim();
           if (handoverVal) cue.handover = handoverVal;
           else delete cue.handover;
-          cue.script = document.getElementById("f-script").value;
+          const editedBlocks = Array.from(blocksList.querySelectorAll(".script-block")).map(el => ({
+            heading: el.querySelector(".block-heading").value,
+            body: el.querySelector(".block-body").value
+          }));
+          cue.script = blocksToScript(editedBlocks);
           cue.cue = document.getElementById("f-cue").value;
           cue.tip = document.getElementById("f-tip").value;
           cue.edited = true;
