@@ -476,6 +476,66 @@
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
+    .time-pill.shifted {
+      background: var(--now-bg);
+      color: var(--now-accent);
+      border-color: var(--now-accent);
+    }
+    .dur-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .calib-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+    .calib-row.shifted {
+      background: var(--now-bg);
+      border-color: var(--now-accent);
+      color: var(--now-accent);
+    }
+    .calib-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .calib-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--canvas);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .calib-row.shifted .calib-btn {
+      border-color: var(--now-accent);
+      background: var(--card);
+      color: var(--now-accent);
+    }
+    .calib-btn:active { transform: scale(0.96); }
     .loc-pill {
       display: inline-flex;
       align-items: center;
@@ -1426,8 +1486,10 @@
       index: 0,
       editing: false,
       fontIdx: Number(localStorage.getItem("wb_prompter_font") || 1),
-      theme: localStorage.getItem("wb_prompter_theme_v2") === "night" ? "night" : "day"
+      theme: localStorage.getItem("wb_prompter_theme_v2") === "night" ? "night" : "day",
+      offsetMin: Number(localStorage.getItem("wb_prompter_offset_min") || 0)
     };
+    if (!Number.isFinite(state.offsetMin)) state.offsetMin = 0;
 
     const savedIdx = localStorage.getItem("wb_prompter_v2_idx");
     if (savedIdx !== null) {
@@ -1721,6 +1783,84 @@
       return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
     }
 
+    function fmtClockMin(totalMin) {
+      const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+    }
+
+    function fmtOffsetLabel(offset) {
+      if (!offset) return "原定進度";
+      const sign = offset > 0 ? "+" : "-";
+      const abs = Math.abs(offset);
+      if (abs >= 60) {
+        const h = Math.floor(abs / 60);
+        const r = abs % 60;
+        return `${offset > 0 ? "延後" : "提前"} ${sign}${h}小時${r ? r + "分" : ""}`;
+      }
+      return `${offset > 0 ? "延後" : "提前"} ${sign}${abs} 分`;
+    }
+
+    function getDisplayTime(timeStr, offsetMin) {
+      if (!timeStr || !offsetMin) return timeStr || "--:--";
+      return String(timeStr).replace(/(\d{1,2}):(\d{2})/g, (_, hh, mm) => {
+        const base = Number(hh) * 60 + Number(mm);
+        return fmtClockMin(base + offsetMin);
+      });
+    }
+
+    function getCueDurationLabel(cue, idx) {
+      if (!cue || !cue.time) return "";
+      if (cue.time.includes("~")) return "自由時間";
+      const matches = cue.time.match(/(\d{1,2}):(\d{2})/g);
+      if (!matches || matches.length === 0) return "";
+      const toMin = t => {
+        const [h, m] = t.split(":").map(Number);
+        return h * 60 + m;
+      };
+      let mins = 0;
+      if (matches.length >= 2) {
+        mins = toMin(matches[1]) - toMin(matches[0]);
+      } else if (cue.warn) {
+        mins = 5;
+      } else {
+        const nextCue = CUES[idx + 1];
+        if (nextCue && nextCue.group === cue.group) {
+          const nextMatch = (nextCue.time || "").match(/(\d{1,2}):(\d{2})/);
+          if (nextMatch) {
+            const diff = Number(nextMatch[1]) * 60 + Number(nextMatch[2]) - toMin(matches[0]);
+            if (diff > 0 && diff <= 240) mins = diff;
+          }
+        }
+      }
+      if (mins <= 0) return "";
+      return `預計 ${mins} 分`;
+    }
+
+    function calibrateToCurrentCue() {
+      const cue = CUES[state.index];
+      const r = parseTimeRange(cue?.time);
+      if (!r) {
+        showToast("此段沒有設定時間點，無法校對");
+        return;
+      }
+      const now = new Date();
+      let nowMin = now.getHours() * 60 + now.getMinutes();
+      if (now.getMonth() + 1 === 1 && now.getDate() === 1 && nowMin < 240) {
+        nowMin += 1440;
+      }
+      state.offsetMin = nowMin - r[0];
+      localStorage.setItem("wb_prompter_offset_min", String(state.offsetMin));
+      render();
+      showToast(`已依現在時間校對（${fmtOffsetLabel(state.offsetMin)}）`);
+    }
+
+    function resetCalibration() {
+      state.offsetMin = 0;
+      localStorage.setItem("wb_prompter_offset_min", "0");
+      render();
+      showToast("已恢復原定時間表");
+    }
+
     function parseTimeRange(str) {
       if (!str) return null;
       const matches = str.match(/(\d{1,2}):(\d{2})/g);
@@ -1757,7 +1897,7 @@
       let bestIdx = -1;
       for (const i of searchPool) {
         const r = parseTimeRange(CUES[i].time);
-        if (r && nowMin >= r[0] && nowMin < r[1]) {
+        if (r && nowMin >= (r[0] + state.offsetMin) && nowMin < (r[1] + state.offsetMin)) {
           bestIdx = i;
           break;
         }
@@ -1767,8 +1907,9 @@
         let minDiff = Infinity;
         for (const i of searchPool) {
           const r = parseTimeRange(CUES[i].time);
-          if (r && r[0] >= nowMin && (r[0] - nowMin) < minDiff) {
-            minDiff = r[0] - nowMin;
+          const adjStart = r ? r[0] + state.offsetMin : -1;
+          if (r && adjStart >= nowMin && (adjStart - nowMin) < minDiff) {
+            minDiff = adjStart - nowMin;
             bestIdx = i;
           }
         }
@@ -1949,12 +2090,24 @@
         ? `<div class="handover-banner">${escapeHtml(cue.handover)}</div>`
         : "";
 
+      const displayTime = getDisplayTime(cue.time, state.offsetMin);
+      const durLabel = getCueDurationLabel(cue, state.index);
+      const isShifted = state.offsetMin !== 0;
+
       stage.innerHTML = `
         <div class="card-header">
           <div class="meta-row">
-            <span class="time-pill">${escapeHtml(cue.time)}</span>
+            <span class="time-pill ${isShifted ? "shifted" : ""}">${escapeHtml(displayTime)}</span>
+            ${durLabel ? `<span class="dur-pill">⏳ ${escapeHtml(durLabel)}</span>` : ""}
             <span class="loc-pill">${escapeHtml(cue.loc)}</span>
             <span class="tag-pill ${cue.warn ? "warn" : ""}">${escapeHtml(cue.tag)}</span>
+          </div>
+          <div class="calib-row ${isShifted ? "shifted" : ""}">
+            <span>${isShifted ? `${fmtOffsetLabel(state.offsetMin)}（原 ${escapeHtml(cue.time)}）` : "時間表：原定進度"}</span>
+            <div class="calib-actions">
+              <button type="button" class="calib-btn" id="calib-now-btn">${isShifted ? "重新校對" : "🎯 校對現在"}</button>
+              ${isShifted ? '<button type="button" class="calib-btn" id="calib-reset-btn">↺ 恢復</button>' : ""}
+            </div>
           </div>
           <h1 class="title">${escapeHtml(cue.title)}</h1>
         </div>
@@ -1982,6 +2135,11 @@
         </details>
       `;
 
+      const calibBtn = document.getElementById("calib-now-btn");
+      if (calibBtn) calibBtn.addEventListener("click", calibrateToCurrentCue);
+      const calibResetBtn = document.getElementById("calib-reset-btn");
+      if (calibResetBtn) calibResetBtn.addEventListener("click", resetCalibration);
+
       stage.querySelectorAll(".timer-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const sec = Number(btn.dataset.sec);
@@ -1996,7 +2154,7 @@
       const list = document.getElementById("modal-list");
       list.innerHTML = CUES.map((c, i) => `
         <button type="button" class="jump-item ${i === state.index ? "active" : ""}" data-idx="${i}">
-          <span class="jump-time">${escapeHtml((c.time || "").split("–")[0])}</span>
+          <span class="jump-time">${escapeHtml((getDisplayTime(c.time, state.offsetMin) || "").split("–")[0])}</span>
           <span class="jump-title">${escapeHtml(c.title)}</span>
         </button>
       `).join("");
